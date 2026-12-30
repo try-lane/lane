@@ -1,0 +1,107 @@
+{
+  "id": "macos-finder",
+  "name": "macOS Finder",
+  "author": "Lane",
+  "version": "1.1.0",
+  "description": "Native macOS Finder-inspired light layout with traffic-light window controls, translucent labeled sidebar, and unified top toolbar.",
+  "tags": ["macos", "finder", "light", "sidebar", "native"],
+  "style": "bare",
+  "base": "light",
+  "behavior": {
+    "instance_click": "open",
+    "instance_dblclick": "open",
+    "window_controls": "macos"
+  },
+  "tokens": {
+    "--bg": "#ececed",
+    "--surface-1": "#ffffff",
+    "--surface-2": "#f5f5f7",
+    "--surface-3": "#e8e8ed",
+    "--fill": "rgba(0, 0, 0, .055)",
+    "--fill-2": "rgba(0, 0, 0, .09)",
+    "--fill-3": "rgba(0, 0, 0, .13)",
+    "--text": "#1d1d1f",
+    "--text-2": "#515154",
+    "--text-3": "#86868b",
+    "--line": "rgba(0, 0, 0, .09)",
+    "--line-strong": "rgba(0, 0, 0, .15)",
+    "--accent": "#007aff",
+    "--accent-soft": "rgba(0, 122, 255, .13)",
+    "--accent-press": "#0062cc",
+    "--on-accent": "#ffffff",
+    "--r-card": "10px",
+    "--r-control": "7px",
+    "--r-window": "12px",
+    "--font-ui": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Inter\", system-ui, sans-serif",
+    "--font-display": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"Inter\", system-ui, sans-serif"
+  },
+  "options": [
+    {
+      "id": "accent_color",
+      "type": "select",
+      "label": "opt.accent",
+      "default": "#007aff",
+      "css_var": "--accent",
+      "choices": [
+        { "value": "#007aff", "label": "opt.accent.blue" },
+        { "value": "#6e6e73", "label": "opt.accent.graphite" },
+        { "value": "#af52de", "label": "opt.accent.purple" },
+        { "value": "#34c759", "label": "opt.accent.green" },
+        { "value": "#ff3b30", "label": "opt.accent.red" }
+      ]
+    },
+    {
+      "id": "sidebar_width",
+      "type": "range",
+      "label": "opt.sidebar_width",
+      "min": 196,
+      "max": 276,
+      "step": 8,
+      "default": 224,
+      "unit": "px",
+      "css_var": "--mac-side"
+    },
+    {
+      "id": "sidebar_tint",
+      "type": "toggle",
+      "label": "opt.sidebar_tint",
+      "default": true,
+      "attr": "tint"
+    }
+  ],
+  "strings": {
+    "en": {
+      "sec.favorites": "Favorites",
+      "sec.instances": "Instances",
+      "home.title": "Instances",
+      "card.playing": "Running",
+      "opt.accent": "macOS accent color",
+      "opt.accent.blue": "Blue",
+      "opt.accent.graphite": "Graphite",
+      "opt.accent.purple": "Purple",
+      "opt.accent.green": "Green",
+      "opt.accent.red": "Red",
+      "opt.sidebar_width": "Sidebar width",
+      "opt.sidebar_tint": "Tinted sidebar"
+    },
+    "ru": {
+      "sec.favorites": "Избранное",
+      "sec.instances": "Сборки",
+      "home.title": "Сборки",
+      "card.playing": "Играет",
+      "opt.accent": "Цвет акцента macOS",
+      "opt.accent.blue": "Синий",
+      "opt.accent.graphite": "Графит",
+      "opt.accent.purple": "Фиолетовый",
+      "opt.accent.green": "Зелёный",
+      "opt.accent.red": "Красный",
+      "opt.sidebar_width": "Ширина сайдбара",
+      "opt.sidebar_tint": "Тёплый оттенок сайдбара"
+    }
+  },
+  "css": ["theme.css"],
+  "templates": {
+    "shell": "shell.html",
+    "view.home": "home.html"
+  }
+}

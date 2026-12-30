@@ -1,0 +1,60 @@
+/* Lane — WebView2 frosted-glass safety invariants.
+   Chromium/WebView2 paints a backdrop-filter black, or not at all, when
+   • the element is invisible but still in the window (closed menus, dialogs, overlays at opacity 0), or
+   • an ancestor is a "backdrop root": opacity < 1, filter, mask — including an opacity animation that
+     stays applied through `animation-fill-mode: both`, or a nested backdrop-filter inside .main.
+   Compositor invariants live in @layer invariants (authoritative !important); fallback tints live in @layer app. */
+@layer invariants {
+  /* 1. Overlays: blur only while open */
+  .pop:not([data-open]), .cp:not([data-open]), .dd-pop:not([data-open]),
+  html[data-wall] .pop:not([data-open]), html[data-wall="on"] .cp:not([data-open]),
+  .dialog:not([data-open]), html[data-wall="on"] .dialog.isx:not([data-open]),
+  .palette:not([data-open]) .pal-scrim, .palette:not([data-open]) .pal-panel,
+  html[data-wall="on"] .palette:not([data-open]) .pal-panel, html[data-palette-blur="on"] .palette:not([data-open]) .pal-scrim,
+  .crop-ov:not([data-open]), .ct-bar:not([data-open]), .drop-ov:not([data-on]),
+  .shot-view:not([data-open]), .scrim:not([data-open]) {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+
+  /* 2. No nested backdrop-filter inside .main; .main's own blur sits on .main::before (glass.css) */
+  html[data-wall="on"] .main,
+  .main .ct-top, .main .ct-bar, .main .sk-hud .seg,
+  html[data-wall] .main .ct-top.is-stuck {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+
+  /* 3. Small chips over pictures sit inside hover-fading parents: never blur */
+  .hero-chip, .hero-view, .c-banner-chip, .hcard > .pin, .sk-t, .sk-badge {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+}
+
+@layer app {
+  /* Closed full-window layers are not painted at all */
+  .drop-ov:not([data-on]), .crop-ov:not([data-open]), .shot-view:not([data-open]) {
+    visibility: hidden; transition-property: opacity, visibility; transition-duration: var(--d-3), 0s; transition-delay: 0s, var(--d-3);
+  }
+  .drop-ov[data-on], .crop-ov[data-open], .shot-view[data-open] { visibility: visible; transition-delay: 0s; }
+
+  /* Animations that leave no opacity behind (fill backwards) */
+  html[data-motion="on"] .view.is-active,
+  html[data-motion="on"] #view-home.is-active .rc, html[data-motion="on"] #view-home.is-active .hcard,
+  html[data-motion="on"] .lib-g .hcard, html[data-motion="on"] .disc-scope:not([hidden]),
+  html[data-motion="on"] .welcome:not([hidden]) .wc-card, html[data-motion="on"] .wc-step:not([hidden]),
+  .isx-sec.is-enter > *, .set-pane.is-enter > *, .mod-grid:not([data-state]) > .mod-card,
+  .w-list .w-row, .palette[data-open] .is-new, .pop[data-open] .menu-item, .sk-badge { animation-fill-mode: backwards; }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(calc(var(--shift) * 2)) scale(.98); } }
+
+  /* Dense fallback tints for non-blurred sticky bars and image chips */
+  html[data-wall="on"] .main .ct-top.is-stuck { background: rgba(17, 19, 25, .94); }
+  html[data-wall="on"][data-theme="light"] .main .ct-top.is-stuck { background: rgba(255, 255, 255, .94); }
+  .main .ct-bar { background: rgba(20, 21, 27, .97); }
+  .main .sk-hud .seg { background: rgba(0, 0, 0, .58); }
+  [data-theme="light"] .main .ct-bar { background: rgba(255, 255, 255, .97); }
+
+  .hero-chip, .hero-view, .c-banner-chip { background: rgba(10, 10, 12, .74); }
+  .hero-chip:hover { background: rgba(10, 10, 12, .86); }
+  .hcard > .pin { background: rgba(0, 0, 0, .66); }
+  .sk-t { background: rgba(0, 0, 0, .7); }
+  [data-cover="none"] .hero-view { background: var(--surface-2); }
+}

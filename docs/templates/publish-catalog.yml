@@ -1,0 +1,69 @@
+# GitHub Actions workflow template for publishing Lane themes (.lanetheme)
+# and plugins (.zip) together with a unified `lane-catalog.json` source feed.
+#
+# Copy this file to `.github/workflows/publish-catalog.yml` in your repository,
+# place `scripts/pack-release.js` in your repo (or adjust PACKAGE_DIR below),
+# and push a git tag like `v1.0.0`.
+
+name: Publish Lane Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  # Folder containing theme.json or addon.json (use "." if at repo root).
+  PACKAGE_DIR: '.'
+  CATALOG_FILE: 'lane-catalog.json'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pack archive & update lane-catalog.json
+        id: pack
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ -f "${PACKAGE_DIR}/theme.json" ]; then
+            ID=$(node -e "console.log(JSON.parse(require('fs').readFileSync('${PACKAGE_DIR}/theme.json','utf8')).id)")
+            ARCHIVE="dist/${ID}-${TAG}.lanetheme"
+          else
+            ID=$(node -e "console.log(JSON.parse(require('fs').readFileSync('${PACKAGE_DIR}/addon.json','utf8')).id)")
+            ARCHIVE="dist/${ID}-${TAG}.zip"
+          fi
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/$(basename "${ARCHIVE}")"
+          node scripts/pack-release.js "${PACKAGE_DIR}" \
+            --out "${ARCHIVE}" \
+            --url "${URL}" \
+            --catalog "${CATALOG_FILE}"
+          echo "archive=${ARCHIVE}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.pack.outputs.archive }}
+          generate_release_notes: true
+
+      - name: Commit updated lane-catalog.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${CATALOG_FILE}"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update ${CATALOG_FILE} for ${{ steps.pack.outputs.tag }}"
+            git push origin HEAD:main
+          fi

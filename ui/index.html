@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-cover="slim" data-surface="flat" data-cards="off" data-corners="normal" data-motion-style="crisp">
+<head>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <script src="i18n.js"></script>
+  <script src="logo.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lane</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css" data-lane-skin>
+  <link rel="stylesheet" href="components-2.css" data-lane-skin>
+  <link rel="stylesheet" href="dropdown.css" data-lane-skin>
+  <link rel="stylesheet" href="packs.css" data-lane-skin>
+  <link rel="stylesheet" href="foreign.css" data-lane-skin>
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="shell.css" data-lane-decor>
+  <link rel="stylesheet" href="shell-2.css" data-lane-skin>
+  <link rel="stylesheet" href="home.css" data-lane-decor>
+  <link rel="stylesheet" href="mods.css" data-lane-skin>
+  <link rel="stylesheet" href="servers.css" data-lane-skin>
+  <link rel="stylesheet" href="plugins.css" data-lane-skin>
+  <link rel="stylesheet" href="perf-dlg.css" data-lane-skin>
+  <link rel="stylesheet" href="doctor.css" data-lane-skin>
+  <link rel="stylesheet" href="content.css" data-lane-skin>
+  <link rel="stylesheet" href="project.css" data-lane-skin>
+  <link rel="stylesheet" href="author.css" data-lane-skin>
+  <link rel="stylesheet" href="palette.css" data-lane-skin>
+  <link rel="stylesheet" href="welcome.css" data-lane-skin>
+  <link rel="stylesheet" href="media.css" data-lane-skin>
+  <link rel="stylesheet" href="motion.css" data-lane-skin>
+  <link rel="stylesheet" href="inst-settings.css" data-lane-skin>
+  <link rel="stylesheet" href="game-settings.css" data-lane-skin>
+  <link rel="stylesheet" href="colors.css" data-lane-skin>
+  <link rel="stylesheet" href="crop.css" data-lane-skin>
+  <link rel="stylesheet" href="nav.css" data-lane-skin>
+  <link rel="stylesheet" href="settings.css" data-lane-skin>
+  <link rel="stylesheet" href="skins.css" data-lane-skin>
+  <link rel="stylesheet" href="icons.css" data-lane-decor>
+  <link rel="stylesheet" href="logo.css" data-lane-skin>
+  <link rel="stylesheet" href="mono.css" data-lane-decor>
+  <link rel="stylesheet" href="glass.css" data-lane-decor>
+  <link rel="stylesheet" href="frost.css">
+  <link rel="stylesheet" href="perf.css">
+  <script src="i18n-apply.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="dropdown.js" defer></script>
+  <script src="themes.js" defer></script>
+  <script src="addons.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="content-ops.js" defer></script>
+  <script src="mods.js" defer></script>
+  <script src="worlds.js" defer></script>
+  <script src="servers.js" defer></script>
+  <script src="boost.js" defer></script>
+  <script src="doctor.js" defer></script>
+  <script src="shots.js" defer></script>
+  <script src="logs.js" defer></script>
+  <script src="crash.js" defer></script>
+  <script src="packs.js" defer></script>
+  <script src="share.js" defer></script>
+  <script src="blocked.js" defer></script>
+  <script src="foreign.js" defer></script>
+  <script src="md.js" defer></script>
+  <script src="project.js" defer></script>
+  <script src="author.js" defer></script>
+  <script src="palette.js" defer></script>
+  <script src="welcome.js" defer></script>
+  <script src="folders.js" defer></script>
+  <script src="game-settings.js" defer></script>
+  <script src="colors.js" defer></script>
+  <script src="updates.js" defer></script>
+  <script src="library.js" defer></script>
+  <script src="peek.js" defer></script>
+  <script src="settings.js" defer></script>
+  <script src="theme-dev.js" defer></script>
+  <script src="drop.js" defer></script>
+  <script src="nav.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="skins.js" defer></script>
+</head>
+<body>
+  <div id="app" class="app" data-id="app" hidden>
+    <!-- Left rail: instances as cover tiles, create, settings -->
+    <nav class="rail" data-id="rail">
+      <div class="rail-logo" data-id="rail.logo" aria-hidden="true"><svg class="brand-svg" viewBox="10 10 80 80" fill="currentColor" aria-hidden="true"><path d="M 40.21 28.34 Q 41.83 20.00 50.33 20.00 L 77.33 20.00 Q 85.83 20.00 84.21 28.34 L 80.69 46.46 Q 79.22 54.00 71.54 54.00 L 68.72 54.00 Q 63.22 54.00 62.17 59.40 L 59.79 71.66 Q 58.17 80.00 49.67 80.00 L 22.67 80.00 Q 14.17 80.00 15.79 71.66 L 19.31 53.54 Q 20.78 46.00 28.46 46.00 L 31.28 46.00 Q 36.78 46.00 37.83 40.60 Z"/></svg></div>
+      <button class="rail-btn" data-view="home" data-tip="Библиотека" data-id="rail.home" aria-label="Библиотека">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.671 2.843a2 2 0 0 1 2.658 0l3.934 3.497.25-1.504a1 1 0 1 1 1.973.328L19.03 7.91l2.635 2.343a1 1 0 0 1-1.328 1.494l-.464-.412-.787 7.864A2 2 0 0 1 17.095 21H6.905a2 2 0 0 1-1.99-1.801l-.786-7.864-.465.412a1 1 0 0 1-1.328-1.494z"/></g></svg><span class="lbl">Библиотека</span>
+      </button>
+      <div class="rail-list" id="rail-list" data-id="rail.instances"></div>
+      <button class="rail-btn add" data-view="create" data-tip="Новая сборка" data-kbd="Ctrl N" data-id="rail.create" aria-label="Новая сборка">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 5a1 1 0 0 0-.993.883L11 8v3H8a1 1 0 0 0-.117 1.993L8 13h3v3a1 1 0 0 0 1.993.117L13 16v-3h3a1 1 0 0 0 .117-1.993L16 11h-3V8a1 1 0 0 0-1-1"/></g></svg><span class="lbl">Новая сборка</span>
+      </button>
+      <div data-slot="rail.end"></div>
+      <div class="rail-addons" id="rail-addons" data-id="rail.addons"></div>
+      <div class="rail-grow"></div>
+      <button class="rail-btn" data-view="discover" data-tip="Каталог" data-id="rail.discover" aria-label="Каталог">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m4.243 5.757c-.354-.353-4.95.707-6.364 2.122-1.414 1.414-2.475 6.01-2.122 6.364.354.353 4.95-.707 6.364-2.122 1.415-1.414 2.475-6.01 2.122-6.364M12 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></g></svg><span class="lbl">Каталог</span>
+      </button>
+      <button class="rail-btn" data-view="skins" data-tip="Скины" data-id="rail.skins" aria-label="Скины">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5.707 3.879A3 3 0 0 1 7.828 3c.79 0 1.948-.22 2.302.711a2.001 2.001 0 0 0 3.74 0c.354-.93 1.513-.71 2.302-.71a3 3 0 0 1 2.12.878L22 7.586a2 2 0 0 1 0 2.828l-1.478 1.478c-.52.52-1.246.689-1.9.526l.272 5.432A3 3 0 0 1 15.898 21H8.102a3 3 0 0 1-2.996-3.15l.272-5.432a1.996 1.996 0 0 1-1.9-.526L2 10.414a2 2 0 0 1 0-2.828z"/></g></svg><span class="lbl">Скины</span>
+      </button>
+      <button class="rail-btn" data-view="settings" data-tip="Настройки" data-id="rail.settings" aria-label="Настройки">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.586 2.1a2 2 0 0 1 2.7-.116l.128.117L15.314 4H18a2 2 0 0 1 1.994 1.85L20 6v2.686l1.9 1.9a2 2 0 0 1 .116 2.701l-.117.127-1.9 1.9V18a2 2 0 0 1-1.85 1.995L18 20h-2.685l-1.9 1.9a2 2 0 0 1-2.701.116l-.127-.116-1.9-1.9H6a2 2 0 0 1-1.995-1.85L4 18v-2.686l-1.9-1.9a2 2 0 0 1-.116-2.701l.116-.127 1.9-1.9V6a2 2 0 0 1 1.85-1.994L6 4h2.686zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></g></svg><span class="lbl">Настройки</span>
+      </button>
+    </nav>
+
+    <!-- Top bar: title, running indicator, account, window controls -->
+    <header class="top" data-id="topbar" data-tauri-drag-region>
+      <div class="nav-ctl" data-id="topbar.nav"><button class="nav-btn" id="nav-back" data-id="topbar.back" aria-label="Назад" data-tip="Назад" data-kbd="Alt ←" disabled><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="nonzero"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="M3.636 11.293a1 1 0 0 0 0 1.414l5.657 5.657a1 1 0 0 0 1.414-1.414L6.757 13H20a1 1 0 1 0 0-2H6.757l3.95-3.95a1 1 0 0 0-1.414-1.414l-5.657 5.657Z"/></g></svg></button><button class="nav-btn" id="nav-fwd" data-id="topbar.forward" aria-label="Вперёд" data-tip="Вперёд" data-kbd="Alt →" disabled><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="nonzero"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="m14.707 5.636 5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-1.414-1.414l3.95-3.95H4a1 1 0 1 1 0-2h13.243l-3.95-3.95a1 1 0 1 1 1.414-1.414Z"/></g></svg></button></div>
+      <nav class="crumbs-t" id="crumbs" data-id="topbar.crumbs" aria-label="Путь" data-tauri-drag-region></nav>
+      <div class="spacer" data-tauri-drag-region></div>
+      <button class="pal-trigger" id="pal-open" data-id="topbar.palette" aria-label="Командная строка">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg><span>Поиск</span><kbd data-pal-kbd>Ctrl K</kbd>
+      </button>
+      <div class="spacer" data-tauri-drag-region></div>
+      <div data-slot="topbar.end"></div>
+      <button type="button" class="running" id="running" data-id="topbar.running" hidden><i class="dot"></i><span id="running-text">Ничего не запущено</span></button>
+      <button class="btn btn-ghost account-btn" id="account-btn" data-id="account-button" data-menu="menu-account">
+        <img class="head" id="account-head" alt="">
+        <span class="acc-txt"><b class="lbl" id="account-name">Войти</b><span class="sub" id="account-kind">Нет аккаунта</span></span>
+        <svg class="mi caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="M12.707 15.707a1 1 0 0 1-1.414 0L5.636 10.05A1 1 0 1 1 7.05 8.636l4.95 4.95 4.95-4.95a1 1 0 0 1 1.414 1.414l-5.657 5.657Z"/></g></svg>
+      </button>
+      <div class="win-ctl" data-id="topbar.window">
+        <button class="win-btn" id="win-min" data-id="window.minimize" aria-label="Свернуть"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+        <button class="win-btn" id="win-max" data-id="window.maximize" aria-label="Развернуть"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg></button>
+        <button class="win-btn win-close" id="win-close" data-id="window.close" aria-label="Закрыть"><svg viewBox="0 0 12 12"><path d="m2.5 2.5 7 7m0-7-7 7"/></svg></button>
+      </div>
+    </header>
+<!-- Main area: one view at a time. Home = the last played instance. -->
+    <main class="main" data-id="main">
+      <div class="modal-view-scrim" id="modal-view-scrim" data-id="modal.scrim" hidden></div>
+      <section class="view" id="view-home" data-id="view.home">
+        <div class="home">
+          <h1 class="home-h" id="home-greet">Привет</h1>
+          <p class="home-day" id="home-day" data-id="home.day"></p>
+          <div class="plg-panels" id="home-panels" data-plg-place="home.panel" data-id="home.plugins"></div>
+          <div class="home-recent" id="home-recent" data-id="home.recent"></div>
+          <div class="sec-head home-sec lib-bar" data-id="home.library.bar"><h2>Все сборки</h2><span class="spacer"></span><label class="lib-q"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg><input class="field" id="lib-q" placeholder="Найти" spellcheck="false" data-id="home.library.search"></label><button type="button" class="btn btn-ghost lib-hid" id="lib-hid" data-id="home.library.hidden" aria-pressed="false" hidden></button><select class="field lib-sel" id="lib-sort" aria-label="Сортировка" data-id="home.library.sort"><option value="played">Последняя игра</option><option value="name">Название</option><option value="created">Дата создания</option><option value="time">Время в игре</option><option value="manual">Вручную</option></select><select class="field lib-sel" id="lib-by" aria-label="Группировка" data-id="home.library.group"><option value="group">По группам</option><option value="loader">По загрузчику</option><option value="version">По версии</option><option value="none">Без групп</option></select></div>
+          <div class="home-row" id="home-all" data-id="home.all"></div>
+          <div data-slot="home.end"></div>
+        </div>
+        <footer class="home-bar" id="home-bar" data-id="home.bar" hidden>
+          <button class="hb-open" id="hb-open" data-id="home.bar.open"><i id="hb-cover"></i><span class="t"><b id="hb-name"></b><span id="hb-meta"></span></span></button>
+          <div class="hb-mid"><span class="chip" id="hb-played"></span></div>
+          <div data-slot="home.bar.end"></div>
+          <button class="btn btn-primary play-btn home-play" id="home-play" data-id="home.play"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5.669 4.76a1.469 1.469 0 0 1 2.04-1.177c1.062.454 3.442 1.533 6.462 3.276 3.021 1.744 5.146 3.267 6.069 3.958.788.591.79 1.763.001 2.356-.914.687-3.013 2.19-6.07 3.956-3.06 1.766-5.412 2.832-6.464 3.28-.906.387-1.92-.2-2.038-1.177-.138-1.142-.396-3.735-.396-7.237 0-3.5.257-6.092.396-7.235"/></g></svg><span class="lbl" id="hp-label">Играть</span></button>
+        </footer>
+      </section>
+      <section class="view" id="view-instance" data-id="view.instance">
+        <header class="hero" id="ip-hero" data-id="instance.hero">
+          <div class="hero-img" id="ip-cover"></div>
+          <div class="hero-tools" data-id="instance.cover.tools">
+            <div class="hero-view" id="ip-cover-view" role="group" aria-label="Вид обложки" data-id="instance.cover.view">
+              <button type="button" data-cover-set="big" data-tip="Большая обложка" aria-label="Большая обложка"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 2h14v9H5zm0 11v3h14v-3z"/></g></svg></button>
+              <button type="button" data-cover-set="slim" data-tip="Узкая обложка" aria-label="Узкая обложка"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm16 0H5v3h14zM5 19v-9h4v9zm6 0h8v-9h-8z"/></g></svg></button>
+              <button type="button" data-cover-set="none" data-tip="Без обложки" aria-label="Без обложки"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm16 0H5v14h14zm-7 2a1 1 0 0 1 1 1v3h3a1 1 0 1 1 0 2h-3v3a1 1 0 1 1-2 0v-3H8a1 1 0 1 1 0-2h3V8a1 1 0 0 1 1-1"/></g></svg></button>
+            </div>
+            <button class="hero-chip" id="ip-cover-btn" data-menu="menu-cover" data-id="instance.cover.change">Сменить обложку</button>
+          </div>
+          <div class="hero-body">
+            <div class="grow">
+              <h1 id="ip-name"></h1>
+              <div class="meta-line"><span id="ip-loader">Vanilla</span><span class="mono" id="ip-version"></span><i class="sep" id="ip-pack-sep" hidden></i><span id="ip-pack" data-id="instance.pack" hidden></span><i class="sep"></i><span id="ip-played"></span><i class="sep"></i><span>создана <span id="ip-created"></span></span></div>
+            </div>
+            <div class="play-row" data-id="instance.play">
+              <button class="btn pack-upd" id="ip-update" data-id="instance.pack.update" hidden><span class="lbl"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M20 15a1 1 0 0 1 1 1v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a1 1 0 1 1 2 0v4h14v-4a1 1 0 0 1 1-1M12 2a1 1 0 0 1 1 1v10.243l2.536-2.536a1 1 0 1 1 1.414 1.414l-4.066 4.066a1.25 1.25 0 0 1-1.768 0L7.05 12.121a1 1 0 1 1 1.414-1.414L11 13.243V3a1 1 0 0 1 1-1"/></g></svg><span class="t">Обновить</span></span></button>
+              <button class="btn pack-upd" id="ip-blocked" data-id="instance.pack.blocked" data-tip="Файлы, которые автор разрешает скачать только с сайта CurseForge" hidden><span class="lbl"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2m0-9a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0V7a1 1 0 0 1 1-1"/></g></svg><span class="t">Докачать</span></span></button>
+              <span class="plg-acts" data-plg-place="instance.toolbar"></span>
+              <button class="btn btn-icon btn-ghost" data-menu="menu-instance" data-tip="Действия со сборкой" data-id="instance.more" aria-label="Ещё">
+                <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M6 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3"/></g></svg>
+              </button>
+              <button class="btn btn-primary play-btn" id="play" data-id="game.play">
+                <span class="lbl"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5.669 4.76a1.469 1.469 0 0 1 2.04-1.177c1.062.454 3.442 1.533 6.462 3.276 3.021 1.744 5.146 3.267 6.069 3.958.788.591.79 1.763.001 2.356-.914.687-3.013 2.19-6.07 3.956-3.06 1.766-5.412 2.832-6.464 3.28-.906.387-1.92-.2-2.038-1.177-.138-1.142-.396-3.735-.396-7.237 0-3.5.257-6.092.396-7.235"/></g></svg><span id="play-label">Играть</span></span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <div class="play-status" id="play-status" hidden>
+          <div class="line"><span id="ps-stage">Подготовка</span><span class="mono num" id="ps-count"></span><button type="button" class="btn btn-sm btn-ghost" id="ps-cancel" data-id="game.cancel" hidden>Отмена</button></div>
+          <div class="progress" id="ps-bar"><i></i></div>
+        </div>
+        <div class="inst-body">
+          <div class="plg-panels" data-plg-place="instance.overview" data-id="instance.plugins"></div>
+          <nav class="tabs" id="ip-tabs" data-id="instance.tabs">
+            <button data-tab="content" aria-selected="true">Контент</button>
+            <button data-tab="worlds">Миры</button>
+            <button data-tab="servers">Серверы</button>
+            <button data-tab="shots">Скриншоты</button>
+            <button data-tab="logs">Логи</button>
+          </nav>
+          <div class="tab-body" id="tab-worlds" data-id="instance.worlds" hidden>
+            <div class="table-empty"><b>Миров пока нет</b></div>
+          </div>
+          <div class="tab-body" id="tab-content" data-id="instance.content">
+            <div class="ct-top" id="ct-top" data-id="instance.content.top">
+            <div class="toolbar ct-tools" id="mods-tools">
+              <nav class="seg" id="mods-kind" data-id="instance.content.kind">
+                <button data-kind="mod" aria-selected="true">Моды</button>
+                <button data-kind="resourcepack">Ресурспаки</button>
+                <button data-kind="datapack">Датапаки</button>
+                <button data-kind="shader">Шейдеры</button>
+              </nav>
+              <select class="field disc-target" id="mods-world" aria-label="Мир" data-id="instance.content.world" hidden></select>
+              <label class="field-wrap grow">
+                <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg>
+                <input class="field" id="mods-filter" placeholder="Найти в сборке" data-id="instance.content.search" autocomplete="off" spellcheck="false">
+              </label>
+              <button class="btn btn-ghost ct-tool" id="ct-sort" type="button" data-menu="menu-ct-sort" data-id="instance.content.sort" aria-label="Сортировка"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M17.293 3.465a1 1 0 0 1 1.32-.084l.094.084 2.828 2.828a1 1 0 0 1-1.32 1.497l-.094-.083L19 6.586V19a1 1 0 0 1-1.993.117L17 19V6.586l-1.121 1.121a1 1 0 0 1-1.498-1.32l.083-.094zM13 18a1 1 0 0 1 .117 1.993L13 20H4a1 1 0 0 1-.117-1.993L4 18zm0-7a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2zm-2-7a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2z"/></g></svg><span id="ct-sort-lbl">А–Я</span></button>
+              <button class="btn btn-ghost ct-tool" id="ct-filter" type="button" data-menu="pop-ct-filter" data-id="instance.content.filter"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M3 4.5A1.5 1.5 0 0 1 4.5 3h15A1.5 1.5 0 0 1 21 4.5v2.086A2 2 0 0 1 20.414 8L15 13.414v7.424a1.1 1.1 0 0 1-1.592.984l-3.717-1.858A1.25 1.25 0 0 1 9 18.846v-5.432L3.586 8A2 2 0 0 1 3 6.586zM5 5v1.586l5.56 5.56a1.5 1.5 0 0 1 .44 1.061v5.175l2 1v-6.175c0-.398.158-.78.44-1.06L19 6.585V5z"/></g></svg><span>Фильтр</span><b class="ct-count" id="ct-filter-n" hidden></b></button>
+              <button class="btn btn-icon btn-ghost" id="ct-view" type="button" data-menu="menu-ct-view" data-tip="Вид" aria-label="Вид" data-id="instance.content.view"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm6 2H5v14h6zm2 14V5h6v14z"/></g></svg></button>
+              <button class="btn btn-icon btn-ghost" id="ct-upload" type="button" data-tip="Загрузить файлы" aria-label="Загрузить файлы" data-id="instance.content.upload"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M8 9v2H5v9h14v-9h-3V9h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zm4.884-6.531 3.359 3.358a1 1 0 1 1-1.415 1.415L13 5.413V15a1 1 0 1 1-2 0V5.413L9.172 7.242a1 1 0 1 1-1.415-1.415l3.36-3.358a1.25 1.25 0 0 1 1.767 0"/></g></svg></button>
+              <button class="btn btn-icon btn-ghost" id="ct-refresh" type="button" data-tip="Обновить список" aria-label="Обновить список" data-id="instance.content.refresh"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M2 12.08c-.006-.862.91-1.356 1.618-.975l.095.058 2.678 1.804c.972.655.377 2.143-.734 2.007l-.117-.02-1.063-.234a8.002 8.002 0 0 0 14.804.605 1 1 0 0 1 1.82.828c-1.987 4.37-6.896 6.793-11.687 5.509A10.003 10.003 0 0 1 2 12.08m.903-4.228C4.89 3.482 9.799 1.06 14.59 2.343a10.002 10.002 0 0 1 7.414 9.581c.007.863-.91 1.358-1.617.976l-.096-.058-2.678-1.804c-.972-.655-.377-2.143.734-2.007l.117.02 1.063.234A8.002 8.002 0 0 0 4.723 8.68a1 1 0 1 1-1.82-.828"/></g></svg></button>
+              <button class="btn" id="mods-update-all" type="button" data-id="instance.content.update-all" hidden><span class="lbl">Обновить все</span></button>
+              <button class="btn btn-primary" id="mods-add" type="button" data-view="discover" data-id="instance.content.add"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M11 20a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7z"/></g></svg><span class="lbl">Добавить</span></button>
+            </div>
+            <div class="ct-pills" id="ct-pills" data-id="instance.content.pills" role="tablist" aria-label="Быстрые фильтры"></div>
+            </div>
+            <div id="mods-list" data-id="instance.mods"></div>
+            <div class="ct-bar" id="ct-bar" data-id="instance.content.selection" role="toolbar" aria-label="Выбранное">
+              <b class="ct-bar-n" id="ct-bar-n"></b>
+              <button class="btn btn-sm btn-ghost" id="ct-bar-clear" type="button">Снять</button>
+              <i class="ct-bar-sep"></i>
+              <button class="btn btn-sm btn-ghost ct-ok" id="ct-bar-update" type="button" hidden><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M20 15a1 1 0 0 1 1 1v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a1 1 0 1 1 2 0v4h14v-4a1 1 0 0 1 1-1M12 2a1 1 0 0 1 1 1v10.243l2.536-2.536a1 1 0 1 1 1.414 1.414l-4.066 4.066a1.25 1.25 0 0 1-1.768 0L7.05 12.121a1 1 0 1 1 1.414-1.414L11 13.243V3a1 1 0 0 1 1-1"/></g></svg><span class="lbl">Обновить</span></button>
+              <button class="btn btn-sm btn-ghost" id="ct-bar-on" type="button"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m3.535 4.381a1 1 0 0 1 1.498 1.32l-.083.094-5.586 5.587a1.1 1.1 0 0 1-1.46.085l-.096-.085-2.758-2.758a1 1 0 0 1 1.32-1.498l.094.084 2.122 2.121 4.95-4.95Z"/></g></svg><span class="lbl">Включить</span></button>
+              <button class="btn btn-sm btn-ghost" id="ct-bar-off" type="button"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m4 7a1 1 0 0 1 .117 1.993L16 13H8a1 1 0 0 1-.117-1.993L8 11z"/></g></svg><span class="lbl">Выключить</span></button>
+              <button class="btn btn-sm btn-ghost" id="ct-bar-share" type="button" data-menu="menu-ct-share"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M10.114 4.491c.076-.795.906-1.45 1.743-.972 1.74 1.019 3.382 2.18 4.97 3.421 1.96 1.548 3.533 3.007 4.647 4.172.483.507.438 1.308-.024 1.792a42.072 42.072 0 0 1-3.495 3.228c-1.938 1.587-3.945 3.125-6.13 4.358-.741.418-1.544-.06-1.687-.801l-.017-.113-.227-3.574c-1.816.038-3.574.662-4.98 1.823l-.265.222-.128.104-.247.192c-.04.03-.08.06-.12.088l-.23.16a4.72 4.72 0 0 1-.218.135l-.206.111C2.534 19.314 2 18.892 2 17c0-4.404 3.245-8.323 7.632-8.917l.259-.031zm1.909 1.474-.192 3.472a.5.5 0 0 1-.447.47l-1.361.142c-3.065.366-5.497 2.762-5.948 5.894a9.952 9.952 0 0 1 5.135-1.912l.397-.023 1.704-.036a.5.5 0 0 1 .51.472l.197 3.596c1.603-1.021 3.131-2.196 4.664-3.45a43.717 43.717 0 0 0 2.857-2.595l-.258-.256-.556-.533a48.15 48.15 0 0 0-3.134-2.693 46.172 46.172 0 0 0-3.568-2.548"/></g></svg><span class="lbl">Поделиться</span></button>
+              <button class="btn btn-sm btn-ghost ct-danger" id="ct-bar-del" type="button"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M14.28 2a2 2 0 0 1 1.897 1.368L16.72 5H20a1 1 0 1 1 0 2l-.003.071-.867 12.143A3 3 0 0 1 16.138 22H7.862a3 3 0 0 1-2.992-2.786L4.003 7.07A1.01 1.01 0 0 1 4 7a1 1 0 0 1 0-2h3.28l.543-1.632A2 2 0 0 1 9.721 2zm3.717 5H6.003l.862 12.071a1 1 0 0 0 .997.929h8.276a1 1 0 0 0 .997-.929zM10 10a1 1 0 0 1 .993.883L11 11v5a1 1 0 0 1-1.993.117L9 16v-5a1 1 0 0 1 1-1m4 0a1 1 0 0 1 1 1v5a1 1 0 1 1-2 0v-5a1 1 0 0 1 1-1m.28-6H9.72l-.333 1h5.226z"/></g></svg><span class="lbl">Удалить</span></button>
+            </div>
+          </div>
+          <div class="tab-body" id="tab-servers" data-id="instance.servers" hidden></div>
+          <div class="tab-body" id="tab-shots" data-id="instance.shots" hidden></div>
+          <div class="tab-body" id="tab-logs" data-id="instance.logs" hidden>
+            <div class="toolbar">
+              <nav class="seg" id="log-level" data-id="instance.logs.level">
+                <button data-lv="all" aria-selected="true">Все</button>
+                <button data-lv="warn">Предупреждения</button>
+                <button data-lv="error">Ошибки</button>
+              </nav>
+              <label class="field-wrap grow">
+                <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg>
+                <input class="field" id="log-find" placeholder="Найти в логе" spellcheck="false" data-id="instance.logs.search">
+              </label>
+              <span class="log-tools-n" id="log-hits"></span>
+              <span class="log-live" id="log-live" hidden><i class="live"></i>Игра запущена</span>
+              <select class="field lib-sel log-file" id="log-file" aria-label="Файл лога" data-id="instance.logs.file"><option value="output">Вывод запуска</option><option value="prev">Прошлый запуск</option><option value="latest">Лог игры</option></select>
+              <button type="button" class="btn btn-sm btn-ghost" id="log-wrap" aria-pressed="true" data-id="instance.logs.wrap">Перенос строк</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="log-clear" data-id="instance.logs.clear">Очистить</button>
+              <span class="plg-acts" data-plg-place="logs.toolbar"></span>
+              <button class="btn btn-icon btn-ghost" id="log-copy" data-tip="Скопировать" aria-label="Скопировать" data-id="instance.logs.copy"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M19 2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2zm-4 6H5v12h10zm-5 7a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2zm9-11H9v2h6a2 2 0 0 1 2 2v8h2zm-7 7a1 1 0 0 1 .117 1.993L12 13H8a1 1 0 0 1-.117-1.993L8 11z"/></g></svg></button>
+              <button class="btn btn-icon btn-ghost" id="log-folder" data-tip="Открыть папку" aria-label="Открыть папку" data-id="instance.logs.folder"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M9.52 3a2 2 0 0 1 1.442.614l.12.137L12.48 5.5H19a2 2 0 0 1 1.995 1.85L21 7.5v1.53a2.001 2.001 0 0 1 1.61 2.398l-.038.147-2.4 8a2 2 0 0 1-1.752 1.418l-.164.007H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zm11.136 8H6.744l-2.4 8h13.912zM9.519 5H4v8.187l.828-2.762A2 2 0 0 1 6.744 9H19V7.5h-6.52a2 2 0 0 1-1.561-.75z"/></g></svg></button>
+            </div>
+            <div class="log-wrap">
+              <div class="log-view" id="log-view" data-id="instance.logs.view" tabindex="0"></div>
+              <button class="btn btn-sm log-jump" id="log-jump" type="button" hidden><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="nonzero"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="m11 17.243-3.95-3.95a1 1 0 1 0-1.414 1.414l5.657 5.657a1 1 0 0 0 1.414 0l5.657-5.657a1 1 0 0 0-1.414-1.414L13 17.243V4a1 1 0 1 0-2 0v13.243Z"/></g></svg><span class="t"></span></button>
+            </div>
+          </div>
+          <div data-slot="instance.end"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-addon" data-id="view.addon">
+        <div class="addon-page" id="addon-page"></div>
+      </section>
+      <section class="view" id="view-empty" data-id="view.empty">
+        <div class="narrow empty-lib">
+          <div class="el-art" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h1 class="page-h">Сборок пока нет</h1>
+          <p class="el-sub">Сборка — это отдельная копия Minecraft со своей версией, модами и мирами. Начните с чистой или перенесите готовую.</p>
+          <div class="el-grid" data-id="empty.actions">
+            <button type="button" class="el-card is-main" data-view="create" data-id="empty.create"><i><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 5a1 1 0 0 0-.993.883L11 8v3H8a1 1 0 0 0-.117 1.993L8 13h3v3a1 1 0 0 0 1.993.117L13 16v-3h3a1 1 0 0 0 .117-1.993L16 11h-3V8a1 1 0 0 0-1-1"/></g></svg></i><b>Новая сборка</b><span>Версия, загрузчик и моды — на ваш вкус</span></button>
+            <button type="button" class="el-card" id="el-import" data-id="empty.import"><i><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M2.172 4.44A1 1 0 0 1 3 4h11a1 1 0 0 1 .928.629l.751 1.876.34-1.701A1 1 0 0 1 17 4h4a1 1 0 0 1 .98 1.196L21 10.1V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.807L2.072 5.37a1 1 0 0 1 .1-.932ZM6 11v7h9v-7zm11 0v7h2v-7zm2.18-2 .6-3h-1.96l-.6 3zm-4.657 0-1.2-3H4.477l1.2 3zM11 16a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1"/></g></svg></i><b>Импорт .mrpack</b><span>Готовый модпак из файла</span></button>
+            <button type="button" class="el-card" id="el-foreign" data-id="empty.foreign"><i><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M9.52 3a2 2 0 0 1 1.442.614l.12.137L12.48 5.5H19a2 2 0 0 1 1.995 1.85L21 7.5v1.53a2.001 2.001 0 0 1 1.61 2.398l-.038.147-2.4 8a2 2 0 0 1-1.752 1.418l-.164.007H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zm11.136 8H6.744l-2.4 8h13.912zM9.519 5H4v8.187l.828-2.762A2 2 0 0 1 6.744 9H19V7.5h-6.52a2 2 0 0 1-1.561-.75z"/></g></svg></i><b>Из других лаунчеров</b><span>Prism, CurseForge, Modrinth App и другие</span></button>
+            <button type="button" class="el-card" data-view="discover" data-id="empty.discover"><i><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m4.243 5.757c-.354-.353-4.95.707-6.364 2.122-1.414 1.414-2.475 6.01-2.122 6.364.354.353 4.95-.707 6.364-2.122 1.415-1.414 2.475-6.01 2.122-6.364M12 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></g></svg></i><b>Каталог</b><span>Модпаки и моды из каталога</span></button>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-create" data-id="view.create">
+        <form class="narrow" id="create-form" data-id="create.form" autocomplete="off">
+          <h1 class="page-h">Новая сборка</h1>
+          <div class="seg c-mode" id="c-mode" data-id="create.mode">
+            <button type="button" data-mode="new" aria-selected="true">С нуля</button>
+            <button type="button" data-mode="import">Импорт</button>
+          </div>
+          <div id="c-panel-new">
+            <div class="c-art" data-id="create.art">
+              <button type="button" class="c-banner" id="c-banner" data-id="create.banner" aria-label="Своя обложка"><span class="c-banner-chip">Своя обложка</span></button>
+              <button type="button" class="c-icon" id="c-icon" data-id="create.icon" aria-label="Своя иконка" data-tip="Своя иконка"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M11 20a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7z"/></g></svg></button>
+              <button type="button" class="c-icon-x" id="c-icon-x" aria-label="Убрать иконку" data-tip="Убрать иконку" hidden><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="m12 13.414 5.657 5.657a1 1 0 0 0 1.414-1.414L13.414 12l5.657-5.657a1 1 0 0 0-1.414-1.414L12 10.586 6.343 4.929A1 1 0 0 0 4.93 6.343L10.586 12l-5.657 5.657a1 1 0 1 0 1.414 1.414z"/></g></svg></button>
+            </div>
+            <div class="cover-strip c-covers" id="c-covers" data-id="create.covers"></div>
+            <label class="label" for="c-name">Название</label>
+            <input class="field" id="c-name" name="name" placeholder="Моя сборка" required maxlength="64" data-id="create.name">
+            <span class="label">Загрузчик</span>
+            <div class="pick" id="c-loader" data-id="create.loader">
+              <button type="button" data-loader="vanilla" aria-pressed="true">Ванилла<small>чистая игра</small></button>
+              <button type="button" data-loader="fabric" aria-pressed="false">Fabric<small>моды</small></button>
+              <button type="button" data-loader="forge" aria-pressed="false">Forge<small>классика</small></button>
+              <button type="button" data-loader="neoforge" aria-pressed="false">NeoForge<small>новый Forge</small></button>
+              <button type="button" data-loader="quilt" aria-pressed="false">Quilt<small>и моды Fabric</small></button>
+            </div>
+            <label class="label" for="c-version">Версия игры</label>
+            <select class="field" id="c-version" name="version" required data-id="create.version"></select>
+            <label class="check-line"><input type="checkbox" id="c-snapshots"> Показывать снапшоты</label>
+            <div class="form-foot">
+              <div class="spacer"></div>
+              <button type="button" class="btn" id="c-cancel" data-id="create.cancel"><span class="lbl">Отмена</span></button>
+              <button type="submit" class="btn btn-primary" id="c-submit" data-id="create.submit"><span class="lbl">Создать</span></button>
+            </div>
+          </div>
+          <div class="c-imports" id="c-panel-import" hidden>
+            <button type="button" class="el-card" id="c-import" data-id="create.import"><i><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M2.172 4.44A1 1 0 0 1 3 4h11a1 1 0 0 1 .928.629l.751 1.876.34-1.701A1 1 0 0 1 17 4h4a1 1 0 0 1 .98 1.196L21 10.1V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.807L2.072 5.37a1 1 0 0 1 .1-.932ZM6 11v7h9v-7zm11 0v7h2v-7zm2.18-2 .6-3h-1.96l-.6 3zm-4.657 0-1.2-3H4.477l1.2 3zM11 16a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1"/></g></svg></i><b>Импорт .mrpack</b><span>Готовый модпак из файла</span></button>
+            <input type="file" id="c-import-file" accept=".mrpack" hidden>
+            <button type="button" class="el-card" id="c-foreign" data-id="create.foreign"><i><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M9.52 3a2 2 0 0 1 1.442.614l.12.137L12.48 5.5H19a2 2 0 0 1 1.995 1.85L21 7.5v1.53a2.001 2.001 0 0 1 1.61 2.398l-.038.147-2.4 8a2 2 0 0 1-1.752 1.418l-.164.007H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zm11.136 8H6.744l-2.4 8h13.912zM9.519 5H4v8.187l.828-2.762A2 2 0 0 1 6.744 9H19V7.5h-6.52a2 2 0 0 1-1.561-.75z"/></g></svg></i><b>Из других лаунчеров</b><span>Prism, CurseForge, Modrinth App и другие</span></button>
+            <button type="button" class="el-card" id="c-code" data-id="create.code"><i><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M10.232 10.231a5 5 0 0 1 6.89-.172l.181.172 2.828 2.829a5 5 0 0 1-6.89 7.243l-.18-.172-2.122-2.122a1 1 0 0 1 1.32-1.497l.094.083 2.122 2.122a3 3 0 0 0 4.377-4.1l-.135-.143-2.828-2.828a3 3 0 0 0-4.243 0 1 1 0 0 1-1.414-1.415M3.868 3.867a5 5 0 0 1 6.89-.172l.181.172L13.06 5.99a1 1 0 0 1-1.32 1.497l-.094-.083-2.121-2.121A3 3 0 0 0 5.147 9.38l.135.144 2.829 2.829a3 3 0 0 0 4.242 0 1 1 0 1 1 1.415 1.414 5 5 0 0 1-6.89.172l-.182-.172-2.828-2.829a5 5 0 0 1 0-7.07Z"/></g></svg></i><b>По коду</b><span>Ссылка или код сборки от друга</span></button>
+          </div>
+          <div class="play-status" id="c-import-status" hidden>
+            <div class="line"><span id="ci-stage"></span><span class="mono num" id="ci-count"></span></div>
+            <div class="progress" id="ci-bar"><i></i></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="view" id="view-accounts" data-id="view.accounts">
+        <div class="narrow">
+          <h1 class="page-h">Аккаунты</h1>
+          <div class="acc-list" id="acc-page" data-id="accounts.list"></div>
+          <div class="acc-add-h">Добавить аккаунт</div>
+          <div class="acc-actions">
+            <button class="btn btn-primary" data-open="dlg-login" data-id="accounts.add.microsoft"><span class="lbl">Войти через Microsoft</span></button>
+            <button class="btn" data-open="dlg-offline" id="acc-offline" data-id="accounts.add.offline" hidden><span class="lbl">Офлайн-профиль</span></button>
+            <button class="btn btn-ghost" data-view="plugins" data-id="accounts.add.provider"><span class="lbl">Сторонний сервис</span></button>
+          </div>
+          <div class="acc-hints" id="acc-hints" data-id="accounts.hints"></div>
+          <div data-slot="accounts.end"></div>
+        </div>
+      </section>
+      <section class="view" id="view-skins" data-id="view.skins">
+        <div class="narrow skins" data-id="skins.page">
+          <div class="sk-empty" id="sk-empty" data-id="skins.empty" hidden><p id="sk-empty-t"></p><button class="btn btn-primary" data-open="dlg-login"><span class="lbl">Войти через Microsoft</span></button></div>
+          <div class="sk-body" id="sk-body">
+            <aside class="sk-left" data-id="skins.stage">
+              <div class="sk-stage" id="sk-stage" data-id="skins.view">
+                <div class="sk-floor"></div>
+                <canvas id="sk-canvas" aria-label="Скин в 3D, потяните, чтобы повернуть"></canvas>
+                <span class="sk-badge" id="sk-badge" hidden><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 4c2.787 0 5.263 1.257 7.026 2.813.885.781 1.614 1.658 2.128 2.531.505.857.846 1.786.846 2.656 0 .87-.34 1.799-.846 2.656-.514.873-1.243 1.75-2.128 2.531C17.263 18.743 14.786 20 12 20c-2.787 0-5.263-1.257-7.026-2.813-.885-.781-1.614-1.658-2.128-2.531C2.34 13.799 2 12.87 2 12c0-.87.34-1.799.846-2.656.514-.873 1.243-1.75 2.128-2.531C6.737 5.257 9.214 4 12 4m0 2c-2.184 0-4.208.993-5.702 2.312-.744.656-1.332 1.373-1.729 2.047C4.163 11.049 4 11.62 4 12c0 .38.163.951.569 1.641.397.674.985 1.39 1.729 2.047C7.792 17.007 9.816 18 12 18s4.208-.993 5.702-2.312c.744-.657 1.332-1.373 1.729-2.047.406-.69.569-1.261.569-1.641 0-.38-.163-.951-.569-1.641-.397-.674-.985-1.39-1.729-2.047C16.208 6.993 14.184 6 12 6m0 3c.088 0 .175.004.261.011a2 2 0 0 0 2.728 2.728A3 3 0 1 1 12 9"/></g></svg>Предпросмотр</span>
+                <div class="sk-hud">
+                  <div class="seg" id="sk-anim" data-id="skins.anim" aria-label="Анимация"><button type="button" data-v="idle" aria-selected="true">Стоит</button><button type="button" data-v="walk">Идёт</button><button type="button" data-v="run">Бежит</button><button type="button" data-v="fly">Летит</button></div>
+                  <button type="button" class="sk-ibtn" id="sk-ely" aria-pressed="false" title="Элитры вместо плаща" aria-label="Элитры вместо плаща"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5.708 13.35c.625-1.92 1.75-4.379 3.757-6.386 3.934-3.934 9.652-4.515 9.797-4.53a1.005 1.005 0 0 1 .944.454c.208.313 1.38 2.283-.191 4.663a2.63 2.63 0 0 1-.276.344.996.996 0 0 1-.03.37c-.19.689-.434 1.412-.75 2.135-.551 1.263-1.328 2.54-2.423 3.636-2.05 2.05-4.742 2.991-6.844 3.43a19.357 19.357 0 0 1-2.883.378C6.778 18.09 6.5 20.57 6.5 21a1 1 0 1 1-2 0c0-.571.116-1.67.221-2.56.205-1.732.446-3.427.987-5.09m12.637-6.9c.527-.8.52-1.48.415-1.92-1.527.275-5.219 1.186-7.881 3.849-1.704 1.703-2.7 3.84-3.269 5.59a17.75 17.75 0 0 0-.494 1.85 17.417 17.417 0 0 0 2.167-.31c1.92-.402 4.179-1.228 5.838-2.888.85-.85 1.484-1.857 1.954-2.905-.976.52-2.018.986-2.759 1.233a1 1 0 1 1-.632-1.898c.674-.225 1.758-.713 2.754-1.265.494-.274.946-.553 1.301-.808.384-.276.56-.46.606-.529Z"/></g></svg></button>
+                </div>
+                <div class="sk-load" aria-hidden="true"></div>
+              </div>
+              <div class="sk-bar" data-id="skins.bar">
+                <div class="sk-who"><b id="sk-name"></b><span id="sk-meta"></span></div>
+                <div class="sk-acts" id="sk-acts-cur"><button type="button" class="btn btn-ghost" id="sk-edit"><span class="lbl">Изменить</span></button></div>
+                <div class="sk-acts" id="sk-acts-pend" hidden><button type="button" class="btn btn-ghost" id="sk-cancel"><span class="lbl">Отмена</span></button><button type="button" class="btn" id="sk-keep" hidden><span class="lbl">В библиотеку</span></button><button type="button" class="btn btn-primary" id="sk-apply"><span class="lbl">Надеть</span></button></div>
+              </div>
+            </aside>
+            <div class="sk-right">
+              <div class="sk-top"><h1 class="page-h">Скины</h1><label class="sk-q"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg><input class="field" id="sk-q" type="search" placeholder="Найти скин" autocomplete="off" spellcheck="false"></label></div>
+              <section class="sk-sec" data-id="skins.saved"><h2 class="sk-h"><span>Мои скины</span><i id="sk-saved-n"></i></h2><div class="sk-grid" id="sk-saved"></div></section>
+              <section class="sk-sec" id="sk-capes-sec" data-id="skins.capes" hidden><h2 class="sk-h"><span>Плащ</span></h2><div class="sk-capes" id="sk-capes"></div></section>
+              <div id="sk-defaults"></div>
+            </div>
+          </div>
+          <input type="file" id="sk-file" accept="image/png" hidden>
+          <div data-slot="skins.end"></div>
+        </div>
+      </section>
+      <section class="view" id="view-discover" data-id="view.discover">
+        <div class="narrow">
+          <div class="disc-scope" id="disc-scope" data-id="discover.scope" hidden>
+            <button class="btn btn-icon disc-scope-back" id="disc-scope-back" aria-label="К сборке" title="К сборке" data-id="discover.scope.back"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="nonzero"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="M3.636 11.293a1 1 0 0 0 0 1.414l5.657 5.657a1 1 0 0 0 1.414-1.414L6.757 13H20a1 1 0 1 0 0-2H6.757l3.95-3.95a1 1 0 0 0-1.414-1.414l-5.657 5.657Z"/></g></svg></button>
+            <i class="disc-scope-ico" id="disc-scope-ico" aria-hidden="true"></i>
+            <div class="disc-scope-t"><span class="s">Установка в</span><b id="disc-scope-name"></b></div>
+            <div class="disc-scope-tags" id="disc-scope-tags"></div>
+          </div>
+          <h1 class="page-h">Каталог</h1>
+          <div class="disc-segs">
+          <nav class="seg disc-kind" id="disc-kind" data-id="discover.kind">
+            <button data-kind="modpack" aria-selected="true">Сборки</button>
+            <button data-kind="mod">Моды</button>
+            <button data-kind="resourcepack">Ресурспаки</button>
+            <button data-kind="datapack">Датапаки</button>
+            <button data-kind="shader">Шейдеры</button>
+          </nav>
+          <nav class="seg disc-src" id="disc-src" data-id="discover.source" aria-label="Каталог">
+            <button data-src="modrinth" aria-selected="true"><svg class="mi src-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.252.004a11.78 11.768 0 0 0-8.92 3.73 11 10.999 0 0 0-2.17 3.11 11.37 11.359 0 0 0-1.16 5.169c0 1.42.17 2.5.6 3.77.24.759.77 1.899 1.17 2.529a12.3 12.298 0 0 0 8.85 5.639c.44.05 2.54.07 2.76.02.2-.04.22.1-.26-1.7l-.36-1.37-1.01-.06a8.5 8.489 0 0 1-5.18-1.8 5.34 5.34 0 0 1-1.3-1.26c0-.05.34-.28.74-.5a37.572 37.545 0 0 1 2.88-1.629c.03 0 .5.45 1.06.98l1 .97 2.07-.43 2.06-.43 1.47-1.47c.8-.8 1.48-1.5 1.48-1.52 0-.09-.42-1.63-.46-1.7-.04-.06-.2-.03-1.02.18-.53.13-1.2.3-1.45.4l-.48.15-.53.53-.53.53-.93.1-.93.07-.52-.5a2.7 2.7 0 0 1-.96-1.7l-.13-.6.43-.57c.68-.9.68-.9 1.46-1.1.4-.1.65-.2.83-.33.13-.099.65-.579 1.14-1.069l.9-.9-.7-.7-.7-.7-1.95.54c-1.07.3-1.96.53-1.97.53-.03 0-2.23 2.48-2.63 2.97l-.29.35.28 1.03c.16.56.3 1.16.31 1.34l.03.3-.34.23c-.37.23-2.22 1.3-2.84 1.63-.36.2-.37.2-.44.1-.08-.1-.23-.6-.32-1.03-.18-.86-.17-2.75.02-3.73a8.84 8.839 0 0 1 7.9-6.93c.43-.03.77-.08.78-.1.06-.17.5-2.999.47-3.039-.01-.02-.1-.02-.2-.03Zm3.68.67c-.2 0-.3.1-.37.38-.06.23-.46 2.42-.46 2.52 0 .04.1.11.22.16a8.51 8.499 0 0 1 2.99 2 8.38 8.379 0 0 1 2.16 3.449 6.9 6.9 0 0 1 .4 2.8c0 1.07 0 1.27-.1 1.73a9.37 9.369 0 0 1-1.76 3.769c-.32.4-.98 1.06-1.37 1.38-.38.32-1.54 1.1-1.7 1.14-.1.03-.1.06-.07.26.03.18.64 2.56.7 2.78l.06.06a12.07 12.058 0 0 0 7.27-9.4c.13-.77.13-2.58 0-3.4a11.96 11.948 0 0 0-5.73-8.578c-.7-.42-2.05-1.06-2.25-1.06Z"/></svg>Modrinth</button>
+            <button data-src="curseforge"><svg class="mi src-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5465-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8336-7.1127z"/></svg>CurseForge</button>
+          </nav>
+          </div>
+          <div class="toolbar" data-id="discover.toolbar">
+            <button class="btn btn-icon disc-ftoggle" id="disc-filters-toggle" aria-pressed="true" aria-label="Фильтры" title="Фильтры" data-id="discover.filters.toggle"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M16 15c1.306 0 2.418.835 2.83 2H20a1 1 0 1 1 0 2h-1.17a3.001 3.001 0 0 1-5.66 0H4a1 1 0 1 1 0-2h9.17A3.001 3.001 0 0 1 16 15m0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2M8 9a3 3 0 0 1 2.762 1.828l.067.172H20a1 1 0 0 1 .117 1.993L20 13h-9.17a3.001 3.001 0 0 1-5.592.172L5.17 13H4a1 1 0 0 1-.117-1.993L4 11h1.17A3.001 3.001 0 0 1 8 9m0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2m8-8c1.306 0 2.418.835 2.83 2H20a1 1 0 1 1 0 2h-1.17a3.001 3.001 0 0 1-5.66 0H4a1 1 0 0 1 0-2h9.17A3.001 3.001 0 0 1 16 3m0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></g></svg></button>
+            <label class="field-wrap grow">
+              <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg>
+              <input class="field" id="disc-q" placeholder="Сборки на Modrinth" data-id="discover.search" autocomplete="off" spellcheck="false">
+            </label>
+            <select class="field disc-target" id="disc-target" aria-label="Сборка" data-id="discover.target"></select>
+            <select class="field disc-target" id="disc-world" aria-label="Мир" data-id="discover.world" hidden></select>
+            <select class="field disc-sort" id="disc-sort" aria-label="Сортировка" data-id="discover.sort">
+              <option value="relevance">По релевантности</option>
+              <option value="downloads">По загрузкам</option>
+              <option value="follows">По подписчикам</option>
+              <option value="newest">Новые</option>
+              <option value="updated">Обновлённые</option>
+            </select>
+            <div class="seg disc-view" id="disc-view" data-id="discover.view" aria-label="Вид"><button type="button" data-v="grid" aria-label="Сетка" title="Сетка" aria-selected="true"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M9 13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zm10 0a2 2 0 0 1 1.995 1.85L21 15v4a2 2 0 0 1-1.85 1.995L19 21h-4a2 2 0 0 1-1.995-1.85L13 19v-4a2 2 0 0 1 1.85-1.995L15 13zM9 15H5v4h4zm10 0h-4v4h4zm0-12a2 2 0 0 1 1.995 1.85L21 5v4a2 2 0 0 1-1.85 1.995L19 11h-4a2 2 0 0 1-1.995-1.85L13 9V5a2 2 0 0 1 1.85-1.995L15 3zM9 3a2 2 0 0 1 1.995 1.85L11 5v4a2 2 0 0 1-1.85 1.995L9 11H5a2 2 0 0 1-1.995-1.85L3 9V5a2 2 0 0 1 1.85-1.995L5 3zm10 2h-4v4h4zM9 5H5v4h4z"/></g></svg></button><button type="button" data-v="list" aria-label="Список" title="Список"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M20 18a1 1 0 0 1 .117 1.993L20 20H4a1 1 0 0 1-.117-1.993L4 18zm0-7a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2zm0-7a1 1 0 1 1 0 2H4a1 1 0 0 1 0-2z"/></g></svg></button></div>
+          </div>
+          <div class="disc-body">
+            <aside class="disc-side" data-id="discover.filters">
+              <label class="disc-hide"><span>Скрыть установленные</span><span class="switch"><input type="checkbox" id="disc-hide" data-id="discover.hide-installed"><i></i></span></label>
+              <section class="disc-group" id="disc-ver-g" data-g="versions" hidden><h3><button class="disc-gh" type="button"><span>Версия игры</span></button></h3>
+                <div class="disc-gb"><label class="field-wrap disc-vq"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg><input class="field" id="disc-vq" placeholder="Поиск" data-id="discover.version.search" autocomplete="off" spellcheck="false"></label><div class="disc-opts disc-scroll" id="disc-vers"></div><label class="disc-hide disc-sw"><span>Снапшоты</span><span class="switch"><input type="checkbox" id="disc-snaps" data-id="discover.version.snapshots"><i></i></span></label></div></section>
+              <section class="disc-group" id="disc-loaders-g" data-g="loaders" hidden><h3><button class="disc-gh" type="button"><span>Загрузчик</span></button></h3>
+                <div class="disc-gb"><div class="disc-opts" id="disc-loaders" data-id="discover.loaders"></div></div></section>
+              <div id="disc-cats"></div>
+              <section class="disc-group" id="disc-env-g" data-g="env" hidden><h3><button class="disc-gh" type="button"><span>Окружение</span></button></h3>
+                <div class="disc-gb"><div class="disc-opts" id="disc-env"></div></div></section>
+              <section class="disc-group" id="disc-lic-g" data-g="license"><h3><button class="disc-gh" type="button"><span>Лицензия</span></button></h3>
+                <div class="disc-gb"><div class="disc-opts" id="disc-lic"></div></div></section>
+              <button class="btn btn-ghost disc-reset" id="disc-reset" data-id="discover.reset" hidden><span class="lbl">Сбросить фильтры</span></button>
+            </aside>
+            <div class="disc-main">
+              <div class="disc-chips" id="disc-chips" data-id="discover.active-filters" hidden></div>
+              <div class="mod-grid" id="disc-results" data-id="discover.results"></div>
+              <button class="btn disc-more" id="disc-more" data-id="discover.more" hidden><span class="lbl">Ещё</span></button>
+              <div class="disc-pager" id="disc-pager" data-id="discover.pager" hidden>
+                <nav class="pg" id="disc-pages" aria-label="Страницы"></nav>
+                <select class="field pg-per" id="disc-per" aria-label="На странице" data-id="discover.per-page"><option value="10">10 на странице</option><option value="20">20 на странице</option><option value="50">50 на странице</option></select>
+              </div>
+            </div>
+          </div>
+          <div data-slot="discover.end"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-project" data-id="view.project">
+        <div class="narrow">
+          <button class="btn btn-ghost proj-back" id="proj-back" data-id="project.back"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="M8.293 12.707a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 1 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-1.414 1.414l-5.657-5.657Z"/></g></svg><span class="lbl">Назад</span></button>
+          <div class="proj-for" id="proj-for" data-id="project.for" hidden></div>
+          <header class="proj-head" id="proj-head" data-id="project.header"></header>
+          <div class="proj-layout">
+            <div class="proj-main">
+              <nav class="seg proj-tabs" id="proj-tabs" data-id="project.tabs" hidden><button data-tab="desc" aria-selected="true">Описание</button><button data-tab="versions">Версии<span class="n"></span></button><button data-tab="gallery">Галерея<span class="n"></span></button></nav>
+              <div class="proj-pane" id="proj-pane" data-id="project.pane"></div>
+            </div>
+            <aside class="proj-side" id="proj-side" data-id="project.sidebar"></aside>
+          </div>
+          <div data-slot="project.end"></div>
+        </div>
+        <div class="pop" id="menu-proj" role="menu" data-id="project.menu"><button class="menu-item" data-do="open">Открыть на Modrinth</button><button class="menu-item" data-do="copy">Скопировать ссылку</button></div>
+      </section>
+      <section class="view" id="view-author" data-id="view.author">
+        <div class="narrow">
+          <button class="btn btn-ghost proj-back" id="auth-back" data-id="author.back"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="M8.293 12.707a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 1 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-1.414 1.414l-5.657-5.657Z"/></g></svg><span class="lbl">Назад</span></button>
+          <header class="auth-hero" id="auth-head" data-id="author.header"></header>
+          <div class="auth-body" id="auth-body" data-id="author.body"></div>
+          <div data-slot="author.end"></div>
+        </div>
+      </section>
+      <section class="view" id="view-plugins" data-id="view.plugins">
+        <div class="narrow plg" data-id="plugins.page">
+          <div class="plg-top" data-id="plugins.top">
+            <h1 class="page-h">Плагины</h1>
+            <div class="plg-tabs" id="plg-tabs" role="tablist">
+              <button type="button" class="plg-tab is-on" role="tab" aria-selected="true" data-tab="catalog" data-id="plugins.tab.catalog"><span>Каталог</span></button>
+              <button type="button" class="plg-tab" role="tab" aria-selected="false" data-tab="installed" data-id="plugins.tab.installed"><span>Установленные</span><b id="plg-count"></b></button>
+              <button type="button" class="plg-tab" id="plg-tab-dev" role="tab" aria-selected="false" data-tab="dev" data-id="plugins.tab.dev" hidden><span>Разработка</span></button>
+            </div>
+            <span class="spacer"></span>
+            <label class="plg-q"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg><input class="field" id="plg-q" type="search" placeholder="Найти плагин" autocomplete="off" spellcheck="false" data-id="plugins.search"></label>
+            <button class="btn btn-icon" id="addon-install" data-id="plugins.install" data-tip="Установить из .zip" aria-label="Установить из .zip"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 20a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7z"/></svg></button>
+            <button class="btn btn-icon" id="addon-reload" data-id="plugins.reload" data-tip="Обновить список" aria-label="Обновить список"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M2 12.08c-.006-.862.91-1.356 1.618-.975l.095.058 2.678 1.804c.972.655.377 2.143-.734 2.007l-.117-.02-1.063-.234a8.002 8.002 0 0 0 14.804.605 1 1 0 0 1 1.82.828c-1.987 4.37-6.896 6.793-11.687 5.509A10.003 10.003 0 0 1 2 12.08m.903-4.228C4.89 3.482 9.799 1.06 14.59 2.343a10.002 10.002 0 0 1 7.414 9.581c.007.863-.91 1.358-1.617.976l-.096-.058-2.678-1.804c-.972-.655-.377-2.143.734-2.007l.117.02 1.063.234A8.002 8.002 0 0 0 4.723 8.68a1 1 0 1 1-1.82-.828"/></g></svg></button>
+            <button class="btn btn-icon" id="addon-folder" data-id="plugins.folder" data-tip="Папка плагинов" aria-label="Папка плагинов"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M9.52 3a2 2 0 0 1 1.442.614l.12.137L12.48 5.5H19a2 2 0 0 1 1.995 1.85L21 7.5v1.53a2.001 2.001 0 0 1 1.61 2.398l-.038.147-2.4 8a2 2 0 0 1-1.752 1.418l-.164.007H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zm11.136 8H6.744l-2.4 8h13.912zM9.519 5H4v8.187l.828-2.762A2 2 0 0 1 6.744 9H19V7.5h-6.52a2 2 0 0 1-1.561-.75z"/></g></svg></button>
+          </div>
+          <div class="plg-bar" id="plg-bar" data-id="plugins.bar" hidden>
+            <div class="plg-filter" id="plg-filter" role="group" aria-label="Фильтр"></div>
+          </div>
+          <div class="plg-grid" id="plg-catalog" data-id="plugins.catalog"></div>
+          <div class="plg-grid plg-dev" id="plg-dev" data-id="plugins.dev" hidden></div>
+          <div class="plg-grid" id="addon-list" data-id="plugins.list" hidden></div>
+        </div>
+      </section>
+      <section class="view" id="view-settings" data-id="view.settings">
+      <div class="set-wrap">
+      <aside class="set-side" data-id="settings.side">
+        <h1 class="page-h">Настройки</h1>
+        <label class="set-search" data-id="settings.search"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg><input id="set-q" type="search" placeholder="Поиск" autocomplete="off" spellcheck="false" aria-label="Поиск настроек"><kbd>/</kbd></label>
+        <nav class="set-nav" id="set-seg" data-id="settings.sections"><i class="set-ink"></i>
+          <div class="set-cat">Оформление</div>
+          <button type="button" data-pane="look" data-id="settings.nav.look" aria-selected="true"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10 0 .649-.062 1.284-.18 1.9-.386 2.004-2.397 2.85-4.082 2.57l-1.74-.29a1.29 1.29 0 0 0-1.124.36c-.37.37-.547.879-.298 1.376.423.846.429 1.812.055 2.603C14.131 21.58 13.11 22 12 22 6.477 22 2 17.523 2 12S6.477 2 12 2m0 2a8 8 0 1 0 0 16l.195-.002c.258-.01.5-.06.628-.332a.993.993 0 0 0-.036-.855c-.63-1.262-.302-2.71.673-3.685a3.29 3.29 0 0 1 2.867-.919l1.74.29c.957.16 1.668-.348 1.789-.975A8 8 0 0 0 12 4m-4.5 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m7-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m-5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3"/></g></svg><span>Внешний вид</span></button>
+          <button type="button" data-pane="wall" data-id="settings.nav.wall"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M20 3a2 2 0 0 1 1.995 1.85L22 5v14a2 2 0 0 1-1.85 1.995L20 21H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zM9.879 12.05l-5.657 5.657a1.002 1.002 0 0 1-.222.168V19h16v-1.125a1 1 0 0 1-.222-.168L16.95 14.88l-.707.707.207.207a1 1 0 0 1-1.415 1.414L9.88 12.05ZM20 5H4v10.1l4.995-4.994a1.25 1.25 0 0 1 1.666-.091l.101.09 4.066 4.067 1.238-1.238a1.25 1.25 0 0 1 1.666-.091l.102.091L20 15.101zm-4.5 2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3"/></g></svg><span>Обои и стекло</span></button>
+          <div class="set-cat">Игра</div>
+          <button type="button" data-pane="game" data-id="settings.nav.game"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M11 2.423a2 2 0 0 1 1.842-.082l.158.082 3.33 1.922a2 2 0 0 1 .993 1.569l.007.163v3.846l3.33 1.922a2 2 0 0 1 .994 1.569l.006.163v3.846a2 2 0 0 1-.861 1.644l-.139.088-3.33 1.922a2 2 0 0 1-1.842.082l-.158-.082L12 19.155l-3.33 1.922a2 2 0 0 1-1.843.082l-.157-.082-3.33-1.922a2 2 0 0 1-.993-1.568l-.007-.164v-3.846a2 2 0 0 1 .861-1.644l.139-.088 3.33-1.922V6.077a2 2 0 0 1 .861-1.644l.139-.088zm0 12.31-2.33 1.344v2.69L11 17.424zm2 0v2.69l2.33 1.345v-2.69zm6.66 0-2.33 1.344v2.691l2.33-1.345zm-15.32-.001v2.69l2.33 1.346v-2.69zm11.99-3.077L14 13l2.33 1.345L18.66 13zm-8.66 0L5.34 13l2.33 1.345L10 13zm7.66-4.423L13 8.577v2.691l2.33-1.345zm-6.66 0v2.69L11 11.269v-2.69zM12 4.155 9.67 5.5 12 6.845 14.33 5.5z"/></g></svg><span>Параметры сборок</span></button>
+          <button type="button" data-pane="stats" data-id="settings.nav.stats"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M14 3a2 2 0 0 1 2 2v3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h4V5a2 2 0 0 1 2-2zm0 2h-4v14h4zm6 5h-4v9h4zM8 13H4v6h4z"/></g></svg><span>Статистика</span></button>
+          <div class="set-cat">Система</div>
+          <button type="button" data-pane="system" data-id="settings.nav.system"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M14.035 2.809c.37-.266.89-.39 1.401-.203a9.99 9.99 0 0 1 2.982 1.725c.417.35.57.861.524 1.313-.075.753.057 1.48.42 2.106.32.557.802.997 1.39 1.307l.225.11c.414.187.782.576.875 1.113a10.06 10.06 0 0 1 0 3.44c-.083.484-.39.847-.753 1.051l-.122.063c-.69.31-1.254.79-1.616 1.416-.362.627-.494 1.353-.419 2.106.045.452-.107.964-.524 1.313a9.99 9.99 0 0 1-2.982 1.725 1.51 1.51 0 0 1-1.4-.203C13.42 20.75 12.723 20.5 12 20.5s-1.42.249-2.035.691a1.51 1.51 0 0 1-1.401.203 9.989 9.989 0 0 1-2.982-1.725 1.511 1.511 0 0 1-.524-1.313c.075-.753-.058-1.48-.42-2.106a3.414 3.414 0 0 0-1.39-1.307l-.225-.11a1.511 1.511 0 0 1-.875-1.113 10.057 10.057 0 0 1 0-3.44c.083-.484.39-.847.753-1.051l.122-.062c.69-.311 1.254-.79 1.616-1.417.361-.626.494-1.353.419-2.106a1.511 1.511 0 0 1 .524-1.313 9.99 9.99 0 0 1 2.982-1.725 1.511 1.511 0 0 1 1.4.203c.615.442 1.312.691 2.036.691s1.42-.249 2.035-.691m.957 1.769c-.866.57-1.887.922-2.992.922s-2.126-.353-2.992-.922A7.99 7.99 0 0 0 7.068 5.7c.06 1.033-.145 2.093-.697 3.05-.553.956-1.368 1.663-2.293 2.128a8.078 8.078 0 0 0 0 2.242c.925.465 1.74 1.172 2.293 2.13.552.955.757 2.015.697 3.048a7.99 7.99 0 0 0 1.94 1.123c.866-.57 1.887-.922 2.992-.922s2.126.353 2.992.922a7.993 7.993 0 0 0 1.94-1.122c-.06-1.034.145-2.094.697-3.05.552-.957 1.368-1.664 2.293-2.13a8.066 8.066 0 0 0 0-2.24c-.925-.466-1.74-1.173-2.293-2.13-.552-.956-.757-2.016-.697-3.05a7.99 7.99 0 0 0-1.94-1.122ZM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></g></svg><span>Система</span></button>
+          <button type="button" data-pane="about" data-id="settings.nav.about"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m-.01 6c.558 0 1.01.452 1.01 1.01v5.124A1 1 0 0 1 12.5 18h-.49A1.01 1.01 0 0 1 11 16.99V12a1 1 0 1 1 0-2zM12 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></g></svg><span>О лаунчере</span></button>
+        </nav>
+      </aside>
+      <div class="set-main" id="set-main" data-id="settings.main">
+        <div class="set-pane" data-pane="look" data-id="settings.pane.look" hidden>
+          <h2 class="set-h">Внешний вид</h2>
+          <div class="set-label">Тема</div>
+          <div class="rows set-card" data-id="settings.look.theme">
+              <div class="r"><div class="grow"><div class="t">Тема</div></div>
+                <div class="seg" id="theme-seg" data-id="settings.theme"><button data-theme-set="default" aria-selected="true">Тёмная</button><button data-theme-set="light">Светлая</button></div></div>
+              <div class="r"><div class="grow"><div class="t">Стиль интерфейса</div><div class="s">Безрамочный монохром, тонкие грани или лёгкий рельеф</div></div>
+                <div class="seg" id="surface-seg" data-id="settings.layout.surface"><button data-surface="flat" aria-selected="true">Плоский</button><button data-surface="edges">Грани</button><button data-surface="relief">Рельеф</button></div></div>
+              <div class="r"><div class="grow"><div class="t">Папка тем</div></div>
+                <button class="btn btn-ghost" id="theme-reload" data-id="settings.theme.reload"><span class="lbl">Обновить</span></button>
+                <button class="btn" id="theme-folder" data-id="settings.theme.folder"><span class="lbl">Открыть</span></button></div>
+              <div class="r"><div class="grow"><div class="t">Тема из файла</div><div class="s">Файл .lanetheme можно просто перетащить в окно</div></div>
+                <button class="btn btn-ghost" id="theme-delete" data-id="settings.theme.delete" hidden><span class="lbl">Удалить</span></button>
+                <button class="btn btn-ghost" id="theme-export" data-id="settings.theme.export"><span class="lbl">Поделиться</span></button>
+                <button class="btn" id="theme-install" data-id="settings.theme.install"><span class="lbl">Установить…</span></button></div>
+              <div class="r" id="theme-trust-row" data-id="settings.theme.trust" hidden><div class="grow"><div class="t">Доверять этой теме</div><div class="s">Тема не будет спрашивать разрешение на запуск игры и вход. Доверие относится к текущим файлам темы: после её обновления вопрос вернётся.</div></div>
+                <label class="switch"><input type="checkbox" id="theme-trust" data-id="settings.theme.trust.switch"><i></i></label></div>
+              <div class="r" id="theme-dev-row" data-id="settings.theme.dev" hidden><div class="grow"><div class="t">Разработка тем</div><div class="s">Автоперезагрузка файлов темы и инспектор data-id (Ctrl+Shift+I)</div></div>
+                <button class="btn btn-ghost" id="theme-dev-inspect" type="button"><span class="lbl">Инспектор</span></button>
+                <button class="btn" id="theme-dev-new" type="button"><span class="lbl">Создать тему…</span></button></div>
+              <div class="r" data-id="settings.security.confirm"><div class="grow"><div class="t">Спрашивать у тем разрешение</div><div class="s">Когда тема сама запускает игру или открывает вход в аккаунт, лаунчер спрашивает в отдельном окне. Отключайте, только если доверяете авторам своих тем. Включить обратно можно и в безопасном режиме.</div></div>
+                <label class="switch"><input type="checkbox" id="sec-confirm" checked data-id="settings.security.confirm.switch"><i></i></label></div>
+          </div>
+          <div class="set-label" id="theme-options-lbl" hidden>Настройки темы</div>
+          <div class="rows set-card" id="theme-options-card" data-id="settings.theme.options" hidden></div>
+          <div class="set-label">Логотип</div>
+          <div class="rows set-card" data-id="settings.look.logo">
+              <div class="r"><span class="logo-prev" id="logo-prev" aria-hidden="true"></span><div class="grow"><div class="t">Логотип</div><div class="s">Знак в окне, на панели задач и в трее</div></div>
+                <button class="btn btn-ghost" id="logo-reset" data-id="settings.logo.reset"><span class="lbl">Сбросить</span></button>
+                <button class="btn" id="logo-open" type="button" aria-expanded="false" aria-controls="logo-panel" data-id="settings.logo.open"><span class="lbl">Настроить</span><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M12.707 15.707a1 1 0 0 1-1.414 0L5.636 10.05A1 1 0 1 1 7.05 8.636l4.95 4.95 4.95-4.95a1 1 0 0 1 1.414 1.414l-5.657 5.657Z"/></g></svg></button></div>
+              <div class="logo-panel" id="logo-panel" data-id="settings.logo.panel">
+                <div class="logo-panel-in">
+                  <div class="rows">
+                    <div class="r"><div class="grow"><div class="t">Цвет знака</div></div>
+                      <button type="button" class="ue-sw" id="logo-fg-c" aria-label="Цвет знака" aria-haspopup="dialog" aria-expanded="false" data-id="settings.logo.fg.color" hidden></button>
+                      <div class="seg" id="logo-fg" data-id="settings.logo.fg"><button data-v="text" aria-selected="true">Как текст</button><button data-v="accent">Акцент</button><button data-v="white">Белый</button><button data-v="custom">Свой</button></div></div>
+                    <div class="r"><div class="grow"><div class="t">Подложка</div><div class="s">Только для значка на панели задач и в трее</div></div>
+                      <button type="button" class="ue-sw" id="logo-bg-c" aria-label="Цвет подложки" aria-haspopup="dialog" aria-expanded="false" data-id="settings.logo.bg.color" hidden></button>
+                      <div class="seg" id="logo-bg" data-id="settings.logo.bg"><button data-v="none" aria-selected="true">Нет</button><button data-v="accent">Акцент</button><button data-v="grad">Градиент</button><button data-v="dark">Тёмная</button><button data-v="custom">Свой</button></div></div>
+                    <div class="r" id="logo-shape-row" hidden><div class="grow"><div class="t">Форма</div></div>
+                      <div class="seg" id="logo-shape" data-id="settings.logo.shape"><button data-v="square" aria-selected="true">Квадрат</button><button data-v="round">Круг</button></div></div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <div class="set-label">Раскладка</div>
+          <div class="rows set-card" data-id="settings.look.layout">
+              <div class="r"><div class="grow"><div class="t">Панели</div></div>
+                <div class="seg" id="panels-seg" data-id="settings.layout.panels"><button data-panels-set="auto" aria-selected="true">Авто</button><button data-panels-set="on">Отдельно</button><button data-panels-set="off">Вплотную</button></div></div>
+              <div class="r"><div class="grow"><div class="t">Подложки в настройках</div><div class="s">Выделять разделы настроек отдельными карточками</div></div>
+                <label class="switch"><input type="checkbox" id="fx-cards" data-id="settings.layout.cards"><i></i></label></div>
+              <div class="r"><div class="grow"><div class="t">На весь экран</div></div>
+                <label class="switch"><input type="checkbox" id="fx-wide" data-id="settings.layout.full-width"><i></i></label></div>
+              <div class="r"><div class="grow"><div class="t">Плотность</div><div class="s">Сколько воздуха между строками и кнопками</div></div>
+                <div class="seg" id="density-seg" data-id="settings.layout.density"><button data-density="compact">Плотно</button><button data-density="normal" aria-selected="true">Обычно</button><button data-density="comfy">Просторно</button></div></div>
+              <div class="r"><div class="grow"><div class="t">Скругления</div></div>
+                <div class="seg" id="corners-seg" data-id="settings.layout.corners"><button data-corners="sharp">Строгие</button><button data-corners="normal" aria-selected="true">Обычные</button><button data-corners="round">Мягкие</button></div></div>
+              <div class="r"><div class="grow"><div class="t">Обложка сборки</div></div>
+                <div class="seg" id="hero-cover-seg" data-id="settings.layout.cover"><button data-cover-set="big">Большая</button><button data-cover-set="slim" aria-selected="true">Компактная</button><button data-cover-set="none">Скрыть</button></div></div>
+              <div class="r"><div class="grow"><div class="t">Масштаб интерфейса</div><div class="s"><span id="ui-scale-val">100%</span> · Ctrl +/−/0</div></div>
+                <input class="range" type="range" id="ui-scale" min="80" max="150" step="5" value="100" data-id="settings.layout.scale"></div>
+              <div class="r"><div class="grow"><div class="t">Карточка при наведении</div><div class="s">Время в игре и что внутри сборки на главной</div></div>
+                <label class="switch"><input type="checkbox" id="fx-peek" checked data-id="settings.layout.peek"><i></i></label></div>
+          </div>
+          <div class="set-label">Шрифт</div>
+          <div class="rows set-card" data-id="settings.look.font">
+              <div class="r"><div class="grow"><div class="t">Шрифт лаунчера</div></div>
+                <div class="seg" id="font-seg" data-id="settings.font"><button data-v="inter" aria-selected="true">Inter</button><button data-v="system">Системный</button><button data-v="serif">С засечками</button><button data-v="mono">Моно</button><button data-v="custom">Свой</button></div></div>
+              <div class="r" id="font-file-row" hidden><div class="grow"><div class="t">Файл шрифта</div><div class="s" id="font-file-name"></div></div>
+                <input type="file" id="font-file" accept=".ttf,.otf,.woff,.woff2" hidden>
+                <button class="btn btn-ghost" id="font-clear" data-id="settings.font.clear"><span class="lbl">Убрать</span></button>
+                <button class="btn" id="font-pick" data-id="settings.font.pick"><span class="lbl">Выбрать…</span></button></div>
+          </div>
+          <div class="set-label">Производительность</div>
+          <div class="rows set-card" data-id="settings.look.motion">
+              <div class="r"><div class="grow"><div class="t">Анимации</div></div>
+                <label class="switch"><input type="checkbox" id="fx-motion" checked><i></i></label></div>
+              <div class="r" id="motion-style-row"><div class="grow"><div class="t">Характер анимаций</div></div>
+                <div class="seg" id="motion-style-seg" data-id="settings.motion.style"><button data-motion-style="crisp" aria-selected="true">Чёткие</button><button data-motion-style="smooth">Плавные</button></div></div>
+              <div class="r"><div class="grow"><div class="t">Облегчённые эффекты</div><div class="s">Без размытия стекла — плавнее на слабых ПК</div></div>
+                <label class="switch"><input type="checkbox" id="fx-lite"><i></i></label></div>
+          </div>
+        </div>
+        <div class="set-pane" data-pane="wall" data-id="settings.pane.wall" hidden>
+          <h2 class="set-h">Обои и стекло</h2>
+          <div class="set-label">Обои</div>
+          <div class="rows set-card" data-id="settings.wall.image">
+              <div class="r"><div class="grow"><div class="t">Обои</div></div>
+                <div class="seg" id="wall-seg" data-id="settings.wall"><button data-wall-set="cover" aria-selected="true">Обложка</button><button data-wall-set="custom">Своя</button><button data-wall-set="off">Нет</button></div></div>
+              <div class="r" id="wall-file-row" hidden><div class="grow"><div class="t">Картинка</div></div>
+                <input type="file" id="wall-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                <button class="btn" id="wall-pick" data-id="settings.wall.pick"><span class="lbl">Выбрать…</span></button></div>
+              <div class="r" id="wall-blur-row"><div class="grow"><div class="t">Размытие обоев</div><div class="s" id="wall-blur-val"></div></div>
+                <input class="range" type="range" id="wall-blur" min="0" max="40" step="2" data-id="settings.wall.blur"></div>
+              <div class="r" id="wall-zoom-row"><div class="grow"><div class="t">Масштаб обоев</div><div class="s" id="wall-zoom-val"></div></div>
+                <input class="range" type="range" id="wall-zoom" min="100" max="300" step="5" data-id="settings.wall.zoom"></div>
+              <div class="r" id="wall-x-row"><div class="grow"><div class="t">Сдвиг по горизонтали</div><div class="s" id="wall-x-val"></div></div>
+                <input class="range" type="range" id="wall-x" min="0" max="100" step="1" data-id="settings.wall.x"></div>
+              <div class="r" id="wall-y-row"><div class="grow"><div class="t">Сдвиг по вертикали</div><div class="s" id="wall-y-val"></div></div>
+                <input class="range" type="range" id="wall-y" min="0" max="100" step="1" data-id="settings.wall.y"></div>
+          </div>
+          <div class="set-label">Стекло</div>
+          <div class="rows set-card" data-id="settings.wall.glass">
+              <div class="r" id="glass-blur-row"><div class="grow"><div class="t">Размытие стекла</div><div class="s" id="glass-blur-val"></div></div>
+                <input class="range" type="range" id="glass-blur" min="0" max="60" step="2" data-id="settings.glass.blur"></div>
+              <div class="r" id="wall-glass-row"><div class="grow"><div class="t">Прозрачность</div><div class="s" id="wall-glass-val"></div></div>
+                <input class="range" type="range" id="wall-glass" min="0" max="100" step="1" data-id="settings.wall.glass.alpha"></div>
+          </div>
+          <div class="set-label">Меню и диалоги</div>
+          <div class="rows set-card" data-id="settings.wall.menus">
+              <div class="r"><div class="grow"><div class="t">Непрозрачность</div><div class="s" id="pop-alpha-val"></div></div>
+                <input class="range" type="range" id="pop-alpha" min="40" max="100" step="1" data-id="settings.menus.alpha"></div>
+              <div class="r"><div class="grow"><div class="t">Размытие под меню</div><div class="s" id="pop-blur-val"></div></div>
+                <input class="range" type="range" id="pop-blur" min="0" max="60" step="2" data-id="settings.menus.blur"></div>
+          </div>
+        </div>
+        <div class="set-pane" data-pane="game" data-id="settings.pane.game" hidden>
+          <h2 class="set-h">Параметры сборок</h2>
+          <div class="set-game" id="set-game" data-id="settings.game">
+            <div class="rows">
+              <div class="r gs-root" id="gs-root-row" data-id="settings.game.root"><div class="grow"><div class="t">Папка сборок</div><div class="s" id="gs-root"></div><div class="progress gs-root-prog" id="gs-root-prog" hidden><i></i></div></div>
+                <button class="btn btn-ghost" id="gs-root-reset" hidden><span class="lbl">По умолчанию</span></button>
+                <button class="btn" id="gs-root-pick"><span class="lbl">Изменить</span></button></div>
+              <div class="r" id="gs-mirror-row" data-id="settings.game.mirror"><div class="grow"><div class="t">Источник загрузки</div><div class="s">Откуда скачиваются файлы игры. «Автоматически» — серверы Mojang, а если они не отвечают — зеркало BMCLAPI. Каждый файл проверяется по SHA1.</div></div>
+                <select class="field gs-sel" id="gs-mirror" aria-label="Источник загрузки"><option value="auto">Автоматически</option><option value="mojang">Серверы Mojang</option><option value="bmclapi">Зеркало BMCLAPI</option><option value="custom">Своё зеркало</option></select></div>
+            </div>
+          </div>
+          <div class="set-label">Дополнительно</div>
+          <div class="rows set-card">
+            <div class="r" data-id="settings.doctor"><div class="grow"><div class="t">Проверка модов</div><div class="s">Искать повреждённые файлы, дубли и несовместимости в модах.</div></div>
+              <label class="switch"><input type="checkbox" id="doctor-on" data-id="settings.doctor.switch"><i></i></label></div>
+            <div class="r" data-id="settings.discord"><div class="grow"><div class="t">Статус в Discord</div><div class="s" id="discord-sub">Показывать в профиле Discord запущенную сборку, версию Minecraft и время в игре.</div></div>
+              <label class="switch"><input type="checkbox" id="discord-on" data-id="settings.discord.switch"><i></i></label></div>
+            <div class="r" id="discord-idle-row" data-id="settings.discord.idle" hidden><div class="grow"><div class="t">Статус в меню</div><div class="s">Показывать в Discord, что открыт лаунчер, даже когда игра не запущена.</div></div>
+              <label class="switch"><input type="checkbox" id="discord-idle" data-id="settings.discord.idle.switch"><i></i></label></div>
+            <div class="r" id="discord-hide-server-row" data-id="settings.discord.privacy" hidden><div class="grow"><div class="t">Скрывать адрес сервера</div><div class="s">При быстром входе показывать «Мультиплеер» вместо адреса сервера.</div></div>
+              <label class="switch"><input type="checkbox" id="discord-hide-server" data-id="settings.discord.privacy.switch"><i></i></label></div>
+          </div>
+        </div>
+        <div class="set-pane" data-pane="stats" data-id="settings.pane.stats" hidden>
+          <h2 class="set-h">Статистика</h2>
+          <div class="set-stats" id="set-stats" data-id="settings.stats"></div>
+        </div>
+        <div class="set-pane" data-pane="system" data-id="settings.pane.system" hidden>
+          <h2 class="set-h">Система</h2>
+          <div class="set-label">Общее</div>
+          <div class="rows set-card" data-id="settings.system.general">
+              <div class="r"><div class="grow"><div class="t">Язык интерфейса</div></div>
+                <select class="field" id="fx-lang" aria-label="Язык интерфейса" data-id="settings.lang"></select></div>
+              <div class="r"><div class="grow"><div class="t">Сворачивать в трей при закрытии</div><div class="s">Крестик прячет лаунчер в трей. Выйти можно из меню значка в трее.</div></div>
+                <label class="switch"><input type="checkbox" id="fx-tray" checked data-id="settings.window.tray"><i></i></label></div>
+              <div class="r"><div class="grow"><div class="t">Каталог</div></div>
+                <div class="seg" id="browse-seg" data-id="settings.catalog.mode"><button data-browse="pages" aria-selected="true">Страницы</button><button data-browse="scroll">Лента</button></div></div>
+              <div class="r"><div class="grow"><div class="t">Командная строка</div><div class="s" data-pal-kbd>Ctrl K</div></div>
+                <div class="seg" id="pal-pos-seg" data-id="settings.palette.position"><button data-pal-pos="top" aria-selected="true">Сверху</button><button data-pal-pos="bottom">Снизу</button></div></div>
+          </div>
+          <div class="set-label">Плагины</div>
+          <div class="rows set-card" data-id="settings.addons.open">
+            <div class="r"><div class="grow"><div class="t">Плагины на своей странице</div></div>
+              <button class="btn btn-primary" id="set-plugins-open" data-view="plugins" data-id="settings.addons.goto"><span class="lbl">Открыть</span></button></div>
+            <div class="r" data-id="settings.devmode"><div class="grow"><div class="t">Режим разработчика</div><div class="s">Вкладка «Разработка» в плагинах: подключите папку плагина, и лаунчер сам обновляет установленную копию при каждом изменении файлов. Плагин всё равно нужно включить и выдать права вручную.</div></div>
+              <label class="switch"><input type="checkbox" id="dev-mode" data-id="settings.devmode.switch"><i></i></label></div>
+          </div>
+        </div>
+        <div class="set-pane" data-pane="about" data-id="settings.pane.about" hidden>
+          <h2 class="set-h">О лаунчере</h2>
+          <div class="set-about" data-id="settings.about.card"><span class="set-mark" aria-hidden="true"><svg class="brand-svg" viewBox="10 10 80 80" fill="currentColor" aria-hidden="true"><path d="M 40.21 28.34 Q 41.83 20.00 50.33 20.00 L 77.33 20.00 Q 85.83 20.00 84.21 28.34 L 80.69 46.46 Q 79.22 54.00 71.54 54.00 L 68.72 54.00 Q 63.22 54.00 62.17 59.40 L 59.79 71.66 Q 58.17 80.00 49.67 80.00 L 22.67 80.00 Q 14.17 80.00 15.79 71.66 L 19.31 53.54 Q 20.78 46.00 28.46 46.00 L 31.28 46.00 Q 36.78 46.00 37.83 40.60 Z"/></svg></span><div class="grow"><b>Lane</b><span id="set-ver"></span></div><button type="button" class="btn btn-ghost" id="set-releases"><span class="lbl">Все версии</span></button></div>
+          <div class="rows set-card" data-id="settings.updates.card">
+              <div class="r upd-row" id="upd-row" data-id="settings.updates"><div class="grow"><div class="t">Обновления<i class="upd-dot" aria-hidden="true"></i></div><div class="s" id="upd-sub"></div><div class="progress upd-prog" id="upd-prog" hidden><i></i></div></div>
+                <button class="btn" id="upd-btn"><span class="lbl"><span class="t">Проверить</span></span></button></div>
+          </div>
+          <div class="set-section-h">Горячие клавиши</div>
+          <div id="set-keys" data-id="settings.keys"></div>
+        </div>
+        <div class="set-none" id="set-none" data-id="settings.none" hidden>Ничего не найдено</div>
+        <div data-slot="settings.end"></div>
+      </div>
+      </div>
+      </section>
+    </main>
+  </div>
+  <!-- Popovers -->
+  <div class="pop" id="menu-account" data-id="menu.account" role="menu">
+    <div class="menu-label">Аккаунты</div>
+    <div id="acc-list"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-open="dlg-login"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="m10 5.258-5 .625V11h5zm2-.25V11h7V4.133zM10 13H5v5.117l5 .625zm2 5.992V13h7v6.867zM3 5.882v12.235a2 2 0 0 0 1.752 1.985l14.562 1.82A1.5 1.5 0 0 0 21 20.434V3.566a1.5 1.5 0 0 0-1.686-1.488L4.752 3.898A2 2 0 0 0 3 5.883Z"/></g></svg>Войти через Microsoft</button>
+    <button class="menu-item" id="offline-open" data-open="dlg-offline" hidden><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M12 13c2.396 0 4.575.694 6.178 1.672.8.488 1.484 1.064 1.978 1.69.486.615.844 1.351.844 2.138 0 .845-.411 1.511-1.003 1.986-.56.45-1.299.748-2.084.956-1.578.417-3.684.558-5.913.558s-4.335-.14-5.913-.558c-.785-.208-1.524-.506-2.084-.956C3.41 20.01 3 19.345 3 18.5c0-.787.358-1.523.844-2.139.494-.625 1.177-1.2 1.978-1.69C7.425 13.695 9.605 13 12 13m0 2c-2.023 0-3.843.59-5.136 1.379-.647.394-1.135.822-1.45 1.222-.324.41-.414.72-.414.899 0 .122.037.251.255.426.249.2.682.407 1.344.582C7.917 19.858 9.811 20 12 20c2.19 0 4.083-.143 5.4-.492.663-.175 1.096-.382 1.345-.582.218-.175.255-.304.255-.426 0-.18-.09-.489-.413-.899-.316-.4-.804-.828-1.451-1.222C15.843 15.589 14.023 15 12 15m0-13a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></g></svg>Офлайн-профиль</button>
+    <button class="menu-item" data-view="plugins"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" fill-rule="nonzero" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m7.194 13.505A17.942 17.942 0 0 1 12 17c-2.556 0-4.99-.534-7.193-1.495A8 8 0 0 0 12 20a8 8 0 0 0 7.194-4.495m.238-6.473A14.936 14.936 0 0 1 12 11c-2.703 0-5.24-.716-7.432-1.968a7.979 7.979 0 0 0-.52 3.856A15.922 15.922 0 0 0 12 15c2.896 0 5.61-.769 7.951-2.112a7.978 7.978 0 0 0-.52-3.855ZM12 4a7.989 7.989 0 0 0-6.462 3.283A12.936 12.936 0 0 0 12 9a12.94 12.94 0 0 0 6.462-1.717A7.989 7.989 0 0 0 12 4"/></g></svg>Сторонний сервис</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-view="accounts" data-id="menu.account.manage"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M13 13a4 4 0 0 1 4 4v2a1 1 0 1 1-2 0v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2a1 1 0 1 1-2 0v-2a4 4 0 0 1 4-4zm6 0a3 3 0 0 1 3 3v2a1 1 0 1 1-2 0v-2a1 1 0 0 0-1-1h-1.416a5.02 5.02 0 0 0-1.583-2zM9.5 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9M18 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6M9.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M18 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></g></svg>Управление аккаунтами</button>
+  </div>
+
+  <div class="pop" id="menu-ct-sort" data-id="menu.content.sort" role="menu">
+    <div class="menu-label">Сортировка</div>
+    <button class="menu-item" data-sort="az"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M17.293 3.465a1 1 0 0 1 1.32-.084l.094.084 2.828 2.828a1 1 0 0 1-1.32 1.497l-.094-.083L19 6.586V19a1 1 0 0 1-1.993.117L17 19V6.586l-1.121 1.121a1 1 0 0 1-1.498-1.32l.083-.094zM13 18a1 1 0 0 1 .117 1.993L13 20H4a1 1 0 0 1-.117-1.993L4 18zm0-7a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2zm-2-7a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2z"/></g></svg>Название А–Я</button>
+    <button class="menu-item" data-sort="za"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M18 4a1 1 0 0 1 1 1v12.414l1.121-1.121a1 1 0 0 1 1.415 1.414l-2.829 2.828a1 1 0 0 1-1.414 0l-2.828-2.828a1 1 0 1 1 1.414-1.414L17 17.414V5a1 1 0 0 1 1-1m-7 14a1 1 0 0 1 .117 1.993L11 20H4a1 1 0 0 1-.117-1.993L4 18zm2-7a1 1 0 0 1 .117 1.993L13 13H4a1 1 0 0 1-.117-1.993L4 11zm0-7a1 1 0 1 1 0 2H4a1 1 0 0 1 0-2z"/></g></svg>Название Я–А</button>
+    <button class="menu-item" data-sort="new"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 2a1 1 0 0 1 .993.883L13 7v4.586l2.707 2.707a1 1 0 0 1-1.32 1.497l-.094-.083-3-3a1 1 0 0 1-.284-.576L11 12V7a1 1 0 0 1 1-1"/></g></svg>Сначала новые</button>
+    <button class="menu-item" data-sort="old"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M3.34 7C6.101 2.217 12.217.58 17 3.34a10.003 10.003 0 0 1 4.682 11.173c-.217.832-1.222 1.074-1.808.531l-.084-.087-2.252-2.587c-.685-.787.008-1.972.997-1.81l.11.023 1.282.335a8 8 0 1 0-2.06 6.524 1 1 0 1 1 1.468 1.358C16.233 22.151 11.123 23.04 7 20.66 2.217 17.9.58 11.783 3.34 7M12 6a1 1 0 0 1 .993.883L13 7v4.586l2.707 2.707a1 1 0 0 1-1.32 1.497l-.094-.083-3-3a1 1 0 0 1-.284-.576L11 12V7a1 1 0 0 1 1-1"/></g></svg>Сначала старые</button>
+    <button class="menu-item" data-sort="author"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M12 13c2.396 0 4.575.694 6.178 1.672.8.488 1.484 1.064 1.978 1.69.486.615.844 1.351.844 2.138 0 .845-.411 1.511-1.003 1.986-.56.45-1.299.748-2.084.956-1.578.417-3.684.558-5.913.558s-4.335-.14-5.913-.558c-.785-.208-1.524-.506-2.084-.956C3.41 20.01 3 19.345 3 18.5c0-.787.358-1.523.844-2.139.494-.625 1.177-1.2 1.978-1.69C7.425 13.695 9.605 13 12 13m0 2c-2.023 0-3.843.59-5.136 1.379-.647.394-1.135.822-1.45 1.222-.324.41-.414.72-.414.899 0 .122.037.251.255.426.249.2.682.407 1.344.582C7.917 19.858 9.811 20 12 20c2.19 0 4.083-.143 5.4-.492.663-.175 1.096-.382 1.345-.582.218-.175.255-.304.255-.426 0-.18-.09-.489-.413-.899-.316-.4-.804-.828-1.451-1.222C15.843 15.589 14.023 15 12 15m0-13a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></g></svg>По автору</button>
+    <button class="menu-item" data-sort="ver"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M11.5 9a1 1 0 1 0 0-2H9V5.207C9 3.87 7.384 3.2 6.44 4.147L1.644 8.938a1.5 1.5 0 0 0 0 2.122l4.794 4.793c.945.945 2.56.275 2.56-1.061V13H16a1 1 0 0 0 1-1v-1.587L20.586 14 17 17.586V16a1 1 0 0 0-1-1h-3.5a1 1 0 1 0 0 2H15v1.793c0 1.336 1.615 2.005 2.56 1.06l4.794-4.793a1.5 1.5 0 0 0 0-2.121L17.56 8.146C16.615 7.2 15 7.87 15 9.206V11H8a1 1 0 0 0-1 1v1.586L3.413 10 7 6.414V8a1 1 0 0 0 1 1h3.5Z"/></g></svg>По версии</button>
+    <button class="menu-item" data-sort="size"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M14 3a2 2 0 0 1 2 2v3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h4V5a2 2 0 0 1 2-2zm0 2h-4v14h4zm6 5h-4v9h4zM8 13H4v6h4z"/></g></svg>По размеру</button>
+  </div>
+  <div class="pop" id="menu-ct-view" data-id="menu.content.view" role="menu">
+    <div class="menu-label">Вид</div>
+    <button class="menu-item" data-cols="1"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M4.5 17.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M20 18a1 1 0 1 1 0 2H9a1 1 0 1 1 0-2zM4.5 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M20 11a1 1 0 0 1 .117 1.993L20 13H9a1 1 0 0 1-.117-1.993L9 11zM4.5 3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M20 4a1 1 0 0 1 .117 1.993L20 6H9a1 1 0 0 1-.117-1.993L9 4z"/></g></svg>Список</button>
+    <button class="menu-item" data-cols="2"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm6 2H5v14h6zm2 14V5h6v14z"/></g></svg>Две колонки</button>
+    <button class="menu-item" data-cols="3"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 2h4v14H5zm10-2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 2h4v14h-4z"/></g></svg>Три колонки</button>
+  </div>
+  <div class="pop ct-fpop" id="pop-ct-filter" data-id="menu.content.filter" role="dialog" aria-label="Фильтр"></div>
+  <div class="pop" id="menu-ct-row" data-id="menu.content.row" role="menu"></div>
+  <div class="pop" id="menu-ct-share" data-id="menu.content.share" role="menu">
+    <div class="menu-label">Скопировать</div>
+    <button class="menu-item" data-share="names"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M14 18a1 1 0 0 1 .117 1.993L14 20H4a1 1 0 0 1-.117-1.993L4 18zm6-5a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2zm-6-5a1 1 0 0 1 .117 1.993L14 10H4a1 1 0 0 1-.117-1.993L4 8zm6-5a1 1 0 0 1 .117 1.993L20 5H4a1 1 0 0 1-.117-1.993L4 3z"/></g></svg>Названия</button>
+    <button class="menu-item" data-share="files"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M13.586 2a2 2 0 0 1 1.284.467l.13.119L19.414 7a2 2 0 0 1 .578 1.238l.008.176V20a2 2 0 0 1-1.85 1.995L18 22H6a2 2 0 0 1-1.995-1.85L4 20V4a2 2 0 0 1 1.85-1.995L6 2zM12 4H6v16h12V10h-4.5A1.5 1.5 0 0 1 12 8.5zm2 .414V8h3.586z"/></g></svg>Имена файлов</button>
+    <button class="menu-item" data-share="links"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M10.232 10.231a5 5 0 0 1 6.89-.172l.181.172 2.828 2.829a5 5 0 0 1-6.89 7.243l-.18-.172-2.122-2.122a1 1 0 0 1 1.32-1.497l.094.083 2.122 2.122a3 3 0 0 0 4.377-4.1l-.135-.143-2.828-2.828a3 3 0 0 0-4.243 0 1 1 0 0 1-1.414-1.415M3.868 3.867a5 5 0 0 1 6.89-.172l.181.172L13.06 5.99a1 1 0 0 1-1.32 1.497l-.094-.083-2.121-2.121A3 3 0 0 0 5.147 9.38l.135.144 2.829 2.829a3 3 0 0 0 4.242 0 1 1 0 1 1 1.415 1.414 5 5 0 0 1-6.89.172l-.182-.172-2.828-2.829a5 5 0 0 1 0-7.07Z"/></g></svg>Ссылки</button>
+    <button class="menu-item" data-share="md"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M20 5a2 2 0 0 1 1.995 1.85L22 7v10a2 2 0 0 1-1.85 1.995L20 19H4a2 2 0 0 1-1.995-1.85L2 17V7a2 2 0 0 1 1.85-1.995L4 5zm0 2H4v10h16zM6.833 9a1 1 0 0 1 .81.413l.064.101.793 1.427.793-1.427a1 1 0 0 1 .754-.507l.12-.007H11a1 1 0 0 1 .993.883L12 10v4a1 1 0 0 1-1.993.117L10 14v-1.64l-.626 1.126a1 1 0 0 1-1.684.1l-.064-.1L7 12.359V14a1 1 0 0 1-1.993.117L5 14v-4a1 1 0 0 1 .883-.993L6 9zM16 9a1 1 0 0 1 1 1v1.634a1 1 0 0 1 1.207 1.573l-1.5 1.5a1 1 0 0 1-1.414 0l-1.5-1.5A1 1 0 0 1 15 11.634V10a1 1 0 0 1 1-1"/></g></svg>Markdown</button>
+  </div>
+  <div class="pop" id="menu-ctx-instance" data-id="menu.ctx.instance" role="menu">
+    <button class="menu-item" id="cx-play"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M5.669 4.76a1.469 1.469 0 0 1 2.04-1.177c1.062.454 3.442 1.533 6.462 3.276 3.021 1.744 5.146 3.267 6.069 3.958.788.591.79 1.763.001 2.356-.914.687-3.013 2.19-6.07 3.956-3.06 1.766-5.412 2.832-6.464 3.28-.906.387-1.92-.2-2.038-1.177-.138-1.142-.396-3.735-.396-7.237 0-3.5.257-6.092.396-7.235"/></g></svg>Играть</button>
+    <button class="menu-item" id="cx-continue" hidden><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2M8.964 8.65l-.053.5-.03.333-.042.6-.024.46-.018.505-.01.549v.578l.01.549.018.506.024.46.042.6.071.73.013.102a1.192 1.192 0 0 0 1.651.954l.456-.202.651-.309.39-.196.43-.224.466-.253.498-.282.493-.29.231-.14.43-.27.388-.25.342-.229.653-.46.177-.131a1.192 1.192 0 0 0-.001-1.908l-.406-.297-.275-.193-.32-.218-.565-.368-.428-.268-.47-.282-.499-.288-.478-.265-.447-.238-.41-.21-.54-.263-.439-.202-.23-.102a16.814 16.814 0 0 0-.095-.04 1.192 1.192 0 0 0-1.654.952"/></g></svg>Продолжить в последнем мире</button>
+    <button class="menu-item" id="cx-group"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M9.52 3a2 2 0 0 1 1.442.614l.12.137L12.48 5.5H20a2 2 0 0 1 1.995 1.85L22 7.5V19a2 2 0 0 1-1.85 1.995L20 21H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zM20 11H4v8h16zM9.52 5H4v4h16V7.5h-7.52a2 2 0 0 1-1.442-.614l-.12-.137z"/></g></svg>Группа…</button>
+    <button class="menu-item" id="cx-pin"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M16.735 2.835a2 2 0 0 0-2.615-.186l-2.913 2.185a9 9 0 0 1-4.127 1.71l-2.177.31c-.73.105-1.265.891-.913 1.662.331.723 1.385 2.629 4.36 5.72l-4.178 4.178a1 1 0 1 0 1.414 1.414l4.178-4.178c3.091 2.975 4.997 4.029 5.72 4.36.77.352 1.557-.183 1.661-.913l.311-2.177a9 9 0 0 1 1.71-4.127L21.35 9.88a2 2 0 0 0-.186-2.615zM15.32 4.25l4.43 4.43-2.184 2.914a11 11 0 0 0-2.09 5.044l-.143 1.001c-.98-.624-2.603-1.837-4.869-4.103C8.2 11.27 6.986 9.648 6.362 8.668l1-.143a11 11 0 0 0 5.045-2.09z"/></g></svg>Закрепить</button>
+    <button class="menu-item" id="cx-hide"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M3.05 9.31a1 1 0 1 1 1.914-.577c2.086 6.986 11.982 6.987 14.07.004a1 1 0 1 1 1.918.57 9.509 9.509 0 0 1-1.813 3.417L20.414 14A1 1 0 0 1 19 15.414l-1.311-1.311a9.116 9.116 0 0 1-2.32 1.269l.357 1.335a1 1 0 1 1-1.931.518l-.364-1.357c-.947.14-1.915.14-2.862 0l-.364 1.357a1 1 0 1 1-1.931-.518l.357-1.335a9.118 9.118 0 0 1-2.32-1.27l-1.31 1.312A1 1 0 0 1 3.585 14l1.275-1.275c-.784-.936-1.41-2.074-1.812-3.414Z"/></g></svg>Скрыть в библиотеке</button>
+    <button class="menu-item" id="cx-rail"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 5H5v14h3zm11 0h-9v14h9zm-4.793 4.172 2.121 2.12a1 1 0 0 1 0 1.415l-2.12 2.121a1 1 0 1 1-1.415-1.414L14.207 12l-1.414-1.414a1 1 0 0 1 1.414-1.414"/></g></svg>Скрыть с панели</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item" id="cx-settings"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M14.035 2.809c.37-.266.89-.39 1.401-.203a9.99 9.99 0 0 1 2.982 1.725c.417.35.57.861.524 1.313-.075.753.057 1.48.42 2.106.32.557.802.997 1.39 1.307l.225.11c.414.187.782.576.875 1.113a10.06 10.06 0 0 1 0 3.44c-.083.484-.39.847-.753 1.051l-.122.063c-.69.31-1.254.79-1.616 1.416-.362.627-.494 1.353-.419 2.106.045.452-.107.964-.524 1.313a9.99 9.99 0 0 1-2.982 1.725 1.51 1.51 0 0 1-1.4-.203C13.42 20.75 12.723 20.5 12 20.5s-1.42.249-2.035.691a1.51 1.51 0 0 1-1.401.203 9.989 9.989 0 0 1-2.982-1.725 1.511 1.511 0 0 1-.524-1.313c.075-.753-.058-1.48-.42-2.106a3.414 3.414 0 0 0-1.39-1.307l-.225-.11a1.511 1.511 0 0 1-.875-1.113 10.057 10.057 0 0 1 0-3.44c.083-.484.39-.847.753-1.051l.122-.062c.69-.311 1.254-.79 1.616-1.417.361-.626.494-1.353.419-2.106a1.511 1.511 0 0 1 .524-1.313 9.99 9.99 0 0 1 2.982-1.725 1.511 1.511 0 0 1 1.4.203c.615.442 1.312.691 2.036.691s1.42-.249 2.035-.691m.957 1.769c-.866.57-1.887.922-2.992.922s-2.126-.353-2.992-.922A7.99 7.99 0 0 0 7.068 5.7c.06 1.033-.145 2.093-.697 3.05-.553.956-1.368 1.663-2.293 2.128a8.078 8.078 0 0 0 0 2.242c.925.465 1.74 1.172 2.293 2.13.552.955.757 2.015.697 3.048a7.99 7.99 0 0 0 1.94 1.123c.866-.57 1.887-.922 2.992-.922s2.126.353 2.992.922a7.993 7.993 0 0 0 1.94-1.122c-.06-1.034.145-2.094.697-3.05.552-.957 1.368-1.664 2.293-2.13a8.066 8.066 0 0 0 0-2.24c-.925-.466-1.74-1.173-2.293-2.13-.552-.956-.757-2.016-.697-3.05a7.99 7.99 0 0 0-1.94-1.122ZM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></g></svg>Настройки</button>
+    <button class="menu-item" id="cx-perf"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M13.232 1.36c.632-.758 1.863-.24 1.763.742L14.289 9H20a1 1 0 0 1 .768 1.64l-10 12c-.632.758-1.863.24-1.763-.742L9.711 15H4a1 1 0 0 1-.768-1.64z"/></g></svg>Ускорение сборки</button>
+    <button class="menu-item" id="cx-doctor"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m3.535 4.381a1 1 0 0 1 1.498 1.32l-.083.094-5.586 5.587a1.1 1.1 0 0 1-1.46.085l-.096-.085-2.758-2.758a1 1 0 0 1 1.32-1.498l.094.084 2.122 2.121 4.95-4.95Z"/></g></svg>Проверить моды</button>
+    <button class="menu-item" id="cx-folder"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M9.52 3a2 2 0 0 1 1.442.614l.12.137L12.48 5.5H19a2 2 0 0 1 1.995 1.85L21 7.5v1.53a2.001 2.001 0 0 1 1.61 2.398l-.038.147-2.4 8a2 2 0 0 1-1.752 1.418l-.164.007H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zm11.136 8H6.744l-2.4 8h13.912zM9.519 5H4v8.187l.828-2.762A2 2 0 0 1 6.744 9H19V7.5h-6.52a2 2 0 0 1-1.561-.75z"/></g></svg>Открыть папку</button>
+    <button class="menu-item" id="cx-dup"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M19 2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2zm-4 6H5v12h10zm-5 7a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2zm9-11H9v2h6a2 2 0 0 1 2 2v8h2zm-7 7a1 1 0 0 1 .117 1.993L12 13H8a1 1 0 0 1-.117-1.993L8 11z"/></g></svg>Дублировать</button>
+    <button class="menu-item" id="cx-export"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M2.172 4.44A1 1 0 0 1 3 4h11a1 1 0 0 1 .928.629l.751 1.876.34-1.701A1 1 0 0 1 17 4h4a1 1 0 0 1 .98 1.196L21 10.1V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.807L2.072 5.37a1 1 0 0 1 .1-.932ZM6 11v7h9v-7zm11 0v7h2v-7zm2.18-2 .6-3h-1.96l-.6 3zm-4.657 0-1.2-3H4.477l1.2 3zM11 16a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1"/></g></svg>Экспорт .mrpack</button>
+    <button class="menu-item" id="cx-share"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M10.114 4.491c.076-.795.906-1.45 1.743-.972 1.74 1.019 3.382 2.18 4.97 3.421 1.96 1.548 3.533 3.007 4.647 4.172.483.507.438 1.308-.024 1.792a42.072 42.072 0 0 1-3.495 3.228c-1.938 1.587-3.945 3.125-6.13 4.358-.741.418-1.544-.06-1.687-.801l-.017-.113-.227-3.574c-1.816.038-3.574.662-4.98 1.823l-.265.222-.128.104-.247.192c-.04.03-.08.06-.12.088l-.23.16a4.72 4.72 0 0 1-.218.135l-.206.111C2.534 19.314 2 18.892 2 17c0-4.404 3.245-8.323 7.632-8.917l.259-.031zm1.909 1.474-.192 3.472a.5.5 0 0 1-.447.47l-1.361.142c-3.065.366-5.497 2.762-5.948 5.894a9.952 9.952 0 0 1 5.135-1.912l.397-.023 1.704-.036a.5.5 0 0 1 .51.472l.197 3.596c1.603-1.021 3.131-2.196 4.664-3.45a43.717 43.717 0 0 0 2.857-2.595l-.258-.256-.556-.533a48.15 48.15 0 0 0-3.134-2.693 46.172 46.172 0 0 0-3.568-2.548"/></g></svg>Поделиться сборкой</button>
+    <div class="plg-menu" data-plg-place="menu.ctx.instance"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item is-danger" id="cx-del"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M14.28 2a2 2 0 0 1 1.897 1.368L16.72 5H20a1 1 0 1 1 0 2l-.003.071-.867 12.143A3 3 0 0 1 16.138 22H7.862a3 3 0 0 1-2.992-2.786L4.003 7.07A1.01 1.01 0 0 1 4 7a1 1 0 0 1 0-2h3.28l.543-1.632A2 2 0 0 1 9.721 2zm3.717 5H6.003l.862 12.071a1 1 0 0 0 .997.929h8.276a1 1 0 0 0 .997-.929zM10 10a1 1 0 0 1 .993.883L11 11v5a1 1 0 0 1-1.993.117L9 16v-5a1 1 0 0 1 1-1m4 0a1 1 0 0 1 1 1v5a1 1 0 1 1-2 0v-5a1 1 0 0 1 1-1m.28-6H9.72l-.333 1h5.226z"/></g></svg>Удалить</button>
+    <div data-slot="menu.ctx.instance"></div>
+  </div>
+  <div class="pop" id="menu-instance" data-id="menu.instance" role="menu">
+    <button class="menu-item" id="mi-settings" data-id="instance.settings"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M14.035 2.809c.37-.266.89-.39 1.401-.203a9.99 9.99 0 0 1 2.982 1.725c.417.35.57.861.524 1.313-.075.753.057 1.48.42 2.106.32.557.802.997 1.39 1.307l.225.11c.414.187.782.576.875 1.113a10.06 10.06 0 0 1 0 3.44c-.083.484-.39.847-.753 1.051l-.122.063c-.69.31-1.254.79-1.616 1.416-.362.627-.494 1.353-.419 2.106.045.452-.107.964-.524 1.313a9.99 9.99 0 0 1-2.982 1.725 1.51 1.51 0 0 1-1.4-.203C13.42 20.75 12.723 20.5 12 20.5s-1.42.249-2.035.691a1.51 1.51 0 0 1-1.401.203 9.989 9.989 0 0 1-2.982-1.725 1.511 1.511 0 0 1-.524-1.313c.075-.753-.058-1.48-.42-2.106a3.414 3.414 0 0 0-1.39-1.307l-.225-.11a1.511 1.511 0 0 1-.875-1.113 10.057 10.057 0 0 1 0-3.44c.083-.484.39-.847.753-1.051l.122-.062c.69-.311 1.254-.79 1.616-1.417.361-.626.494-1.353.419-2.106a1.511 1.511 0 0 1 .524-1.313 9.99 9.99 0 0 1 2.982-1.725 1.511 1.511 0 0 1 1.4.203c.615.442 1.312.691 2.036.691s1.42-.249 2.035-.691m.957 1.769c-.866.57-1.887.922-2.992.922s-2.126-.353-2.992-.922A7.99 7.99 0 0 0 7.068 5.7c.06 1.033-.145 2.093-.697 3.05-.553.956-1.368 1.663-2.293 2.128a8.078 8.078 0 0 0 0 2.242c.925.465 1.74 1.172 2.293 2.13.552.955.757 2.015.697 3.048a7.99 7.99 0 0 0 1.94 1.123c.866-.57 1.887-.922 2.992-.922s2.126.353 2.992.922a7.993 7.993 0 0 0 1.94-1.122c-.06-1.034.145-2.094.697-3.05.552-.957 1.368-1.664 2.293-2.13a8.066 8.066 0 0 0 0-2.24c-.925-.466-1.74-1.173-2.293-2.13-.552-.956-.757-2.016-.697-3.05a7.99 7.99 0 0 0-1.94-1.122ZM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></g></svg>Настройки сборки</button>
+    <button class="menu-item" id="mi-perf" data-id="instance.perf"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M13.232 1.36c.632-.758 1.863-.24 1.763.742L14.289 9H20a1 1 0 0 1 .768 1.64l-10 12c-.632.758-1.863.24-1.763-.742L9.711 15H4a1 1 0 0 1-.768-1.64z"/></g></svg>Ускорение сборки</button>
+    <button class="menu-item" id="mi-doctor" data-id="instance.doctor"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m3.535 4.381a1 1 0 0 1 1.498 1.32l-.083.094-5.586 5.587a1.1 1.1 0 0 1-1.46.085l-.096-.085-2.758-2.758a1 1 0 0 1 1.32-1.498l.094.084 2.122 2.121 4.95-4.95Z"/></g></svg>Проверить моды</button>
+    <button class="menu-item" id="mi-folder" data-id="instance.folder"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M9.52 3a2 2 0 0 1 1.442.614l.12.137L12.48 5.5H19a2 2 0 0 1 1.995 1.85L21 7.5v1.53a2.001 2.001 0 0 1 1.61 2.398l-.038.147-2.4 8a2 2 0 0 1-1.752 1.418l-.164.007H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zm11.136 8H6.744l-2.4 8h13.912zM9.519 5H4v8.187l.828-2.762A2 2 0 0 1 6.744 9H19V7.5h-6.52a2 2 0 0 1-1.561-.75z"/></g></svg>Открыть папку</button>
+    <button class="menu-item" id="mi-dup" data-id="instance.duplicate"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M19 2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2zm-4 6H5v12h10zm-5 7a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2zm9-11H9v2h6a2 2 0 0 1 2 2v8h2zm-7 7a1 1 0 0 1 .117 1.993L12 13H8a1 1 0 0 1-.117-1.993L8 11z"/></g></svg>Дублировать</button>
+    <button class="menu-item" id="mi-pack" data-id="instance.pack.version" hidden><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path d="M24 0v24H0V0h24ZM12.594 23.258l-.012.002-.071.035-.02.004-.014-.004-.071-.036c-.01-.003-.019 0-.024.006l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.016-.018Zm.264-.113-.014.002-.184.093-.01.01-.003.011.018.43.005.012.008.008.201.092c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.003-.011.018-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="M11.5 9a1 1 0 1 0 0-2H9V5.207C9 3.87 7.384 3.2 6.44 4.147L1.644 8.938a1.5 1.5 0 0 0 0 2.122l4.794 4.793c.945.945 2.56.275 2.56-1.061V13H16a1 1 0 0 0 1-1v-1.587L20.586 14 17 17.586V16a1 1 0 0 0-1-1h-3.5a1 1 0 1 0 0 2H15v1.793c0 1.336 1.615 2.005 2.56 1.06l4.794-4.793a1.5 1.5 0 0 0 0-2.121L17.56 8.146C16.615 7.2 15 7.87 15 9.206V11H8a1 1 0 0 0-1 1v1.586L3.413 10 7 6.414V8a1 1 0 0 0 1 1h3.5Z"/></g></svg>Версия сборки</button>
+    <button class="menu-item" id="mi-export" data-id="instance.export"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M2.172 4.44A1 1 0 0 1 3 4h11a1 1 0 0 1 .928.629l.751 1.876.34-1.701A1 1 0 0 1 17 4h4a1 1 0 0 1 .98 1.196L21 10.1V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.807L2.072 5.37a1 1 0 0 1 .1-.932ZM6 11v7h9v-7zm11 0v7h2v-7zm2.18-2 .6-3h-1.96l-.6 3zm-4.657 0-1.2-3H4.477l1.2 3zM11 16a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1"/></g></svg>Экспорт в .mrpack</button>
+    <button class="menu-item" id="mi-share" data-id="instance.share"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M10.114 4.491c.076-.795.906-1.45 1.743-.972 1.74 1.019 3.382 2.18 4.97 3.421 1.96 1.548 3.533 3.007 4.647 4.172.483.507.438 1.308-.024 1.792a42.072 42.072 0 0 1-3.495 3.228c-1.938 1.587-3.945 3.125-6.13 4.358-.741.418-1.544-.06-1.687-.801l-.017-.113-.227-3.574c-1.816.038-3.574.662-4.98 1.823l-.265.222-.128.104-.247.192c-.04.03-.08.06-.12.088l-.23.16a4.72 4.72 0 0 1-.218.135l-.206.111C2.534 19.314 2 18.892 2 17c0-4.404 3.245-8.323 7.632-8.917l.259-.031zm1.909 1.474-.192 3.472a.5.5 0 0 1-.447.47l-1.361.142c-3.065.366-5.497 2.762-5.948 5.894a9.952 9.952 0 0 1 5.135-1.912l.397-.023 1.704-.036a.5.5 0 0 1 .51.472l.197 3.596c1.603-1.021 3.131-2.196 4.664-3.45a43.717 43.717 0 0 0 2.857-2.595l-.258-.256-.556-.533a48.15 48.15 0 0 0-3.134-2.693 46.172 46.172 0 0 0-3.568-2.548"/></g></svg>Поделиться сборкой</button>
+    <div class="plg-menu" data-plg-place="menu.instance"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item is-danger" id="mi-del" data-id="instance.delete"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M14.28 2a2 2 0 0 1 1.897 1.368L16.72 5H20a1 1 0 1 1 0 2l-.003.071-.867 12.143A3 3 0 0 1 16.138 22H7.862a3 3 0 0 1-2.992-2.786L4.003 7.07A1.01 1.01 0 0 1 4 7a1 1 0 0 1 0-2h3.28l.543-1.632A2 2 0 0 1 9.721 2zm3.717 5H6.003l.862 12.071a1 1 0 0 0 .997.929h8.276a1 1 0 0 0 .997-.929zM10 10a1 1 0 0 1 .993.883L11 11v5a1 1 0 0 1-1.993.117L9 16v-5a1 1 0 0 1 1-1m4 0a1 1 0 0 1 1 1v5a1 1 0 1 1-2 0v-5a1 1 0 0 1 1-1m.28-6H9.72l-.333 1h5.226z"/></g></svg>Удалить</button>
+    <div data-slot="menu.instance"></div>
+  </div>
+
+  <div class="pop" id="menu-cover" data-id="menu.cover" role="menu">
+    <div class="menu-label">Обложка</div>
+    <div class="cover-strip" id="cover-pick"></div>
+  </div>
+
+  <!-- First-run guide -->
+  <div class="welcome" id="welcome" data-id="welcome" hidden>
+    <div class="wc-card" role="dialog" aria-modal="true" aria-label="Первый запуск">
+      <button type="button" class="wc-skip" id="wc-skip" data-id="welcome.skip">Пропустить</button>
+      <div class="wc-step" data-step="0">
+        <div class="wc-mark" aria-hidden="true"><svg class="brand-svg" viewBox="10 10 80 80" fill="currentColor" aria-hidden="true"><path d="M 40.21 28.34 Q 41.83 20.00 50.33 20.00 L 77.33 20.00 Q 85.83 20.00 84.21 28.34 L 80.69 46.46 Q 79.22 54.00 71.54 54.00 L 68.72 54.00 Q 63.22 54.00 62.17 59.40 L 59.79 71.66 Q 58.17 80.00 49.67 80.00 L 22.67 80.00 Q 14.17 80.00 15.79 71.66 L 19.31 53.54 Q 20.78 46.00 28.46 46.00 L 31.28 46.00 Q 36.78 46.00 37.83 40.60 Z"/></svg></div>
+        <h2>Добро пожаловать</h2>
+        <div class="wc-bottom">
+          <button type="button" class="btn btn-primary btn-lg" id="wc-login" data-open="dlg-login" data-id="welcome.login"><span class="lbl">Войти через Microsoft</span></button>
+          <div class="wc-signed" id="wc-signed" hidden></div>
+        </div>
+      </div>
+      <div class="wc-step" data-step="1" hidden>
+        <h2>Оформление</h2>
+        <div class="wc-label">Тема</div>
+        <div class="wc-opts">
+          <button type="button" class="wc-opt" data-wc-theme="default" aria-pressed="true"><i class="sw-dark"></i><span>Тёмная</span></button>
+          <button type="button" class="wc-opt" data-wc-theme="light" aria-pressed="false"><i class="sw-light"></i><span>Светлая</span></button>
+        </div>
+        <div class="wc-label">Обои</div>
+        <div class="wc-opts three">
+          <button type="button" class="wc-opt" data-wc-wall="cover" aria-pressed="true"><i class="wl-cover"></i><span>Обложка</span></button>
+          <button type="button" class="wc-opt" data-wc-wall="custom" aria-pressed="false"><i class="wl-custom"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M11 20a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7z"/></g></svg></i><span>Своя</span></button>
+          <button type="button" class="wc-opt" data-wc-wall="off" aria-pressed="false"><i class="wl-off"></i><span>Нет</span></button>
+        </div>
+      </div>
+      <div class="wc-step" data-step="2" hidden>
+        <h2>Первая сборка</h2>
+        <div class="wc-big">
+          <button type="button" id="wc-create" data-id="welcome.create"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M11 20a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7z"/></g></svg><b>Новая сборка</b></button>
+          <button type="button" id="wc-import" data-id="welcome.import"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M2.172 4.44A1 1 0 0 1 3 4h11a1 1 0 0 1 .928.629l.751 1.876.34-1.701A1 1 0 0 1 17 4h4a1 1 0 0 1 .98 1.196L21 10.1V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.807L2.072 5.37a1 1 0 0 1 .1-.932ZM6 11v7h9v-7zm11 0v7h2v-7zm2.18-2 .6-3h-1.96l-.6 3zm-4.657 0-1.2-3H4.477l1.2 3zM11 16a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1"/></g></svg><b>Импорт .mrpack</b></button>
+        </div>
+      </div>
+      <div class="wc-foot">
+        <div class="wc-dots" aria-hidden="true"><i data-on></i><i></i><i></i></div>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" id="wc-back" hidden><span class="lbl">Назад</span></button>
+        <button type="button" class="btn btn-primary" id="wc-next" data-id="welcome.next"><span class="lbl">Далее</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialogs -->
+  <form class="dialog" id="dlg-theme-new" data-id="dialog.theme.new" role="dialog" aria-label="Новая тема">
+    <h2>Новая тема</h2>
+    <div class="fields">
+      <div><label class="label" for="tdev-name">Название</label><input class="field" id="tdev-name" maxlength="60" required placeholder="Моя тема" autocomplete="off"></div>
+      <div><label class="label" for="tdev-kind">Основа</label>
+        <select class="field" id="tdev-kind">
+          <option value="palette">Палитра (токены и CSS)</option>
+          <option value="layout">Раскладка (свой shell.html)</option>
+          <option value="bare">С чистого листа (bare)</option>
+          <option value="blank">Полный ноль (blank)</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="tdev-submit"><span class="lbl">Создать</span></button>
+    </div>
+  </form>
+  <div class="scrim" id="scrim"></div>
+  <div class="dialog" id="dlg-login" data-id="dialog.login" role="dialog" aria-label="Вход через Microsoft">
+    <h2>Вход через Microsoft</h2>
+    <div id="ms-win">
+      <p class="muted">Откроется окно Microsoft — просто войдите в свой аккаунт.</p>
+      <p class="hint" id="ms-win-hint">Открываем окно входа…</p>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" data-close>Закрыть</button>
+        <button type="button" class="btn" id="ms-use-code"><span class="lbl">Войти по коду</span></button>
+        <button type="button" class="btn btn-primary" id="ms-win-open"><span class="lbl">Открыть окно входа</span></button>
+      </div>
+    </div>
+    <div id="ms-dev" hidden>
+      <p class="muted" id="ms-intro">Откроется страница Microsoft. Введите там этот код:</p>
+      <div class="ms-code mono" id="ms-code">· · · · · · · ·</div>
+      <p class="hint" id="ms-hint">Получаем код…</p>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" data-close>Закрыть</button>
+        <button type="button" class="btn" id="ms-copy"><span class="lbl">Скопировать код</span></button>
+        <button type="button" class="btn btn-primary" id="ms-open"><span class="lbl">Открыть страницу</span></button>
+      </div>
+    </div>
+  </div>
+
+  <form class="dialog" id="dlg-offline" data-id="dialog.offline" role="dialog" aria-label="Офлайн-профиль">
+    <h2>Офлайн-профиль</h2>
+    <div class="fields"><div><label class="label" for="o-name">Имя</label><input class="field" id="o-name" name="name" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" required placeholder="3–16 символов: латиница, цифры, _"></div></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="o-submit"><span class="lbl">Создать</span></button>
+    </div>
+  </form>
+
+  <form class="dialog isx" id="dlg-inst" data-id="dialog.instance.settings" role="dialog" aria-label="Настройки сборки" novalidate>
+    <aside class="isx-side">
+      <div class="isx-who"><span class="isx-ava" id="isx-ava"></span><div class="isx-who-t"><b id="isx-title"></b><span id="isx-sub"></span></div></div>
+      <nav class="isx-nav" id="isx-nav" data-id="dialog.instance.settings.sections"><i class="isx-ink"></i>
+        <button type="button" data-sec="general" aria-selected="true"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M13 13a4 4 0 0 1 4 4v2a1 1 0 1 1-2 0v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2a1 1 0 1 1-2 0v-2a4 4 0 0 1 4-4zm6 0a3 3 0 0 1 3 3v2a1 1 0 1 1-2 0v-2a1 1 0 0 0-1-1h-1.416a5.02 5.02 0 0 0-1.583-2zM9.5 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9M18 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6M9.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M18 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></g></svg><span>Общее</span></button>
+        <button type="button" data-sec="install"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M11 2.423a2 2 0 0 1 1.842-.082l.158.082 3.33 1.922a2 2 0 0 1 .993 1.569l.007.163v3.846l3.33 1.922a2 2 0 0 1 .994 1.569l.006.163v3.846a2 2 0 0 1-.861 1.644l-.139.088-3.33 1.922a2 2 0 0 1-1.842.082l-.158-.082L12 19.155l-3.33 1.922a2 2 0 0 1-1.843.082l-.157-.082-3.33-1.922a2 2 0 0 1-.993-1.568l-.007-.164v-3.846a2 2 0 0 1 .861-1.644l.139-.088 3.33-1.922V6.077a2 2 0 0 1 .861-1.644l.139-.088zm0 12.31-2.33 1.344v2.69L11 17.424zm2 0v2.69l2.33 1.345v-2.69zm6.66 0-2.33 1.344v2.691l2.33-1.345zm-15.32-.001v2.69l2.33 1.346v-2.69zm11.99-3.077L14 13l2.33 1.345L18.66 13zm-8.66 0L5.34 13l2.33 1.345L10 13zm7.66-4.423L13 8.577v2.691l2.33-1.345zm-6.66 0v2.69L11 11.269v-2.69zM12 4.155 9.67 5.5 12 6.845 14.33 5.5z"/></g></svg><span>Установка</span></button>
+        <button type="button" data-sec="java"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" fill-rule="nonzero" d="M17 4a2 2 0 0 1 2 2v2.035A3.5 3.5 0 0 1 18.5 15h-.788a8.542 8.542 0 0 1-3.208 3H17a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2h2.496A8.499 8.499 0 0 1 2 10.5V6a2 2 0 0 1 2-2zm0 2H4v4.5l.004.233a6.5 6.5 0 0 0 12.992 0L17 10.5zm2 4.085v.415c0 .868-.13 1.706-.372 2.495a1.5 1.5 0 0 0 .503-2.856z"/></g></svg><span>Java и память</span></button>
+        <button type="button" data-sec="window"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm16 0H5v3h14zM5 19v-9h4v9zm6 0h8v-9h-8z"/></g></svg><span>Окно</span></button>
+        <button type="button" data-sec="launch"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path d="M0 0h24v24H0z"/><path fill="currentColor" d="M14.486 3.143a1 1 0 0 1 .692 1.233l-4.43 15.788a1 1 0 0 1-1.926-.54l4.43-15.788a1 1 0 0 1 1.234-.693M7.207 7.05a1 1 0 0 1 0 1.414L3.672 12l3.535 3.535a1 1 0 1 1-1.414 1.415L1.55 12.707a1 1 0 0 1 0-1.414L5.793 7.05a1 1 0 0 1 1.414 0m9.586 1.414a1 1 0 1 1 1.414-1.414l4.243 4.243a1 1 0 0 1 0 1.414l-4.243 4.243a1 1 0 0 1-1.414-1.415L20.328 12z"/></g></svg><span>Хуки запуска</span></button>
+      </nav>
+    </aside>
+    <div class="isx-main">
+      <header class="isx-top"><h2 id="isx-head">Общее</h2><button type="button" class="btn btn-ghost btn-icon btn-sm" data-close aria-label="Закрыть"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="m12 13.414 5.657 5.657a1 1 0 0 0 1.414-1.414L13.414 12l5.657-5.657a1 1 0 0 0-1.414-1.414L12 10.586 6.343 4.929A1 1 0 0 0 4.93 6.343L10.586 12l-5.657 5.657a1 1 0 1 0 1.414 1.414z"/></g></svg></button></header>
+      <div class="isx-scroll" id="isx-scroll">
+        <section class="isx-sec" data-sec="general">
+          <div class="isx-block"><label class="label" for="isx-name">Название</label><input class="field" id="isx-name" maxlength="64" required></div>
+          <div class="isx-block"><label class="label" for="isx-group">Группа</label><input class="field" id="isx-group" maxlength="32" placeholder="Без группы" autocomplete="off"></div>
+          <div class="isx-block"><div class="label">Иконка</div><div class="isx-icon-row"><button type="button" class="isx-icon" id="isx-icon" aria-label="Сменить иконку" data-tip="Сменить иконку" data-id="instance.settings.icon"></button><div class="isx-icon-acts"><button type="button" class="btn btn-sm" id="isx-icon-pick">Выбрать фото</button><button type="button" class="btn btn-ghost btn-sm" id="isx-icon-clear">Как обложка</button></div></div></div>
+          <div class="isx-block"><div class="label">Обложка</div><div class="cover-strip" id="isx-covers"></div></div>
+          <div class="isx-block"><div class="label">Действия</div><div class="isx-acts">
+            <button type="button" class="btn btn-sm" data-isx-act="mi-folder"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M9.52 3a2 2 0 0 1 1.442.614l.12.137L12.48 5.5H19a2 2 0 0 1 1.995 1.85L21 7.5v1.53a2.001 2.001 0 0 1 1.61 2.398l-.038.147-2.4 8a2 2 0 0 1-1.752 1.418l-.164.007H4a2 2 0 0 1-1.995-1.85L2 19V5a2 2 0 0 1 1.85-1.995L4 3zm11.136 8H6.744l-2.4 8h13.912zM9.519 5H4v8.187l.828-2.762A2 2 0 0 1 6.744 9H19V7.5h-6.52a2 2 0 0 1-1.561-.75z"/></g></svg>Папка</button>
+            <button type="button" class="btn btn-sm" data-isx-act="mi-dup"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M19 2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2zm-4 6H5v12h10zm-5 7a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2zm9-11H9v2h6a2 2 0 0 1 2 2v8h2zm-7 7a1 1 0 0 1 .117 1.993L12 13H8a1 1 0 0 1-.117-1.993L8 11z"/></g></svg>Дублировать</button>
+            <button type="button" class="btn btn-sm is-danger" data-isx-act="mi-del"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M14.28 2a2 2 0 0 1 1.897 1.368L16.72 5H20a1 1 0 1 1 0 2l-.003.071-.867 12.143A3 3 0 0 1 16.138 22H7.862a3 3 0 0 1-2.992-2.786L4.003 7.07A1.01 1.01 0 0 1 4 7a1 1 0 0 1 0-2h3.28l.543-1.632A2 2 0 0 1 9.721 2zm3.717 5H6.003l.862 12.071a1 1 0 0 0 .997.929h8.276a1 1 0 0 0 .997-.929zM10 10a1 1 0 0 1 .993.883L11 11v5a1 1 0 0 1-1.993.117L9 16v-5a1 1 0 0 1 1-1m4 0a1 1 0 0 1 1 1v5a1 1 0 1 1-2 0v-5a1 1 0 0 1 1-1m.28-6H9.72l-.333 1h5.226z"/></g></svg>Удалить</button>
+          </div></div>
+        </section>
+        <section class="isx-sec" data-sec="install" hidden>
+          <div class="isx-block" id="isx-pack-block" hidden><div class="isx-bh"><div class="grow"><div class="t">Сборка Modrinth</div><div class="s" id="isx-pack"></div></div><button type="button" class="btn btn-sm" id="isx-unlink"><span class="lbl">Отвязать</span></button></div></div>
+          <div class="isx-block" id="isx-game">
+            <div class="label">Платформа</div><div class="pick isx-pick" id="isx-loader"><button type="button" data-loader="vanilla" aria-pressed="false">Ванилла</button><button type="button" data-loader="fabric" aria-pressed="false">Fabric</button><button type="button" data-loader="forge" aria-pressed="false">Forge</button><button type="button" data-loader="neoforge" aria-pressed="false">NeoForge</button><button type="button" data-loader="quilt" aria-pressed="false">Quilt</button></div>
+            <div class="isx-two"><label><span class="label">Версия игры</span><select class="field" id="isx-ver"></select></label><label id="isx-lver-row"><span class="label" id="isx-lver-l">Версия загрузчика</span><select class="field" id="isx-lver"></select></label></div>
+            <div class="isx-apply"><span class="isx-chg" id="isx-chg"></span><button type="button" class="btn btn-primary btn-sm" id="isx-apply" disabled><span class="lbl">Установить</span></button></div>
+          </div>
+          <div class="isx-block"><div class="isx-bh"><div class="grow"><div class="t">Файлы игры</div></div><button type="button" class="btn btn-sm" data-isx-act="mi-install"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="m12.702 2.195 7 2.625A2 2 0 0 1 21 6.693v5.363a9 9 0 0 1-4.975 8.05l-3.354 1.677a1.5 1.5 0 0 1-1.342 0l-3.354-1.677A9 9 0 0 1 3 12.056V6.693A2 2 0 0 1 4.298 4.82l7-2.625a2 2 0 0 1 1.404 0M12 4.068 5 6.693v5.363a7 7 0 0 0 3.87 6.26L12 19.883l3.13-1.565A7 7 0 0 0 19 12.056V6.693zM12 8a1 1 0 0 1 1 1v2h2a1 1 0 1 1 0 2h-2v2a1 1 0 1 1-2 0v-2H9a1 1 0 1 1 0-2h2V9a1 1 0 0 1 1-1"/></g></svg>Проверить и восстановить</button></div></div>
+        </section>
+        <section class="isx-sec" data-sec="java" hidden>
+          <div class="isx-block" data-own="java"><div class="isx-bh"><div class="grow"><div class="t">Java</div><div class="isx-inh" data-inh="java"></div></div><button type="button" class="btn btn-ghost btn-icon btn-sm isx-scan" id="isx-java-scan" aria-label="Найти заново"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M2 12.08c-.006-.862.91-1.356 1.618-.975l.095.058 2.678 1.804c.972.655.377 2.143-.734 2.007l-.117-.02-1.063-.234a8.002 8.002 0 0 0 14.804.605 1 1 0 0 1 1.82.828c-1.987 4.37-6.896 6.793-11.687 5.509A10.003 10.003 0 0 1 2 12.08m.903-4.228C4.89 3.482 9.799 1.06 14.59 2.343a10.002 10.002 0 0 1 7.414 9.581c.007.863-.91 1.358-1.617.976l-.096-.058-2.678-1.804c-.972-.655-.377-2.143.734-2.007l.117.02 1.063.234A8.002 8.002 0 0 0 4.723 8.68a1 1 0 1 1-1.82-.828"/></g></svg></button><label class="switch isx-sw"><input type="checkbox" data-own-toggle="java" aria-label="Java"><i></i></label></div>
+            <fieldset class="isx-body" id="isx-java-body">
+              <div class="isx-javas" id="isx-javas" role="radiogroup" aria-label="Java"></div>
+              <div class="isx-path"><input class="field mono" id="isx-java-path" placeholder="Путь к java или папке JDK" spellcheck="false" autocomplete="off"><button type="button" class="btn btn-sm" id="isx-java-test">Проверить</button></div>
+            </fieldset>
+          </div>
+          <div class="isx-block" data-own="mem"><div class="isx-bh"><div class="grow"><div class="t">Память</div><div class="isx-inh" data-inh="mem"></div></div><label class="switch isx-sw"><input type="checkbox" data-own-toggle="mem" aria-label="Память"><i></i></label></div>
+            <fieldset class="isx-body">
+              <div class="isx-mem"><div class="isx-slider" id="isx-slider"><input type="range" id="isx-mem" min="512" step="256" aria-label="Память"><span class="isx-rec" id="isx-rec" aria-hidden="true"></span></div><label class="isx-num"><input class="field mono" id="isx-mem-num" type="number" min="512" step="256" aria-label="Память, МБ"><span>МБ</span></label></div>
+              <div class="isx-scale"><span id="isx-mem-min">512 МБ</span><span class="badge is-warn" id="isx-mem-warn" hidden>Почти вся память компьютера</span><span id="isx-mem-max"></span></div>
+            </fieldset>
+          </div>
+          <div class="isx-block" data-own="jvm"><div class="isx-bh"><div class="grow"><div class="t">Аргументы JVM</div><div class="isx-inh" data-inh="jvm"></div></div><label class="switch isx-sw"><input type="checkbox" data-own-toggle="jvm" aria-label="Аргументы JVM"><i></i></label></div>
+            <fieldset class="isx-body"><textarea class="field mono isx-jvm-ta" id="isx-jvm" placeholder="-XX:+UseG1GC" spellcheck="false" autocomplete="off" rows="3"></textarea><div class="hint" id="isx-jvm-hint">Один аргумент на строку или через пробел.</div></fieldset>
+          </div>
+          <div class="isx-block" data-own="env"><div class="isx-bh"><div class="grow"><div class="t">Переменные среды</div><div class="isx-inh" data-inh="env"></div></div><label class="switch isx-sw"><input type="checkbox" data-own-toggle="env" aria-label="Переменные среды"><i></i></label></div>
+            <fieldset class="isx-body"><div class="isx-env" id="isx-env"></div><button type="button" class="btn btn-sm btn-ghost isx-add" id="isx-env-add"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M11 20a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7z"/></g></svg>Добавить</button></fieldset>
+          </div>
+        </section>
+        <section class="isx-sec" data-sec="window" hidden>
+          <div class="isx-block" data-own="win"><div class="isx-bh"><div class="grow"><div class="t">Окно игры</div><div class="isx-inh" data-inh="win"></div></div><label class="switch isx-sw"><input type="checkbox" data-own-toggle="win" aria-label="Окно игры"><i></i></label></div>
+            <fieldset class="isx-body">
+              <div class="field-pair"><input class="field" id="isx-w" type="number" min="320" max="7680" placeholder="Ширина" aria-label="Ширина"><input class="field" id="isx-h" type="number" min="320" max="7680" placeholder="Высота" aria-label="Высота"></div>
+              <div class="isx-presets" id="isx-presets"><button type="button" class="btn btn-sm btn-ghost" data-res="1280x720">1280 × 720</button><button type="button" class="btn btn-sm btn-ghost" data-res="1600x900">1600 × 900</button><button type="button" class="btn btn-sm btn-ghost" data-res="1920x1080">1920 × 1080</button></div>
+              <label class="isx-line"><span>Полный экран</span><span class="switch"><input type="checkbox" id="isx-fs"><i></i></span></label>
+            </fieldset>
+          </div>
+          <div class="isx-block"><label class="label" for="isx-after">Когда игра запустилась</label><select class="field" id="isx-after"></select></div>
+        </section>
+        <section class="isx-sec" data-sec="launch" hidden>
+          <div class="isx-block" data-own="hooks"><div class="isx-bh"><div class="grow"><div class="t">Хуки запуска</div><div class="isx-inh" data-inh="hooks"></div></div><label class="switch isx-sw"><input type="checkbox" data-own-toggle="hooks" aria-label="Хуки запуска"><i></i></label></div>
+            <fieldset class="isx-body isx-hooks">
+              <label><span class="label">Перед запуском</span><input class="field mono" id="isx-pre" spellcheck="false" autocomplete="off"></label>
+              <label><span class="label">Обёртка</span><input class="field mono" id="isx-wrap" placeholder="prime-run" spellcheck="false" autocomplete="off"></label>
+              <label><span class="label">После выхода</span><input class="field mono" id="isx-post" spellcheck="false" autocomplete="off"></label>
+              <div class="isx-vars" id="isx-vars"></div>
+            </fieldset>
+          </div>
+        </section>
+      </div>
+      <div class="actions"><button type="button" class="btn btn-ghost" data-close>Отмена</button><button type="submit" class="btn btn-primary" id="isx-save"><span class="lbl">Сохранить</span></button></div>
+    </div>
+  </form>
+
+  <form class="dialog dlg-group" id="dlg-group" data-id="dialog.instance.group" role="dialog" aria-label="Группа">
+    <h2>Группа</h2>
+    <input class="field" id="grp-name" maxlength="32" placeholder="Например, С друзьями" autocomplete="off" spellcheck="false">
+    <div class="grp-chips" id="grp-chips"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="grp-clear">Убрать из группы</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="grp-save"><span class="lbl">Сохранить</span></button>
+    </div>
+  </form>
+  <form class="dialog dlg-skin" id="dlg-skin" data-id="dialog.skin" role="dialog" aria-label="Скин">
+    <h2 id="ske-h">Новый скин</h2>
+    <div class="ske">
+      <div class="ske-stage"><canvas id="ske-canvas"></canvas></div>
+      <div class="ske-side">
+        <div class="ske-f"><span class="ske-l">Текстура</span><button type="button" class="btn btn-ghost" id="ske-tex"><span class="lbl">Заменить файл</span></button></div>
+        <div class="ske-f"><span class="ske-l">Модель рук</span><div class="seg" id="ske-var" data-id="dialog.skin.variant" aria-label="Модель рук"><button type="button" data-v="classic" aria-selected="true">Классическая</button><button type="button" data-v="slim">Тонкая</button></div></div>
+        <div class="ske-f" id="ske-cape-f"><span class="ske-l">Плащ</span><div class="ske-capes" id="ske-capes"></div></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="ske-keep"><span class="lbl">Сохранить</span></button>
+      <button type="submit" class="btn btn-primary" id="ske-save"><span class="lbl">Сохранить и надеть</span></button>
+    </div>
+  </form>
+  <form class="dialog" id="dlg-sk-del" data-id="dialog.skin.delete" role="dialog" aria-label="Удалить скин">
+    <h2>Удалить скин?</h2>
+    <p class="muted">Он пропадёт из библиотеки на этом компьютере. На аккаунт это не влияет.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <span class="spacer"></span>
+      <button type="submit" class="btn btn-danger"><span class="lbl">Удалить</span></button>
+    </div>
+  </form>
+  <form class="dialog" id="dlg-ct-confirm" data-id="dialog.content.confirm" role="dialog" aria-label="Подтверждение">
+    <h2 id="ctc-title"></h2>
+    <p class="hint" id="ctc-text"></p>
+    <ul class="ctc-list" id="ctc-list" hidden></ul>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-danger" id="ctc-submit"><span class="lbl">Удалить</span></button>
+    </div>
+  </form>
+
+  <form class="dialog ctv" id="dlg-ct-ver" data-id="dialog.content.version" role="dialog" aria-label="Сменить версию">
+    <header class="ctv-head">
+      <i class="mod-ico" id="ctv-ico" aria-hidden="true"></i>
+      <div class="ctv-name"><h2 id="ctv-title"></h2><span id="ctv-cur"></span></div>
+      <button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Закрыть"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="m12 13.414 5.657 5.657a1 1 0 0 0 1.414-1.414L13.414 12l5.657-5.657a1 1 0 0 0-1.414-1.414L12 10.586 6.343 4.929A1 1 0 0 0 4.93 6.343L10.586 12l-5.657 5.657a1 1 0 1 0 1.414 1.414z"/></g></svg></button>
+    </header>
+    <div class="ctv-body">
+      <div class="ctv-side">
+        <label class="field-wrap"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg><input class="field" id="ctv-q" placeholder="Найти версию" autocomplete="off" spellcheck="false"></label>
+        <div class="ctv-list" id="ctv-list" role="listbox" aria-label="Версии"></div>
+        <label class="check ctv-all"><input type="checkbox" id="ctv-all">Несовместимые версии</label>
+      </div>
+      <div class="ctv-log" id="ctv-log"></div>
+    </div>
+    <footer class="ctv-foot">
+      <span class="ctv-warn" id="ctv-warn"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2m0-9a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0V7a1 1 0 0 1 1-1"/></g></svg>Перед сменой версии сохраните копию мира</span>
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="ctv-submit" disabled><span class="lbl">Выберите версию</span></button>
+    </footer>
+  </form>
+
+  <form class="dialog" id="dlg-del" data-id="dialog.instance.delete" role="dialog" aria-label="Удалить сборку">
+    <h2>Удалить «<span id="del-name"></span>»?</h2>
+    <p class="hint" id="del-hint">Миры, моды и настройки этой сборки удалятся с диска.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-danger" id="del-submit"><span class="lbl">Удалить</span></button>
+    </div>
+  </form>
+
+  <div class="shot-view" id="shot-view" data-id="dialog.screenshot" role="dialog" aria-label="Скриншот" hidden>
+    <div class="sv-bar">
+      <div class="grow"><b id="sv-when"></b><span id="sv-meta"></span></div>
+      <button class="btn btn-sm btn-ghost" id="sv-folder" type="button">Открыть папку</button>
+      <button class="btn btn-sm btn-ghost" id="sv-del" type="button"><span class="lbl"><span class="t">Удалить</span></span></button>
+      <button class="btn btn-icon btn-ghost" id="sv-close" type="button" aria-label="Закрыть" data-tip="Esc"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="m12 13.414 5.657 5.657a1 1 0 0 0 1.414-1.414L13.414 12l5.657-5.657a1 1 0 0 0-1.414-1.414L12 10.586 6.343 4.929A1 1 0 0 0 4.93 6.343L10.586 12l-5.657 5.657a1 1 0 1 0 1.414 1.414z"/></g></svg></button>
+    </div>
+    <div class="sv-stage" id="sv-stage">
+      <img id="sv-img" alt="" draggable="false">
+      <button class="sv-nav" id="sv-prev" type="button" aria-label="Предыдущий"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="M8.293 12.707a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 1 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-1.414 1.414l-5.657-5.657Z"/></g></svg></button>
+      <button class="sv-nav" id="sv-next" type="button" aria-label="Следующий"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path d="M24 0v24H0V0h24ZM12.593 23.258l-.011.002-.071.035-.02.004-.014-.004-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01-.017.428.005.02.01.013.104.074.015.004.012-.004.104-.074.012-.016.004-.017-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113-.013.002-.185.093-.01.01-.003.011.018.43.005.012.008.007.201.093c.012.004.023 0 .029-.008l.004-.014-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023 0 0 0-.027.006l-.006.014-.034.614c0 .012.007.02.017.024l.015-.002.201-.093.01-.008.004-.011.017-.43-.003-.012-.01-.01-.184-.092Z"/><path fill="currentColor" d="M15.707 11.293a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 1 1-1.414-1.414l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l5.657 5.657Z"/></g></svg></button>
+    </div>
+  </div>
+
+  <form class="dialog pf dc" id="dlg-doctor" data-id="dialog.doctor" role="dialog" aria-label="Проверка модов">
+    <h2>Проверка модов</h2>
+    <p class="hint pf-sub" id="dc-inst"></p>
+    <div class="pf-body" id="dc-body"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Закрыть</button>
+      <button type="button" class="btn btn-ghost" id="dc-skip" hidden><span class="lbl">Играть так</span></button>
+      <button type="submit" class="btn btn-primary" id="dc-submit" hidden><span class="lbl">Исправить всё</span></button>
+    </div>
+  </form>
+
+  <form class="dialog pf" id="dlg-perf" data-id="dialog.perf" role="dialog" aria-label="Ускорение сборки">
+    <h2>Ускорение сборки</h2>
+    <p class="hint pf-sub" id="pf-inst"></p>
+    <div class="pf-body" id="pf-body"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Закрыть</button>
+      <button type="submit" class="btn btn-primary" id="pf-submit"><span class="lbl">Оптимизировать</span></button>
+    </div>
+  </form>
+
+  <form class="dialog" id="dlg-server" data-id="dialog.server" role="dialog" aria-label="Сервер">
+    <h2 id="sv-title">Добавить сервер</h2>
+    <div class="fields">
+      <div><label class="label" for="sv-name">Название</label><input class="field" id="sv-name" maxlength="64" placeholder="Сервер Minecraft" autocomplete="off"></div>
+      <div><label class="label" for="sv-ip">Адрес</label><input class="field mono" id="sv-ip" maxlength="255" placeholder="play.example.org" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div class="sv-preview" id="sv-preview" hidden></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="sv-submit"><span class="lbl">Добавить</span></button>
+    </div>
+  </form>
+
+  <form class="dialog" id="dlg-world-del" data-id="dialog.world.delete" role="dialog" aria-label="Удалить мир">
+    <h2>Удалить мир «<span id="wdel-name"></span>»?</h2>
+    <p class="hint">Мир удалится с диска без возможности вернуть.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-danger" id="wdel-submit"><span class="lbl">Удалить</span></button>
+    </div>
+  </form>
+
+  <form class="dialog" id="dlg-world-ren" data-id="dialog.world.rename" role="dialog" aria-label="Переименовать мир">
+    <h2>Переименовать мир</h2>
+    <div><label class="label" for="wren-name">Название</label><input class="field" id="wren-name" maxlength="64" required autocomplete="off"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="wren-submit"><span class="lbl">Сохранить</span></button>
+    </div>
+  </form>
+
+  <form class="dialog wbk" id="dlg-world-bk" data-id="dialog.world.backups" role="dialog" aria-label="Резервные копии">
+    <h2>Резервные копии</h2>
+    <p class="hint wbk-sub" id="wbk-world"></p>
+    <div class="wbk-list" id="wbk-list"></div>
+    <p class="hint wbk-note">Перед восстановлением текущий мир тоже сохраняется в копию.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="wbk-folder">Открыть папку</button>
+      <span class="wbk-gap"></span>
+      <button type="button" class="btn btn-ghost" data-close>Закрыть</button>
+      <button type="submit" class="btn btn-primary" id="wbk-make"><span class="lbl">Создать копию</span></button>
+    </div>
+  </form>
+
+  <form class="dialog" id="dlg-packver" data-id="dialog.pack.version" role="dialog" aria-label="Версия сборки">
+    <h2>Версия сборки</h2>
+    <div><label class="label" for="pv-ver">Версия</label><select class="field" id="pv-ver"></select></div>
+    <p class="hint">Ваши моды, миры и настройки останутся.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="pv-submit"><span class="lbl">Установить</span></button>
+    </div>
+  </form>
+
+  <form class="dialog dlg-export" id="dlg-export" data-id="dialog.instance.export" role="dialog" aria-label="Экспорт в .mrpack">
+    <h2>Экспорт в .mrpack</h2>
+    <div class="ex-fields">
+      <div><label class="label" for="ex-name">Название</label><input class="field" id="ex-name" maxlength="64" required></div>
+      <div><label class="label" for="ex-ver">Версия</label><input class="field mono" id="ex-ver" maxlength="32" placeholder="1.0.0"></div>
+    </div>
+    <div><span class="label">Включить</span><div class="ex-list" id="ex-list" data-id="export.paths"></div></div>
+    <div class="ex-done" id="ex-done" hidden></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Закрыть</button>
+      <button type="submit" class="btn btn-primary" id="ex-submit"><span class="lbl"><span class="t">Экспортировать</span></span></button>
+    </div>
+  </form>
+
+  <form class="dialog dlg-share" id="dlg-share" data-id="dialog.instance.share" role="dialog" aria-label="Поделиться сборкой">
+    <h2>Поделиться сборкой</h2>
+    <p class="hint">Отметьте, что передать. У друга лаунчер сам скачает ту же версию игры, загрузчик и отмеченные моды. Миры и настройки не передаются.</p>
+    <div class="sh-head">
+      <span class="label" id="sh-count"></span>
+      <span class="sh-tools">
+        <button type="button" class="btn btn-ghost btn-sm" id="sh-all">Выбрать всё</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="sh-none">Снять всё</button>
+      </span>
+    </div>
+    <input class="field sh-q" id="sh-q" type="search" placeholder="Поиск" spellcheck="false" hidden>
+    <div class="ex-list sh-list" id="sh-list" data-id="share.items"></div>
+    <div class="sh-out" id="sh-out" hidden>
+      <div class="sh-outrow">
+        <textarea class="field mono sh-code" id="sh-code" readonly rows="1" spellcheck="false"></textarea>
+        <button type="button" class="btn btn-ghost" id="sh-copy"><span class="lbl">Скопировать</span></button>
+      </div>
+      <p class="hint" id="sh-hint"></p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Закрыть</button>
+      <button type="button" class="btn btn-ghost" id="sh-codebtn"><span class="lbl">Код без интернета</span></button>
+      <button type="submit" class="btn btn-primary" id="sh-link"><span class="lbl">Создать ссылку</span></button>
+    </div>
+  </form>
+
+  <form class="dialog dlg-share" id="dlg-code" data-id="dialog.instance.from_code" role="dialog" aria-label="Сборка по коду" novalidate>
+    <h2>Сборка по коду</h2>
+    <p class="hint">Вставьте ссылку или код, которым с вами поделились. Лаунчер создаст новую сборку и скачает всё из каталога.</p>
+    <textarea class="field mono sh-code" id="fc-code" rows="4" spellcheck="false" placeholder="Ссылка или код"></textarea>
+    <div><label class="label" for="fc-name">Название</label><input class="field" id="fc-name" maxlength="64" placeholder="Как в коде"></div>
+    <div class="play-status" id="fc-status" hidden>
+      <div class="line"><span id="fc-stage"></span><span class="mono num" id="fc-count"></span></div>
+      <div class="progress" id="fc-bar"><i></i></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="fc-submit"><span class="lbl">Создать</span></button>
+    </div>
+  </form>
+
+  <form class="dialog dlg-foreign" id="dlg-foreign" data-id="dialog.foreign" role="dialog" aria-label="Импорт из других лаунчеров">
+    <h2>Импорт из других лаунчеров</h2>
+    <div class="fg-list" id="fg-list" data-id="foreign.list"></div>
+    <div class="play-status fg-status" id="fg-status" hidden>
+      <div class="line"><span id="fg-stage"></span><span class="mono num" id="fg-count"></span></div>
+      <div class="progress" id="fg-bar"><i></i></div>
+    </div>
+    <label class="r fg-link" data-id="foreign.link"><div class="grow"><div class="t">Играть из этой же папки</div><div class="s">Без копии: сборка остаётся на месте, лаунчер просто её запускает</div></div><span class="switch"><input type="checkbox" id="fg-link" checked><i></i></span></label>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="fg-pick" data-id="foreign.pick"><span class="lbl">Выбрать папку…</span></button>
+      <span class="fg-gap"></span>
+      <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn-primary" id="fg-submit" data-id="foreign.submit"><span class="lbl">Импортировать</span></button>
+    </div>
+  </form>
+
+  <form class="dialog dlg-foreign" id="dlg-blocked" data-id="dialog.pack.blocked" role="dialog" aria-label="Файлы с сайта CurseForge">
+    <h2>Скачайте файлы с CurseForge</h2>
+    <p class="hint" id="bk-note"></p>
+    <div class="fg-list" id="bk-list" data-id="blocked.list"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="bk-pick" data-id="blocked.pick"><span class="lbl">Из другой папки…</span></button>
+      <span class="fg-gap"></span><span class="hint mono" id="bk-left"></span>
+      <button type="button" class="btn btn-ghost" id="bk-check" data-id="blocked.check"><span class="lbl">Проверить</span></button>
+      <button type="submit" class="btn btn-primary" data-id="blocked.close"><span class="lbl">Готово</span></button>
+    </div>
+  </form>
+
+  <form class="dialog plg-dlg" id="dlg-plugin" data-id="dialog.plugin" role="dialog" aria-label="Плагин">
+    <div id="plg-dlg-body" data-id="plugin.body"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="plg-uninstall" data-id="plugin.uninstall"><span class="lbl">Удалить плагин</span></button>
+      <button type="button" class="btn btn-ghost" id="plg-revoke" data-id="plugin.revoke"><span class="lbl">Отозвать права</span></button>
+      <span class="fg-gap"></span>
+      <button type="button" class="btn" id="plg-perms" data-id="plugin.perms"><span class="lbl">Права…</span></button>
+      <button type="button" class="btn btn-primary" data-close data-id="plugin.close"><span class="lbl">Готово</span></button>
+    </div>
+  </form>
+  <form class="dialog dlg-foreign" id="dlg-addon-perms" data-id="dialog.addon.perms" role="dialog" aria-label="Права плагина">
+    <h2 id="ap-title">Права плагина</h2>
+    <p class="hint">Плагин работает в песочнице: у него нет доступа к файлам компьютера. Он может только то, что вы отметите. Права можно изменить позже: Настройки → Плагины → «Права…».</p>
+    <p class="ap-warn" id="ap-warn" hidden></p>
+    <div class="ap-list" id="ap-list" data-id="addon.perms.list"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close data-id="addon.perms.cancel"><span class="lbl">Отмена</span></button>
+      <span class="fg-gap"></span>
+      <button type="submit" class="btn btn-primary" data-id="addon.perms.ok"><span class="lbl">Разрешить отмеченное</span></button>
+    </div>
+  </form>
+  <form class="dialog" id="dlg-addon-prompt" data-id="dialog.addon.prompt" role="dialog" aria-label="Запрос плагина">
+    <h2 id="aprm-title">Запрос плагина</h2>
+    <p class="hint" id="aprm-text" hidden></p>
+    <input class="field" id="aprm-val" maxlength="500" autocomplete="off">
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-close data-id="addon.prompt.cancel"><span class="lbl">Отмена</span></button>
+      <button type="submit" class="btn btn-primary" id="aprm-ok" data-id="addon.prompt.ok"><span class="lbl">Готово</span></button>
+    </div>
+  </form>
+
+  <!-- Command palette (Ctrl K) -->
+  <div class="palette" id="palette" data-id="palette" role="dialog" aria-label="Командная строка" aria-hidden="true">
+    <div class="pal-scrim" id="pal-scrim"></div>
+    <div class="pal-panel" data-id="palette.panel">
+      <label class="pal-input">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="currentColor" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l3.652 3.652a1 1 0 0 0 1.414-1.414l-3.652-3.652A8.5 8.5 0 0 0 10.5 2M4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/></g></svg>
+        <input id="pal-q" autocomplete="off" spellcheck="false" placeholder="Сборка, экран или действие" aria-controls="pal-list" data-id="palette.input">
+        <kbd>Esc</kbd>
+      </label>
+      <div class="pal-body" id="pal-body"><div class="pal-list" id="pal-list" role="listbox"><i class="pal-hl" id="pal-hl" hidden></i></div></div>
+    </div>
+  </div>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="startup" id="startup"></div>
+
+  <div id="safe" class="safe" data-id="safe" hidden>
+    <div class="card">
+      <h1>Безопасные настройки</h1>
+      <p class="muted">Темы и плагины сейчас не загружены. Выберите, что восстановить, затем перезапустите лаунчер.</p>
+      <div class="stack">
+        <button class="btn" data-action="safe.restore_theme"><span class="lbl">Вернуть стандартную тему</span></button>
+        <button class="btn" data-action="safe.disable_addons"><span class="lbl">Отключить все плагины</span></button>
+        <button class="btn" data-action="safe.confirm_on"><span class="lbl">Включить подтверждения для тем</span></button>
+        <button class="btn btn-danger" data-action="safe.reset_settings"><span class="lbl">Сбросить настройки</span></button>
+      </div>
+      <p class="hint" id="safe-msg"></p>
+    </div>
+  </div>
+</body>

@@ -1,0 +1,139 @@
+/* Lane — Plugin Native UI Kit (`lane-kit.css`).
+   Include `<link rel="stylesheet" href="lane-kit.css">` inside any addon HTML.
+   Uses ONLY the 12 CSS custom properties automatically forwarded by the host (`ui/addons.js`),
+   so plugin widgets automatically inherit dark, light, glass, and custom themes. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text, #f2f2f2);
+  font-family: var(--font-ui, system-ui, -apple-system, sans-serif);
+  font-size: 13.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lane-page {
+  padding: 20px 24px 36px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.lane-card {
+  background: var(--surface-1, #0d0d0d);
+  border: 1px solid var(--line, rgba(255, 255, 255, .1));
+  border-radius: var(--r-card, 12px);
+  padding: 14px 16px;
+}
+
+.lane-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lane-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lane-grow { flex: 1; min-width: 0; }
+
+.lane-title { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--text, #f2f2f2); }
+.lane-muted { color: var(--text-2, #a0a0a0); font-size: 12.5px; }
+.lane-dim { color: var(--text-3, #737373); font-size: 12px; }
+
+.lane-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line, rgba(255, 255, 255, .1));
+  border-radius: var(--r-control, 8px);
+  background: var(--surface-2, #181818);
+  color: var(--text, #f2f2f2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 120ms ease, filter 120ms ease, background 120ms ease;
+}
+.lane-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.lane-btn:active:not(:disabled) { transform: scale(.985); }
+.lane-btn:disabled { opacity: .45; cursor: default; }
+
+.lane-btn-primary {
+  background: var(--accent, #ffffff);
+  color: var(--on-accent, #000000);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.lane-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2, #a0a0a0);
+}
+.lane-btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2, #181818);
+  color: var(--text, #f2f2f2);
+  filter: none;
+}
+
+.lane-field, .lane-select, .lane-textarea {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--line, rgba(255, 255, 255, .12));
+  border-radius: var(--r-control, 8px);
+  background: var(--surface-2, #161616);
+  color: var(--text, #f2f2f2);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.lane-field:focus, .lane-select:focus, .lane-textarea:focus {
+  border-color: var(--accent, #ffffff);
+}
+.lane-textarea { min-height: 84px; resize: vertical; }
+
+.lane-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--surface-2, #1a1a1a);
+  color: var(--text-2, #a8a8a8);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.lane-badge-accent {
+  background: var(--accent, #ffffff);
+  color: var(--on-accent, #000000);
+}
+
+.lane-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lane-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--r-control, 8px);
+  background: var(--surface-2, #161616);
+}
+.lane-sep {
+  height: 1px;
+  background: var(--line, rgba(255, 255, 255, .08));
+  margin: 10px 0;
+  border: 0;
+}

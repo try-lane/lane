@@ -1,0 +1,60 @@
+<div class="prism-shell">
+  <header class="prism-titlebar" data-tauri-drag-region>
+    <div class="prism-title-left">
+      <span class="prism-app-mark" aria-hidden="true"></span>
+      <span class="prism-app-name">Lane</span>
+      <div data-use="topbar.nav"></div>
+      <div data-use="topbar.crumbs"></div>
+    </div>
+    <div class="prism-drag-spacer" data-tauri-drag-region></div>
+    <div data-use="topbar.window"></div>
+  </header>
+
+  <nav class="prism-toolbar" aria-label="Toolbar">
+    <button type="button" class="prism-tb-btn is-accent" data-view="create">
+      <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 19a1 1 0 1 0 2 0v-6h6a1 1 0 1 0 0-2h-6V5a1 1 0 1 0-2 0v6H5a1 1 0 1 0 0 2h6z"/></svg>
+      <span data-t="tb.add">Add Instance</span>
+    </button>
+    <i class="prism-tb-sep" aria-hidden="true"></i>
+    <button type="button" class="prism-tb-btn" data-view="home">
+      <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10 0a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM4 15a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm10 0a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/></svg>
+      <span data-t="tb.instances">Instances</span>
+    </button>
+    <button type="button" class="prism-tb-btn" data-view="discover">
+      <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m4.2 5.8-1.9 5.3-5.3 1.9 1.9-5.3z"/></svg>
+      <span data-t="tb.catalog">Catalog</span>
+    </button>
+    <button type="button" class="prism-tb-btn" data-view="skins">
+      <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8m-6 14c0-2.8 2.7-5 6-5s6 2.2 6 5v2H6z"/></svg>
+      <span data-t="tb.skins">Skins</span>
+    </button>
+    <button type="button" class="prism-tb-btn" data-view="plugins">
+      <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3h1a2 2 0 1 1 0 4h-1v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3h1a2 2 0 1 0 0-4H4V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2"/></svg>
+      <span data-t="tb.plugins">Plugins</span>
+    </button>
+    <button type="button" class="prism-tb-btn" data-view="settings">
+      <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m8.4 3.1-1.6-.6a6.8 6.8 0 0 0-.6-1.5l.7-1.6a1 1 0 0 0-.2-1.1l-1-1a1 1 0 0 0-1.1-.2L15 5.8a6.8 6.8 0 0 0-1.5-.6l-.6-1.6a1 1 0 0 0-.9-.6h-1.4a1 1 0 0 0-.9.6l-.6 1.6c-.5.1-1 .3-1.5.6L6 5.1a1 1 0 0 0-1.1.2l-1 1a1 1 0 0 0-.2 1.1L4.4 9c-.3.5-.5 1-.6 1.5l-1.6.6a1 1 0 0 0-.6.9v1.4a1 1 0 0 0 .6.9l1.6.6c.1.5.3 1 .6 1.5l-.7 1.6a1 1 0 0 0 .2 1.1l1 1a1 1 0 0 0 1.1.2l1.6-.7c.5.3 1 .5 1.5.6l.6 1.6a1 1 0 0 0 .9.6H12a1 1 0 0 0 .9-.6l.6-1.6c.5-.1 1-.3 1.5-.6l1.6.7a1 1 0 0 0 1.1-.2l1-1a1 1 0 0 0 .2-1.1l-.7-1.6c.3-.5.5-1 .6-1.5l1.6-.6a1 1 0 0 0 .6-.9V12a1 1 0 0 0-.6-.9"/></svg>
+      <span data-t="tb.settings">Settings</span>
+    </button>
+    <div class="prism-tb-grow"></div>
+    <div data-use="topbar.palette"></div>
+    <div data-use="topbar.running"></div>
+    <div data-use="account-button"></div>
+  </nav>
+
+  <div class="prism-main-host">
+    <div data-use="main"></div>
+  </div>
+
+  <footer class="prism-status">
+    <span class="prism-st-item">
+      <strong data-bind="selected.name"></strong>
+      <span class="prism-st-sep" data-bind-if="selected.meta">·</span>
+      <span data-bind="selected.meta"></span>
+    </span>
+    <span class="prism-st-grow"></span>
+    <span class="prism-st-item"><span data-t="st.instances">Instances:</span> <b data-bind="instances.count">0</b></span>
+    <span class="prism-st-sep">|</span>
+    <span class="prism-st-item" data-bind="account.name"></span>
+  </footer>
+</div>

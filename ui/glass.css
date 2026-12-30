@@ -1,0 +1,204 @@
+/* Lane — user-selectable modes (@layer app, loaded after mono.css):
+   wallpaper glass (data-wall), panels vs flush (data-panels), density (data-density),
+   and full width (data-width). */
+@layer tokens {
+  :root {
+    --wall: none;
+    --wall-blur: 14px;
+    --wall-dim: rgba(0, 0, 0, .34);
+    --glass-a: .64;
+    --glass: rgba(12, 14, 19, var(--glass-a));
+    --glass-strong: rgba(16, 18, 25, .84);
+    --glass-blur: 24px;
+    --glass-border: rgba(255, 255, 255, .13);
+    --glass-shadow: 0 24px 64px rgba(0, 0, 0, .42);
+  }
+  [data-theme="light"] {
+    --wall-dim: rgba(255, 255, 255, .20);
+    --glass: rgba(255, 255, 255, min(1, calc(var(--glass-a) * 1.18)));
+    --glass-strong: rgba(255, 255, 255, .88);
+    --glass-border: rgba(255, 255, 255, .68);
+    --glass-shadow: 0 24px 64px rgba(15, 23, 42, .18);
+  }
+}
+
+@layer app {
+  /* ---------- Wallpaper ---------- */
+  html[data-wall="on"], html[data-wall="on"] body { background: #05060a; }
+  html[data-theme="light"][data-wall="on"], html[data-theme="light"][data-wall="on"] body { background: #dfe3ea; }
+  html[data-wall="on"] body::before {
+    content: ""; position: fixed; z-index: 0; pointer-events: none;
+    inset: calc(var(--wall-blur) * -2 - 4px);
+    background: var(--wall) var(--wall-pos, 50% 50%) / cover no-repeat;
+    transform: scale(var(--wall-zoom, 1)); transform-origin: var(--wall-pos, 50% 50%);
+    filter: blur(var(--wall-blur)) saturate(1.2);
+  }
+  html[data-wall="on"] body::after {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), var(--wall-dim));
+  }
+  html[data-wall="on"] .app { position: relative; z-index: 1; }
+
+  /* Surfaces become tints over glass instead of solid greys. */
+  html[data-wall="on"][data-theme="dark"] {
+    --bg: rgba(8, 9, 13, .58);
+    --surface-1: var(--glass);
+    --surface-2: rgba(255, 255, 255, .075);
+    --surface-3: rgba(255, 255, 255, .12);
+    --field-bg: rgba(8, 10, 14, .48);
+    --hover: rgba(255, 255, 255, .07);
+    --press: rgba(255, 255, 255, .11);
+    --line: rgba(255, 255, 255, .11);
+    --line-strong: rgba(255, 255, 255, .18);
+    --edge-top: rgba(255, 255, 255, .11);
+    --text-2: rgba(242, 246, 255, .80);
+    --text-3: rgba(226, 234, 248, .58);
+    --menu-base: rgb(16, 18, 25);
+    --menu-base-strong: rgb(14, 16, 22);
+  }
+  html[data-wall="on"][data-theme="light"] {
+    --bg: rgba(255, 255, 255, .62);
+    --surface-1: var(--glass);
+    --surface-2: rgba(255, 255, 255, .48);
+    --surface-3: rgba(255, 255, 255, .66);
+    --field-bg: rgba(255, 255, 255, .62);
+    --hover: rgba(15, 23, 42, .05);
+    --press: rgba(15, 23, 42, .08);
+    --line: rgba(15, 23, 42, .095);
+    --line-strong: rgba(15, 23, 42, .16);
+    --edge-top: rgba(255, 255, 255, .84);
+    --text-2: #3b3d46;
+    --text-3: #636672;
+    --menu-base: rgb(255, 255, 255);
+    --menu-base-strong: rgb(255, 255, 255);
+  }
+
+  /* ---------- Chrome over wallpaper ---------- */
+  html[data-wall="on"] .app { grid-template-columns: 80px minmax(0, 1fr); }
+  html[data-wall="on"] .top { background: transparent; }
+  /* Rail and main are the same frosted material; optional bevel only in edges/relief modes. */
+  html[data-wall="on"] .rail, html[data-wall="on"] .app .main {
+    background: var(--glass); border-radius: var(--r-window);
+    box-shadow: var(--glass-shadow);
+  }
+  html[data-wall="on"]:is([data-surface="edges"], [data-surface="relief"]) .rail,
+  html[data-wall="on"]:is([data-surface="edges"], [data-surface="relief"]) .app .main {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 0 0 1px rgba(255, 255, 255, .07), var(--glass-shadow);
+  }
+  html[data-wall="on"][data-theme="light"]:is([data-surface="edges"], [data-surface="relief"]) .rail,
+  html[data-wall="on"][data-theme="light"]:is([data-surface="edges"], [data-surface="relief"]) .app .main {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .80), inset 0 0 0 1px rgba(255, 255, 255, .48), var(--glass-shadow);
+  }
+  html[data-wall="on"] .rail {
+    margin: 8px; padding: 12px 0;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+  }
+  html[data-wall="on"] .main::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+  }
+  html[data-wall="on"] .tile, html[data-wall="on"][data-theme="light"] .tile { box-shadow: none; }
+  html[data-wall="on"] .tile[aria-current="page"] { box-shadow: 0 0 0 2px rgba(0, 0, 0, .35), 0 0 0 3.5px var(--accent); }
+  html[data-wall="on"][data-theme="light"] .tile[aria-current="page"] { box-shadow: 0 0 0 2px rgba(255, 255, 255, .8), 0 0 0 3.5px var(--accent); }
+  html[data-wall="on"] .hero { margin: 10px 10px 0; border-radius: var(--r-card); }
+  html[data-wall="on"] .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)) { background-color: rgba(255, 255, 255, .09); }
+  html[data-wall="on"] .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)):hover { background-color: rgba(255, 255, 255, .15); }
+  html[data-wall="on"] .top .pal-trigger, html[data-wall="on"] .top .running,
+  html[data-wall="on"] .top .account-btn, html[data-wall="on"] .top .win-ctl {
+    background: rgba(10, 12, 18, .40); box-shadow: none;
+  }
+  html[data-wall="on"]:is([data-surface="edges"], [data-surface="relief"]) :is(.top .pal-trigger, .top .running, .top .account-btn, .top .win-ctl) {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09);
+  }
+  html[data-wall="on"] .top .pal-trigger:hover, html[data-wall="on"] .top .running.is-on:hover, html[data-wall="on"] .top .account-btn:hover { background: rgba(10, 12, 18, .54); }
+  html[data-wall="on"] .table-empty { background: rgba(16, 18, 24, .35); }
+  html[data-wall="on"][data-theme="light"] .table-empty { background: rgba(255, 255, 255, .55); }
+  html[data-wall="on"][data-fx="lite"] .table-empty { background: var(--surface-1); }
+
+  /* Light glass materials */
+  html[data-wall="on"][data-theme="light"] .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)) { background-color: rgba(255, 255, 255, .58); background-image: none; box-shadow: none; }
+  html[data-wall="on"][data-theme="light"]:is([data-surface="edges"], [data-surface="relief"]) .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)):not(:focus-visible) { box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .10); }
+  html[data-wall="on"][data-theme="light"] .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)):hover { background-color: rgba(255, 255, 255, .78); }
+  html[data-wall="on"][data-theme="light"] .top .pal-trigger, html[data-wall="on"][data-theme="light"] .top .running,
+  html[data-wall="on"][data-theme="light"] .top .account-btn, html[data-wall="on"][data-theme="light"] .top .win-ctl {
+    background: rgba(255, 255, 255, .54); box-shadow: none;
+  }
+  html[data-wall="on"][data-theme="light"]:is([data-surface="edges"], [data-surface="relief"]) :is(.top .pal-trigger, .top .running, .top .account-btn, .top .win-ctl) {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .60);
+  }
+  html[data-wall="on"][data-theme="light"] .top .pal-trigger:hover, html[data-wall="on"][data-theme="light"] .top .running.is-on:hover, html[data-wall="on"][data-theme="light"] .top .account-btn:hover { background: rgba(255, 255, 255, .72); }
+  html[data-wall="on"][data-theme="light"] .pal-ico { background-color: rgba(0, 0, 0, .05); }
+  html[data-wall="on"][data-theme="light"] .isx-side { background: rgba(255, 255, 255, .3); }
+  html[data-wall="on"][data-theme="light"] .isx-block { background: rgba(255, 255, 255, .4); }
+  html[data-wall="on"][data-theme="light"] .isx-ink, html[data-wall="on"][data-theme="light"] .isx-jv { background: rgba(255, 255, 255, .55); }
+  html[data-wall="on"][data-theme="light"] .isx-jv:hover { background: rgba(255, 255, 255, .75); }
+
+  /* Home play bar: dense solid tint when wallpaper is off (saves a live GPU backdrop pass);
+     frosted glass only over wallpaper. */
+  .main .home-bar { background: rgba(18, 18, 22, .92); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-theme="light"] .main .home-bar { background: rgba(255, 255, 255, .94); }
+  html[data-wall="on"] .main .home-bar {
+    background: rgba(18, 20, 27, .60);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  }
+  html[data-wall="on"][data-theme="light"] .main .home-bar { background: rgba(255, 255, 255, .66); }
+  .main .home-bar .hb-mid .chip { background: rgba(255, 255, 255, .08); }
+  [data-theme="light"] .main .home-bar .hb-mid .chip { background: rgba(10, 20, 40, .06); }
+  html[data-fx="lite"] .main .home-bar { background: rgba(22, 23, 30, .93); }
+  html[data-fx="lite"][data-theme="light"] .main .home-bar { background: rgba(255, 255, 255, .95); }
+
+  /* ---------- Layout: panels vs flush (look.panels) ---------- */
+  html[data-panels="on"] .app { grid-template-columns: 80px minmax(0, 1fr); }
+  html[data-panels="on"] .rail { margin: 8px; padding: 12px 0; border-radius: calc(16px * var(--rk-card, 1)); }
+  html[data-panels="on"] .app .main { border-radius: calc(16px * var(--rk-card, 1)); }
+  html[data-panels="on"] .hero { margin: 10px 10px 0; border-radius: calc(12px * var(--rk-card, 1)); }
+  html[data-panels="on"][data-wall="off"] .top { background: transparent; }
+  html[data-panels="on"][data-wall="off"] .rail, html[data-panels="on"][data-wall="off"] .app .main {
+    background: var(--surface-1); box-shadow: 0 10px 30px rgba(0, 0, 0, .14);
+  }
+  html[data-panels="on"][data-wall="off"][data-theme="light"] .rail, html[data-panels="on"][data-wall="off"][data-theme="light"] .app .main {
+    box-shadow: 0 10px 30px rgba(20, 30, 60, .06);
+  }
+
+  html[data-panels="off"] .app { grid-template-columns: 64px minmax(0, 1fr); }
+  html[data-panels="off"] .rail { margin: 0; border-radius: 0; box-shadow: none; }
+  html[data-panels="off"] .app .main { margin: 0; border-radius: 0; box-shadow: inset 0 1px 0 var(--line), inset 1px 0 0 var(--line); }
+  html[data-panels="off"] .hero { margin: 0; border-radius: 0; }
+  html[data-panels="off"][data-wall="on"] .rail { -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.45); backdrop-filter: blur(var(--glass-blur)) saturate(1.45); }
+  .rail, .main, .hero { transition: margin 260ms var(--ease-out, ease), border-radius 260ms var(--ease-out, ease); }
+  html[data-motion="off"] .rail, html[data-motion="off"] .main, html[data-motion="off"] .hero { transition: none; }
+
+  /* ---------- Full width («На весь экран», look.full_width) ---------- */
+  html[data-width="full"] .home,
+  html[data-width="full"] .narrow,
+  html[data-width="full"] .narrow.skins,
+  html[data-width="full"] .narrow.plg,
+  html[data-width="full"] #view-discover .narrow,
+  html[data-width="full"] #view-project .narrow,
+  html[data-width="full"] #view-author .narrow,
+  html[data-width="full"] .set-wrap { max-width: none; }
+  html[data-width="full"] #create-form.narrow { max-width: clamp(600px, 48vw, 880px); }
+
+  /* ---------- Density (look.density) ---------- */
+  html[data-density="compact"] .r { min-height: 42px; padding-top: 4px; padding-bottom: 4px; }
+  html[data-density="comfy"] .r { min-height: 60px; padding-top: 12px; padding-bottom: 12px; }
+  html[data-density="compact"] .home-row { gap: 14px 12px; }
+  html[data-density="comfy"] .home-row { gap: 28px 24px; }
+  html[data-density="compact"] .home-recent { gap: 6px; }
+  html[data-density="compact"] .rc { height: 50px; }
+  html[data-density="compact"] .rc > i { width: 50px; height: 50px; }
+  html[data-density="comfy"] .rc { height: 68px; }
+  html[data-density="comfy"] .rc > i { width: 68px; height: 68px; }
+  html[data-density="compact"] .home, html[data-density="compact"] .narrow { padding-top: 22px; }
+  html[data-density="comfy"] .home { padding-top: 46px; }
+  html[data-density="compact"] .home-sec { margin-top: 24px; }
+  html[data-density="comfy"] .home-sec { margin-top: 44px; }
+  html[data-density="compact"] .lib-g + .lib-g { margin-top: 14px; }
+  html[data-density="compact"] .tabs button { height: 34px; }
+  html[data-density="comfy"] .tabs button { height: 44px; }
+  html[data-density="compact"] .acc-card { padding: 8px 12px; }
+  html[data-density="compact"] .acc-card .acc-face { width: 36px; height: 36px; }
+  html[data-density="compact"] .el-card { padding: 10px 12px; }
+}

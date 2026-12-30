@@ -1,0 +1,91 @@
+<div class="prism-workspace">
+  <div class="prism-grid-pane">
+    <div class="prism-filter-bar">
+      <div data-use="home.library.bar"></div>
+    </div>
+    <div class="prism-grid-scroll">
+      <div data-use="home.plugins"></div>
+      <div data-use="home.all"></div>
+    </div>
+  </div>
+
+  <aside class="prism-inspector" data-bind-if="selected.has" aria-label="Selected instance">
+    <div class="prism-ins-head">
+      <div class="prism-ins-ico" data-bind-bg="selected.icon"></div>
+      <h2 class="prism-ins-name" data-bind="selected.name"></h2>
+      <div class="prism-ins-meta" data-bind="selected.meta"></div>
+      <div class="prism-ins-time" data-bind="selected.playtime"></div>
+    </div>
+
+    <div class="prism-ins-actions">
+      <button type="button" class="prism-act is-launch" data-ui-play="selected" data-bind-unless="selected.running">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.8a1.4 1.4 0 0 1 2.1-1.2l11.2 6.8a1.4 1.4 0 0 1 0 2.4L8.1 19.6A1.4 1.4 0 0 1 6 18.4z"/></svg>
+        <span data-t="ins.launch">Launch</span>
+      </button>
+      <button type="button" class="prism-act is-stop" data-action="game.stop" data-args-instance="selected" data-bind-if="selected.running">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        <span data-t="ins.kill">Kill</span>
+      </button>
+
+      <div class="prism-ins-sep"></div>
+
+      <button type="button" class="prism-act" data-ui-open="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm4 2v2h8V8zm0 4v2h8v-2zm0 4v2h5v-2z"/></svg>
+        <span data-t="ins.open">Open</span>
+      </button>
+      <button type="button" class="prism-act" data-ui-settings="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.3V21h3.7l11-11-3.7-3.7zm17.7-10.2a1 1 0 0 0 0-1.4l-2.4-2.4a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/></svg>
+        <span data-t="ins.edit">Edit</span>
+      </button>
+      <button type="button" class="prism-act" data-ui-group="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h5.2a2 2 0 0 1 1.4.6l1.8 1.8H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span data-t="ins.group">Change Group</span>
+      </button>
+
+      <div class="prism-ins-sep"></div>
+
+      <button type="button" class="prism-act" data-action="instances.folder" data-args-instance="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.5l-2-2z"/></svg>
+        <span data-t="ins.folder">Folder</span>
+      </button>
+      <button type="button" class="prism-act" data-action="screenshots.folder" data-args-instance="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm4.5 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M4 16l4.5-4.5 3 3L15 11l5 5z"/></svg>
+        <span data-t="ins.shots">Screenshots</span>
+      </button>
+      <button type="button" class="prism-act" data-action="logs.folder" data-args-instance="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm7 1.5L18.5 9H13zM8 12h8v2H8zm0 4h6v2H8z"/></svg>
+        <span data-t="ins.logs">Logs</span>
+      </button>
+
+      <div class="prism-ins-sep"></div>
+
+      <button type="button" class="prism-act" data-ui-duplicate="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2zm-4 4a2 2 0 0 1 2-2v12h8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>
+        <span data-t="ins.copy">Copy</span>
+      </button>
+      <button type="button" class="prism-act" data-ui-export="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17v2h14v-2h2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2zm7-14 5 5h-3.5v7h-3V8H7z"/></svg>
+        <span data-t="ins.export">Export</span>
+      </button>
+      <button type="button" class="prism-act is-danger" data-ui-delete="selected">
+        <svg class="mi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 7h12l-1 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zm3-4h6l1 2h4v2H4V5h4z"/></svg>
+        <span data-t="ins.delete">Delete</span>
+      </button>
+    </div>
+
+    <div class="prism-ins-foot">
+      <div><span data-t="ins.lbl_group">Group</span><b data-bind="selected.group"></b></div>
+      <div><span data-t="ins.lbl_created">Created</span><b data-bind="selected.created"></b></div>
+    </div>
+  </aside>
+</div>
+
+<template data-tpl="instance.card">
+  <button type="button" class="prism-tile">
+    <span class="prism-tile-thumb" data-bind-bg="item.icon">
+      <em class="prism-tile-live" data-bind-if="item.running"></em>
+    </span>
+    <span class="prism-tile-name" data-bind="item.name"></span>
+    <span class="prism-tile-meta" data-bind="item.meta"></span>
+  </button>
+</template>

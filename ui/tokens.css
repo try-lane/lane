@@ -1,0 +1,229 @@
+/* Lane — design tokens & cascade layer order.
+   All built-in sheets live inside named @layers below; user themes (.lanetheme) load unlayered
+   on top, so a theme overrides any built-in style cleanly without !important or specificity hacks.
+   Hard WebView2 compositor & utility invariants live in @layer invariants (first layer: its
+   !important declarations stay authoritative per CSS Cascade Level 5). */
+@layer invariants, tokens, app;
+
+/* Local fonts (CSP: no network). Inter + JetBrains Mono, variable, latin + cyrillic. OFL. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: block; src: url("fonts/inter-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: block; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: block; src: url("fonts/jetbrains-mono-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: block; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Type: one face for UI, mono for data (versions, sizes, paths). */
+    --font-ui: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    --text-xs: calc(11px * var(--sz-text, 1)); --text-sm: calc(12px * var(--sz-text, 1)); --text-md: calc(13px * var(--sz-text, 1)); --text-lg: calc(15px * var(--sz-text, 1));
+    --text-xl: calc(20px * var(--sz-text, 1)); --text-2xl: calc(28px * var(--sz-text, 1)); --text-3xl: calc(44px * var(--sz-text, 1));
+
+    --s-1: calc(4px * var(--sz-gap, 1)); --s-2: calc(8px * var(--sz-gap, 1)); --s-3: calc(12px * var(--sz-gap, 1)); --s-4: calc(16px * var(--sz-gap, 1));
+    --s-5: calc(20px * var(--sz-gap, 1)); --s-6: calc(24px * var(--sz-gap, 1)); --s-7: calc(32px * var(--sz-gap, 1)); --s-8: calc(48px * var(--sz-gap, 1));
+
+    /* Semantic radii (concentric crisp defaults; scaled by data-corners or theme --rk-*). */
+    --r-chip: calc(5px * var(--rk-chip, 1)); --r-control: calc(7px * var(--rk-btn, 1)); --r-card: calc(10px * var(--rk-card, 1));
+    --r-window: calc(13px * var(--rk-dialog, 1)); --r-pill: 999px;
+
+    /* Motion: transform + opacity only, snappy critically-damped defaults. */
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-out-2: cubic-bezier(.16, 1, .3, 1);
+    --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+    --ease-spring: cubic-bezier(.2, 0, 0, 1);
+    --d-1: 80ms; --d-2: 110ms; --d-3: 140ms; --d-4: 160ms; --d-5: 190ms;
+    --shift: 5px;      /* how far popovers/toasts travel in */
+    --pop-scale: .98;  /* starting scale for popovers */
+    --blur-in: 4px;    /* text/icon swap blur */
+
+    /* Dark (default): pure black canvas, tonal surfaces, translucent fills, white accent. */
+    --bg: #000000;
+    --surface-1: #0a0a0a;
+    --surface-2: #141414;
+    --surface-3: #1a1a1a;
+    --field-bg: rgba(255, 255, 255, .055);
+    --fill: rgba(255, 255, 255, .055);
+    --fill-2: rgba(255, 255, 255, .09);
+    --fill-3: rgba(255, 255, 255, .14);
+    --hover: rgba(255, 255, 255, .045);
+    --press: rgba(255, 255, 255, .095);
+    --line: rgba(255, 255, 255, .08);
+    --line-strong: rgba(255, 255, 255, .12);
+    --edge-top: transparent;
+    --text: #ffffff;
+    --text-2: rgba(255, 255, 255, .74);
+    --text-3: rgba(255, 255, 255, .52);
+    --accent: #f4f4f5;
+    --accent-hover: #ffffff;
+    --accent-press: #d4d4d8;
+    --on-accent: #09090b;
+    --accent-soft: rgba(255, 255, 255, .10);
+    --accent-glow: rgba(255, 255, 255, .08);
+    --danger: #ff6b63;
+    --danger-soft: rgba(255, 107, 99, .12);
+    --warn: #f2b64b;
+    --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(255, 255, 255, .34);
+    --field-focus: inset 0 0 0 1px rgba(255, 255, 255, .24);
+    --shadow-1: none;
+    --shadow-btn: none;
+    --shadow-2: 0 8px 28px -10px rgba(0, 0, 0, .45);
+    --shadow-pop: 0 18px 48px -14px rgba(0, 0, 0, .6);
+    --shadow-accent: none;
+
+    /* Translucent overlays: driven by user --pop-a (opacity) and --pop-blur (blur). */
+    --menu-base: rgb(34, 34, 37);
+    --menu-base-strong: rgb(24, 24, 27);
+    --menu-bg: color-mix(in srgb, var(--menu-base) calc(var(--pop-a, .72) * 100%), transparent);
+    --menu-bg-strong: color-mix(in srgb, var(--menu-base-strong) calc(min(1, var(--pop-a, .72) + .08) * 100%), transparent);
+    --menu-hover: rgba(255, 255, 255, .08);
+    --menu-sep: rgba(255, 255, 255, .07);
+    --menu-shadow: 0 18px 50px -16px rgba(0, 0, 0, .65);
+    --menu-blur: blur(var(--pop-blur, 28px)) saturate(1.5);
+
+    /* Inter variable weights & tracking. */
+    --w-regular: 400; --w-medium: 510; --w-semibold: 590;
+    --tracking-body: -.006em;
+    --tracking-title: -.026em;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --w-regular: 400; --w-medium: 510; --w-semibold: 590;
+    --tracking-body: -.006em;
+    --bg: #f5f5f6;
+    --surface-1: #ffffff;
+    --surface-2: #f2f2f4;
+    --surface-3: #e9e9ec;
+    --field-bg: rgba(0, 0, 0, .045);
+    --fill: rgba(0, 0, 0, .045);
+    --fill-2: rgba(0, 0, 0, .075);
+    --fill-3: rgba(0, 0, 0, .11);
+    --hover: rgba(0, 0, 0, .04);
+    --press: rgba(0, 0, 0, .065);
+    --line: rgba(0, 0, 0, .07);
+    --line-strong: rgba(0, 0, 0, .12);
+    --edge-top: transparent;
+    --text: #111113;
+    --text-2: #55555e;
+    --text-3: #8c8c96;
+    --accent: #18181b;
+    --accent-hover: #27272a;
+    --accent-press: #000000;
+    --on-accent: #ffffff;
+    --accent-soft: rgba(0, 0, 0, .07);
+    --accent-glow: rgba(0, 0, 0, .14);
+    --danger: #e5484d;
+    --danger-soft: rgba(229, 72, 77, .1);
+    --warn: #c98a12;
+    --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(0, 0, 0, .28);
+    --field-focus: inset 0 0 0 1px rgba(0, 0, 0, .24);
+    --shadow-1: none;
+    --shadow-btn: none;
+    --shadow-2: 0 6px 30px -10px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .04);
+    --shadow-pop: 0 18px 46px -16px rgba(0, 0, 0, .22), 0 2px 8px rgba(0, 0, 0, .05);
+    --shadow-accent: none;
+    --menu-base: rgb(252, 252, 253);
+    --menu-base-strong: rgb(250, 250, 251);
+    --menu-bg: color-mix(in srgb, var(--menu-base) calc(var(--pop-a, .76) * 100%), transparent);
+    --menu-bg-strong: color-mix(in srgb, var(--menu-base-strong) calc(min(1, var(--pop-a, .76) + .08) * 100%), transparent);
+    --menu-hover: rgba(0, 0, 0, .055);
+    --menu-sep: rgba(0, 0, 0, .06);
+    --menu-shadow: 0 18px 46px -16px rgba(0, 0, 0, .24), 0 2px 8px rgba(0, 0, 0, .05);
+  }
+
+  /* Optional surface styles (`data-surface="edges"` and `data-surface="relief"`). */
+  html[data-surface="edges"]:not([data-theme="light"]),
+  html[data-surface="relief"]:not([data-theme="light"]) {
+    --bg: #090a0d;
+    --surface-1: #101216;
+    --surface-2: #16191f;
+    --surface-3: #1e222b;
+    --field-bg: #111318;
+    --line: rgba(255, 255, 255, .065);
+    --line-strong: rgba(255, 255, 255, .105);
+    --text: #f7f8fa;
+    --text-2: rgba(240, 244, 250, .76);
+    --text-3: rgba(205, 214, 228, .54);
+    --menu-base: rgb(22, 25, 31);
+    --menu-base-strong: rgb(16, 18, 22);
+  }
+  html[data-surface="relief"]:not([data-theme="light"]) {
+    --edge-top: rgba(255, 255, 255, .045);
+    --shadow-btn: 0 1px 2px rgba(0, 0, 0, .24);
+  }
+  html[data-surface="edges"][data-theme="light"],
+  html[data-surface="relief"][data-theme="light"] {
+    --bg: #f3f4f6;
+    --surface-2: #f1f2f5;
+    --surface-3: #e6e8ed;
+    --field-bg: #f6f7f9;
+    --line: rgba(15, 23, 42, .075);
+    --line-strong: rgba(15, 23, 42, .125);
+  }
+  html[data-surface="relief"][data-theme="light"] {
+    --edge-top: rgba(255, 255, 255, .65);
+    --shadow-btn: 0 1px 2px rgba(15, 23, 42, .05);
+  }
+
+  /* User-selectable corner geometry: sharp | normal (default) | round. */
+  html[data-corners="sharp"] {
+    --rk-chip: .7; --rk-btn: .72; --rk-card: .7; --rk-dialog: .75;
+    --rk-field: .72; --rk-icon: .75; --rk-nav: .72; --rk-menu: .72;
+  }
+  html[data-corners="round"] {
+    --rk-chip: 1.3; --rk-btn: 1.35; --rk-card: 1.35; --rk-dialog: 1.35;
+    --rk-field: 1.25; --rk-icon: 1.25; --rk-nav: 1.3; --rk-menu: 1.3;
+  }
+
+  /* User-selectable animation feel: crisp (default) | smooth (gentle spring & entrance). */
+  html[data-motion-style="smooth"] {
+    --ease-spring: cubic-bezier(.34, 1.36, .64, 1);
+    --d-1: 120ms; --d-2: 150ms; --d-3: 180ms; --d-4: 220ms; --d-5: 280ms;
+    --shift: 6px;
+    --pop-scale: .97;
+  }
+
+  /* Reduced motion: fade only, no spatial travel. */
+  @media (prefers-reduced-motion: reduce) {
+    :root { --shift: 0px; --pop-scale: 1; --blur-in: 0px; }
+  }
+  html[data-motion="off"] { --shift: 0px; --pop-scale: 1; --blur-in: 0px; --d-1: 0ms; --d-2: 0ms; --d-3: 0ms; --d-4: 0ms; --d-5: 0ms; }
+}
+
+@layer app {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: var(--w-regular) var(--text-md)/1.5 var(--font-ui);
+    letter-spacing: var(--tracking-body);
+    /* Inter: single-storey a, open digits, contextual alternates. */
+    font-feature-settings: "cv11", "ss01", "calt";
+    font-optical-sizing: auto;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    /* No text-rendering: optimizeLegibility — kerning is already on, and it slows shaping of long lists. */
+    user-select: none;
+    overflow: hidden;
+  }
+  input, textarea, [contenteditable] { user-select: text; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  ::selection { background: var(--accent-soft); }
+  :focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .mono { font-family: var(--font-mono); font-size: .92em; letter-spacing: -.01em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--text-2); }
+  .faint { color: var(--text-3); }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer invariants {
+  [hidden] { display: none !important; }
+}

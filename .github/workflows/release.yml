@@ -1,0 +1,167 @@
+# Release: builds signed Windows, macOS (universal), and Linux installers and publishes
+# GitHub Release v<version> + `latest.json` directly in this public repository (`try-lane/lane`).
+# Run manually: Actions -> release -> Run workflow.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   TAURI_SIGNING_PRIVATE_KEY           Tauri updater private key (matches pubkey in app/tauri.conf.json)
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  key password, if set
+# Optional build-time integration secrets:
+#   LANE_MSA_CLIENT_ID
+#   LANE_DISCORD_CLIENT_ID
+#   LANE_CF_PROXY
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release; must match app/tauri.conf.json"
+        required: true
+        default: "0.1.0"
+      notes:
+        description: "Release notes (shown in the in-app updater and GitHub Release)"
+        required: false
+        default: "Release update."
+      allow_partial:
+        description: "Publish available platforms even if one OS runner fails or times out"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check version and signing key
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          set -eu
+          CONF=$(python3 -c "import json;print(json.load(open('app/tauri.conf.json',encoding='utf-8'))['version'])")
+          [ "$CONF" = "$VERSION" ] || { echo "::error::Version $VERSION does not match app/tauri.conf.json ($CONF)"; exit 1; }
+          [ -n "$KEY" ] || { echo "::error::Add repository secret TAURI_SIGNING_PRIVATE_KEY"; exit 1; }
+
+  build:
+    needs: check
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            bundles: nsis
+            artifact: win
+          - os: macos-latest
+            target: universal-apple-darwin
+            bundles: app,dmg
+            artifact: macos
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            bundles: appimage,deb
+            artifact: linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - if: matrix.artifact == 'macos'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - if: matrix.artifact == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: Swatinem/rust-cache@v2
+      - name: Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+      - name: Tests
+        run: cargo test -p lane-core && cargo test -p lane
+      - name: Build signed bundles
+        working-directory: app
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          LANE_MSA_CLIENT_ID: ${{ secrets.LANE_MSA_CLIENT_ID }}
+          LANE_DISCORD_CLIENT_ID: ${{ secrets.LANE_DISCORD_CLIENT_ID }}
+          LANE_CF_PROXY: ${{ secrets.LANE_CF_PROXY }}
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: cargo tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+      - name: Collect updater & installer files
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          VER: ${{ inputs.version }}
+          ART: ${{ matrix.artifact }}
+        run: |
+          set -eu
+          OUT="dist-$ART"
+          mkdir -p "$OUT"
+          B="target/$TARGET/release/bundle"
+          case "$ART" in
+            win)
+              cp "$B/nsis/Lane_${VER}_x64-setup.exe" "$OUT/Lane_${VER}_x64-setup.exe"
+              cp "$B/nsis/Lane_${VER}_x64-setup.exe.sig" "$OUT/Lane_${VER}_x64-setup.exe.sig"
+              ;;
+            macos)
+              cp "$B/dmg/"*.dmg "$OUT/Lane_${VER}_universal.dmg"
+              cp "$B/macos/"*.app.tar.gz "$OUT/Lane_${VER}_universal.app.tar.gz"
+              cp "$B/macos/"*.app.tar.gz.sig "$OUT/Lane_${VER}_universal.app.tar.gz.sig"
+              ;;
+            linux)
+              cp "$B/appimage/"*.AppImage "$OUT/Lane_${VER}_amd64.AppImage"
+              cp "$B/appimage/"*.AppImage.sig "$OUT/Lane_${VER}_amd64.AppImage.sig"
+              cp "$B/deb/"*.deb "$OUT/Lane_${VER}_amd64.deb"
+              ;;
+          esac
+          ls -la "$OUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.artifact }}
+          path: dist-${{ matrix.artifact }}/*
+          if-no-files-found: error
+
+  publish:
+    needs: [check, build]
+    if: ${{ always() && needs.check.result == 'success' && (needs.build.result == 'success' || inputs.allow_partial) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Build multi-platform latest.json and publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          VER: ${{ inputs.version }}
+          NOTES: ${{ inputs.notes }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          LANE_RELEASE_REPO="$REPO" sh scripts/release-feed.sh "$VER" "$NOTES" dist
+          TAG="v$VER"
+          printf '%s\n' "$NOTES" > dist/notes.md
+          if ! gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" --target "$SHA" --draft --title "Lane $VER" --notes-file dist/notes.md
+          fi
+          shopt -s nullglob
+          ASSETS=(dist/Lane_"${VER}"_* dist/latest.json)
+          [ "${#ASSETS[@]}" -gt 0 ] || { echo "::error::No release assets found in dist/"; exit 1; }
+          for i in 1 2 3; do
+            gh release upload "$TAG" -R "$REPO" --clobber "${ASSETS[@]}" && break
+            [ "$i" = 3 ] && exit 1
+            sleep 10
+          done
+          gh release edit "$TAG" -R "$REPO" --draft=false --latest

@@ -1,0 +1,29 @@
+@layer app {
+/* Mod diagnostics dialog: reuses row layout from perf-dlg.css. */
+.dialog.dc { width: min(600px, calc(100vw - 32px)); }
+.dc-row { cursor: default; --tone: var(--accent); }
+.dc-row:hover { background: none; }
+.dc-row[data-l="error"], .dc-badge[data-l="error"] { --tone: #e5484d; }
+.dc-row[data-l="warn"], .dc-badge[data-l="warn"] { --tone: #d4a72c; }
+.dc-row[data-l="ok"], .dc-badge[data-l="ok"] { --tone: #3fb950; }
+.dc .pf-ico.dc-ico { background: color-mix(in srgb, var(--tone) 13%, var(--surface-1)); }
+.dc .pf-ico.dc-ico svg { color: var(--tone); }
+.dc-row .t span { white-space: normal; overflow-wrap: anywhere; }
+.dc-row > .btn { flex: none; }
+.dc-badge { --tone: var(--accent); width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: calc(16px * var(--rk-icon, 1)); background: color-mix(in srgb, var(--tone) 14%, var(--surface-1)); color: var(--tone); }
+.dc-badge svg { width: 28px; height: 28px; }
+.pf-skel .dc-badge.sk { background: var(--surface-3); }
+.dc-auto { display: flex; align-items: center; gap: 10px; margin: 14px 0 2px; color: var(--text-2); font-size: var(--text-sm); cursor: pointer; }
+.dialog.dc .actions #dc-skip { margin-left: auto; }
+
+/* Quiet inline indicator on the right side of the quick-filter pill bar (no extra row / gap). */
+.ct-doc-row { display: inline-flex; align-items: center; margin-left: auto; }
+.ct-doc-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+  border-radius: var(--r-pill); background: color-mix(in srgb, var(--warn, #d4a72c) 12%, transparent);
+  color: var(--text-2); font-size: var(--text-xs); font-weight: var(--w-medium);
+}
+.ct-doc-btn:hover { background: color-mix(in srgb, var(--warn, #d4a72c) 20%, transparent); color: var(--text); }
+.ct-doc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warn, #d4a72c); flex: none; }
+.dialog.dc .actions [hidden] { display: none; }
+}

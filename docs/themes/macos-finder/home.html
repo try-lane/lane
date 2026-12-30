@@ -1,0 +1,28 @@
+<div class="mac-home">
+  <div class="mac-home-top">
+    <div class="mac-home-head">
+      <h1 class="mac-home-title" data-t="home.title">Instances</h1>
+      <span class="mac-home-count" data-bind="instances.count">0</span>
+    </div>
+    <div data-use="home.library.bar"></div>
+  </div>
+
+  <div class="mac-home-scroll">
+    <div data-use="home.plugins"></div>
+    <div data-use="home.all"></div>
+  </div>
+
+  <div class="mac-home-dock">
+    <div data-use="home.bar"></div>
+  </div>
+</div>
+
+<template data-tpl="instance.card">
+  <button type="button" class="mac-card">
+    <span class="mac-card-icon" data-bind-bg="item.icon">
+      <em class="mac-card-live" data-bind-if="item.running" data-t="card.playing">Running</em>
+    </span>
+    <span class="mac-card-name" data-bind="item.name"></span>
+    <span class="mac-card-meta" data-bind="item.meta"></span>
+  </button>
+</template>

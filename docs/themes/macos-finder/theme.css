@@ -1,0 +1,505 @@
+/* macOS Finder — light split-view desktop theme for Lane (0 JS). */
+html, body {
+  background: var(--surface-1);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+#app.app {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--surface-1);
+}
+
+.mac-shell {
+  display: grid;
+  grid-template-columns: var(--mac-side, 224px) minmax(0, 1fr);
+  height: 100vh;
+  background: var(--surface-1);
+  color: var(--text);
+}
+
+/* ---------- macOS Translucent Sidebar ---------- */
+.mac-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #ececee;
+  border-right: 1px solid rgba(0, 0, 0, .095);
+  user-select: none;
+}
+html[data-opt-tint="on"] .mac-sidebar {
+  background: linear-gradient(180deg, #eff0f3, #e7e8ec);
+}
+
+/* Traffic lights on top-left */
+.mac-traffic {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 18px;
+  -webkit-app-region: drag;
+  app-region: drag;
+  flex: none;
+}
+.mac-traffic .win-ctl {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+.mac-traffic .win-btn {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  transition: filter 100ms ease;
+}
+.mac-traffic .win-btn svg {
+  width: 7px;
+  height: 7px;
+  opacity: 0;
+  stroke: rgba(0, 0, 0, .62);
+  stroke-width: 1.9;
+  transition: opacity 100ms ease;
+}
+.mac-traffic .win-ctl:hover .win-btn svg { opacity: 1; }
+.mac-traffic #win-close {
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18);
+}
+.mac-traffic #win-min {
+  background: #febc2e;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18);
+}
+.mac-traffic #win-max {
+  background: #28c840;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18);
+}
+.mac-traffic .win-btn:hover { filter: brightness(.95); }
+
+/* Sidebar navigation rows */
+.mac-nav-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 10px 12px;
+}
+.mac-sec-label {
+  padding: 12px 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #7c7c82;
+  letter-spacing: .01em;
+}
+.mac-sec-label:first-child { padding-top: 2px; }
+.mac-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.mac-sidebar .rail-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 450;
+  text-align: left;
+  cursor: pointer;
+}
+.mac-sidebar .rail-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex: none;
+}
+.mac-sidebar .rail-btn > .lbl {
+  display: inline;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mac-sidebar .rail-btn:hover { background: rgba(0, 0, 0, .055); }
+.mac-sidebar .rail-btn[aria-current="page"] {
+  background: rgba(0, 0, 0, .09);
+  font-weight: 550;
+}
+.mac-sidebar .rail-addons {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* Instance list in Finder sidebar (uses data-tip as visible label — 0 JS!) */
+.mac-inst-group .rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.mac-inst-group .tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px 0 36px;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  background-size: 18px 18px;
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.mac-inst-group .tile::after {
+  content: attr(data-tip);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.mac-inst-group .tile:hover { background-color: rgba(0, 0, 0, .055); }
+.mac-inst-group .tile[aria-current="page"] {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 500;
+}
+.mac-inst-group .tile .live {
+  position: absolute;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34c759;
+}
+
+/* Account footer in sidebar */
+.mac-side-foot {
+  flex: none;
+  padding: 8px 10px 10px;
+  border-top: 1px solid rgba(0, 0, 0, .07);
+}
+.mac-side-foot .account-btn {
+  width: 100%;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 7px;
+  justify-content: flex-start;
+  background: rgba(255, 255, 255, .55);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+}
+.mac-side-foot .account-btn:hover { background: rgba(255, 255, 255, .85); }
+.mac-side-foot .account-btn .caret { margin-left: auto; }
+
+/* ---------- Right Content Pane & Unified macOS Toolbar ---------- */
+.mac-content {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  background: #ffffff;
+}
+.mac-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 14px;
+  background: #f9f9fb;
+  border-bottom: 1px solid rgba(0, 0, 0, .085);
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+.mac-toolbar button {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+.mac-drag-grow { flex: 1; align-self: stretch; }
+.mac-toolbar .nav-ctl { display: flex; align-items: center; gap: 2px; }
+.mac-toolbar .nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #3a3a3c;
+}
+.mac-toolbar .nav-btn:hover:not(:disabled) { background: rgba(0, 0, 0, .06); }
+.mac-toolbar .nav-btn:disabled { opacity: .28; }
+.mac-toolbar .crumbs-t {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+.mac-toolbar .crumbs-t .cr {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 3px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.mac-toolbar .crumbs-t button.cr:hover { background: rgba(0, 0, 0, .06); }
+.mac-toolbar .pal-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  min-width: 200px;
+  padding: 0 9px;
+  border: 1px solid rgba(0, 0, 0, .1);
+  border-radius: 7px;
+  background: #ffffff;
+  color: #86868b;
+  font: inherit;
+  font-size: 12.5px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .03);
+  cursor: pointer;
+}
+.mac-toolbar .pal-trigger:hover { border-color: rgba(0, 0, 0, .18); color: #515154; }
+.mac-toolbar .pal-trigger svg { width: 14px; height: 14px; }
+.mac-toolbar .pal-trigger kbd { margin-left: auto; font-size: 11px; color: #86868b; background: transparent; padding: 0; }
+.mac-toolbar .running { height: 28px; border-radius: 7px; font-size: 12.5px; }
+
+.mac-main-host {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.mac-main-host > .main {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #ffffff;
+}
+
+/* ---------- macOS Finder Home Grid ---------- */
+.mac-home {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #ffffff;
+}
+.mac-home-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, .065);
+}
+.mac-home-head { display: flex; align-items: baseline; gap: 8px; }
+.mac-home-title { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.02em; color: #1d1d1f; }
+.mac-home-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f2f2f7;
+  color: #6e6e73;
+  font-size: 12px;
+  font-weight: 500;
+}
+.mac-home-top .lib-bar { margin: 0; display: flex; align-items: center; gap: 8px; }
+.mac-home-top .lib-bar h2 { display: none; }
+.mac-home-top .lib-q { position: relative; display: inline-flex; align-items: center; }
+.mac-home-top .lib-q svg { position: absolute; left: 9px; width: 14px; height: 14px; color: #86868b; pointer-events: none; }
+.mac-home-top .lib-q .field {
+  height: 28px;
+  width: 190px;
+  padding-left: 29px;
+  border-radius: 7px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, .08);
+  font-size: 12.5px;
+}
+.mac-home-top .lib-sel {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, .11);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+  font-size: 12.5px;
+}
+
+.mac-home-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 24px 96px;
+}
+#home-all.home-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 18px 14px;
+}
+#home-all.home-row.is-grouped { display: block; }
+#home-all .lib-g { margin-bottom: 22px; }
+#home-all .lib-g .home-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 18px 14px;
+  padding-top: 10px;
+}
+#home-all .lib-gh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #6e6e73;
+  font: 600 12px/1.3 var(--font-ui);
+  cursor: pointer;
+}
+#home-all .lib-gh svg { width: 12px; height: 12px; transition: transform 140ms ease; }
+#home-all .lib-gh[aria-expanded="true"] svg { transform: rotate(90deg); }
+#home-all .lib-gpic { display: none; }
+
+/* Finder App-Icon Card */
+.mac-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 10px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #1d1d1f;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.mac-card:hover { background: #f5f5f7; }
+.mac-card:active { background: #ececf0; }
+.mac-card-icon {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  background-color: #f2f2f7;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(0, 0, 0, .06);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.mac-card:hover .mac-card-icon {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .16), inset 0 0 0 1px rgba(0, 0, 0, .08);
+}
+.mac-card-live {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(52, 199, 89, .94);
+  color: #ffffff;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+}
+.mac-card-name {
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 550;
+  color: #1d1d1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mac-card-meta {
+  max-width: 100%;
+  font-size: 11.5px;
+  color: #86868b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom floating play dock */
+.mac-home-dock .home-bar {
+  position: sticky;
+  bottom: 14px;
+  margin: 0 auto 14px;
+  width: min(640px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid rgba(0, 0, 0, .1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+}
+.mac-home-dock .home-bar[hidden] { display: none; }
+.mac-home-dock .hb-open {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: #1d1d1f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mac-home-dock .hb-open > i {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  flex: none;
+}
+.mac-home-dock .hb-open .t { display: flex; flex-direction: column; }
+.mac-home-dock .hb-open b { font-size: 13.5px; font-weight: 600; }
+.mac-home-dock .hb-open span { font-size: 11.5px; color: #86868b; }
+.mac-home-dock .hb-mid { margin-left: auto; }
+.mac-home-dock .home-play { height: 34px; min-width: 108px; border-radius: 8px; }
+
+/* Settings & Inner views in crisp macOS System Settings style */
+.mac-main-host .narrow { padding: 24px 28px 64px; }
+.mac-main-host .set-card,
+.mac-main-host #set-game .rows,
+.mac-main-host .set-about {
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, .07);
+  border-radius: 10px;
+}
+.mac-main-host .seg { background: rgba(0, 0, 0, .06); }
+.mac-main-host .seg > .seg-pill { background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }

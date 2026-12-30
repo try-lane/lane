@@ -1,0 +1,265 @@
+/* Lane — default monochrome surface styling (@layer app).
+   Supports `data-surface="flat|edges|relief"` and `data-cards="off|on"` without !important,
+   so user modes (glass.css) and unlayered .lanetheme stylesheets override cleanly. */
+@layer app {
+  /* ---------- Shell & rail ---------- */
+  .app { grid-template-rows: 48px minmax(0, 1fr); }
+  html:not([data-theme="light"]) .app { grid-template-columns: 58px minmax(0, 1fr); }
+  html:not([data-theme="light"]):where(:not([data-wall="on"]):not([data-panels="off"]):not([data-panels="on"])) .app .main {
+    margin: 0 10px 10px 0; border-radius: var(--r-window); background: var(--surface-1); box-shadow: none;
+  }
+
+  .rail-btn {
+    position: relative; width: 40px; height: 40px; border-radius: calc(9px * var(--rk-nav, 1));
+    background: none; box-shadow: none; color: var(--text); opacity: .56;
+    transition: transform 90ms ease, opacity 110ms ease, background 110ms ease, color 110ms ease;
+  }
+  .rail-btn:hover { opacity: .92; background: none; }
+  .rail-btn:active { transform: scale(.96); }
+  .rail-btn[aria-current="page"] { opacity: 1; background: none; box-shadow: none; }
+  .rail-btn.add { box-shadow: none; }
+  .rail-btn svg.mi.mi { width: 24px; height: 24px; }
+  /* Text labels exist in DOM for themes (e.g. macOS Finder sidebar) and stay hidden in the compact rail. */
+  .rail-btn > .lbl { display: none; }
+  .tile { box-shadow: none; border-radius: calc(8px * var(--rk-card, 1)); }
+  .tile[aria-current="page"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent); }
+
+  /* ---------- Top bar ---------- */
+  .top { gap: 6px; padding-left: 8px; }
+  .top .nav-ctl { gap: 2px; }
+  .top .nav-btn { width: 32px; height: 32px; border-radius: var(--r-control); color: var(--text-2); background: none; }
+  .top .nav-btn svg { width: 18px; height: 18px; }
+  .top .nav-btn:hover:not(:disabled) { background: var(--fill-2); color: var(--text); }
+  .top .nav-btn:disabled { opacity: .3; }
+  .top .crumbs-t .cr { font-size: 13px; font-weight: var(--w-medium); border-radius: var(--r-control); }
+  .top .crumbs-t button.cr:hover { background: var(--fill); }
+  .top .pal-trigger {
+    height: 32px; flex: 0 1 340px; gap: 9px; padding: 0 6px 0 12px; border-radius: var(--r-control);
+    background: var(--fill); box-shadow: none; color: var(--text-3); font-size: 13px;
+  }
+  .top .pal-trigger:hover { background: var(--fill-2); color: var(--text-2); }
+  .top .pal-trigger svg { width: 16px; height: 16px; }
+  .top .pal-trigger kbd { background: none; box-shadow: none; color: var(--text-3); font-size: 11px; }
+  .top .running {
+    height: 32px; padding: 0 12px; border-radius: var(--r-control); font-size: 12.5px;
+    background: var(--fill); box-shadow: none;
+  }
+  .top .running.is-on:hover { background: var(--fill-2); }
+  .top .running .dot { width: 6px; height: 6px; }
+  .top .account-btn {
+    height: 32px; padding: 0 8px 0 5px; border-radius: var(--r-control);
+    background: var(--fill); box-shadow: none;
+  }
+  .top .account-btn:hover { background: var(--fill-2); }
+  .top .account-btn .head { width: 22px; height: 22px; border-radius: calc(6px * var(--rk-icon, 1)); box-shadow: none; }
+  .top .account-btn .caret { width: 14px; height: 14px; }
+  .top .win-ctl {
+    align-self: center; height: 32px; padding: 3px; gap: 2px; margin: 0 8px 0 2px; border-radius: var(--r-control);
+    background: var(--fill); box-shadow: none;
+  }
+  .top .win-btn { width: 34px; border-radius: calc(5px * var(--rk-btn, 1)); color: var(--text-2); }
+  .top .win-btn:hover { background: var(--fill-2); color: var(--text); }
+  .top .win-close:hover { background: #c42b1c; color: #fff; }
+  @media (max-width: 940px) {
+    .top .pal-trigger { flex: none; width: 32px; min-width: 32px; padding: 0; justify-content: center; }
+  }
+
+  /* ---------- Menus, lists, pickers, dialogs, toasts ---------- */
+  .pop, .dd-pop, .cp, .toast { background: var(--menu-bg); box-shadow: var(--menu-shadow); }
+  .dialog, .pal-panel { background: var(--menu-bg-strong); box-shadow: var(--menu-shadow); }
+  .pop[data-open], .dd-pop[data-open], .cp[data-open], .dialog[data-open], .palette[data-open] .pal-panel, .toast {
+    -webkit-backdrop-filter: var(--menu-blur); backdrop-filter: var(--menu-blur);
+  }
+  .pop, .dd-pop { border-radius: calc(10px * var(--rk-menu, 1)); padding: 4px; }
+  .menu-item, .dd-opt { border-radius: calc(7px * var(--rk-menu, 1)); }
+  .menu-item:hover, .menu-item:focus-visible, .dd-opt:hover, .dd-opt.is-active { background: var(--menu-hover); }
+  .menu-item > svg { color: var(--text-3); }
+  .menu-sep { margin: 4px 8px; background: var(--menu-sep); }
+  .toast-act:hover { color: var(--on-accent); }
+
+  /* ---------- Controls ---------- */
+  .btn-primary kbd { background: color-mix(in srgb, var(--on-accent) 12%, transparent); }
+  .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)) {
+    background: var(--fill); box-shadow: none;
+  }
+  .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)):hover {
+    background: var(--fill-2);
+  }
+  .btn:focus-visible { box-shadow: var(--focus-ring); }
+  .btn-primary:focus-visible { box-shadow: var(--focus-ring), var(--shadow-accent); }
+
+  .field, select.field, .set-search { background-color: var(--fill); box-shadow: none; }
+  .field:hover, select.field:hover, .set-search:hover { background-color: var(--fill-2); box-shadow: none; }
+  .field:focus, select.field:focus, .set-search:focus-within { background-color: var(--fill-3); box-shadow: none; }
+  .dd-btn[aria-expanded="true"] { background-color: var(--fill-2); box-shadow: none; }
+
+  .seg { background: var(--fill); box-shadow: none; }
+  .seg > .seg-pill { background: var(--fill-3); box-shadow: none; }
+  [data-theme="light"] .seg > .seg-pill { background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, .09); }
+  .plg-tabs { background: var(--fill); box-shadow: none; }
+  .plg-tab.is-on { background: var(--fill-3); box-shadow: none; }
+  [data-theme="light"] .plg-tab.is-on { background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, .09); }
+
+  .switch i { background: var(--fill-3); box-shadow: none; }
+  .switch input:checked + i { background: var(--accent); box-shadow: none; }
+  .switch input:checked + i::after { background: var(--on-accent); box-shadow: none; }
+  .check input { background: var(--fill-2); box-shadow: none; }
+  .check input:checked { background: var(--accent); box-shadow: none; }
+  html:not([data-theme="light"]) .disc-opt[aria-pressed="true"] i {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E");
+  }
+  html:not([data-theme="light"]) .disc-opt[aria-pressed="mixed"] i {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6h6'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Typography & home tiles ---------- */
+  .home-h { font-size: 30px; font-weight: 620; letter-spacing: -.036em; }
+  .dialog h2 { letter-spacing: -.026em; }
+  .home-sec { margin-top: 36px; }
+  .sec-head { margin-bottom: 14px; }
+  .rc { border-radius: calc(8px * var(--rk-card, 1)); background: var(--surface-2); box-shadow: none; }
+  .rc:hover { background: var(--surface-3); }
+  .rc:focus-visible, .hb-open:focus-visible { box-shadow: var(--focus-ring); }
+  .hb-open, .hb-open > i, .c-banner { box-shadow: none; }
+  .home-bar { box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+  [data-theme="light"] .home-bar { box-shadow: 0 12px 40px rgba(20, 30, 60, .14); }
+  .hcard > i { border-radius: calc(8px * var(--rk-card, 1)); box-shadow: 0 10px 28px rgba(0, 0, 0, .22); }
+  .hcard:not(.is-sel):hover > i { box-shadow: 0 14px 34px rgba(0, 0, 0, .34); }
+  .c-icon { box-shadow: 0 8px 20px rgba(0, 0, 0, .32); }
+  .c-icon:focus-visible { box-shadow: var(--focus-ring); }
+
+  /* ---------- Borderless cards & Settings canvas ---------- */
+  .cover-opt:not([aria-pressed="true"]), .cover-opt.cover-add, .cover-opt.upload { box-shadow: none; }
+  .cover-opt.cover-add, .cover-opt.upload { background: var(--fill-2); }
+  .cover-opt.cover-add:hover, .cover-opt.upload:hover { background: var(--fill-3); color: var(--text); box-shadow: none; }
+  .pick button { background: var(--fill); box-shadow: none; }
+  .pick button:hover { background: var(--fill-2); }
+  .pick button[aria-pressed="true"] { background: var(--fill-3); box-shadow: none; color: var(--text); }
+  .mod-card, .disc-side, .isx-block, .isx-block[data-own].is-on,
+  .col-set, .ct-row, .ct-pill, .ctv-item, kbd,
+  .el-card, .acc-card, .acc-none, .es-ico { box-shadow: none; }
+  /* Settings rows lie directly on the clean main surface unless data-cards="on". */
+  .set-card, #set-game .rows, .set-about, .gs-adv {
+    background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; border-radius: 0;
+  }
+  html[data-cards="off"] :is(.set-label, #set-game .gs-h) { margin-left: 0; }
+  .set-about { padding: var(--s-3) 0; }
+  .set-tile { background: var(--fill); box-shadow: none; }
+  #set-game .gs-adv-body .rows { background: transparent; padding: 0; border-radius: 0; box-shadow: none; }
+  .set-ink, .isx-ink { background: var(--fill-2); box-shadow: none; }
+  .el-art i { box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }
+  .peek { box-shadow: var(--menu-shadow); }
+  .acc-card.is-on { box-shadow: inset 2px 0 0 var(--accent); }
+  .col-set[aria-pressed="true"], .ctv-item[aria-selected="true"] { background: var(--fill-3); }
+  .col-set[aria-pressed="true"]:not(:focus-visible), .ct-pill[aria-selected="true"]:not(:focus-visible), .ctv-item[aria-selected="true"]:not(:focus-visible) { box-shadow: none; }
+  .form-foot { border-top: 0; }
+
+  /* ---------- Optional Settings section backdrops (data-cards="on") ---------- */
+  html[data-cards="on"]:not([data-ctl-group="fieldset"]):not([data-ctl-group="flat"]) :is(.set-card, #set-game .rows, .gs-adv) {
+    background: var(--surface-2); padding: 2px var(--s-4); border-radius: var(--r-card);
+  }
+  html[data-cards="on"]:not([data-ctl-group="fieldset"]):not([data-ctl-group="flat"]) .set-about {
+    background: var(--surface-2); padding: var(--s-4); border-radius: var(--r-card);
+  }
+  html[data-cards="on"]:not([data-ctl-group="fieldset"]):not([data-ctl-group="flat"]) .set-tile { background: var(--surface-2); }
+  html[data-cards="on"]:not([data-ctl-group="fieldset"]):not([data-ctl-group="flat"]) #set-game .gs-adv-body .rows { background: transparent; padding: 0; border-radius: 0; }
+  html[data-cards="on"]:not([data-ctl-group="fieldset"]):not([data-ctl-group="flat"])[data-wall="on"][data-theme="light"] :is(.set-card, #set-game .rows, .set-about, .set-tile, .gs-adv) {
+    background: rgba(255, 255, 255, .48);
+  }
+
+  /* ---------- Surface mode: "edges" ---------- */
+  html:is([data-surface="edges"], [data-surface="relief"]):not([data-theme="light"]):where(:not([data-wall="on"]):not([data-panels="off"]):not([data-panels="on"])) .app .main {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) .rail-btn { opacity: 1; color: var(--text-3); }
+  html:is([data-surface="edges"], [data-surface="relief"]) .rail-btn:hover { background: var(--fill); color: var(--text); }
+  html:is([data-surface="edges"], [data-surface="relief"]) .rail-btn[aria-current="page"] {
+    background: var(--fill-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) .rail-btn.add { box-shadow: inset 0 0 0 1px var(--line); }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.top .pal-trigger, .top .running, .top .account-btn, .top .win-ctl) {
+    background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.top .pal-trigger:hover, .top .running.is-on:hover, .top .account-btn:hover) {
+    background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.pop, .dd-pop, .cp, .toast, .dialog, .pal-panel) {
+    box-shadow: inset 0 0 0 1px var(--line-strong), var(--menu-shadow);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)) {
+    background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)):hover {
+    background: var(--surface-3);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"])[data-theme="light"] .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)) {
+    background: #ffffff; box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.field, select.field, .set-search) {
+    background-color: var(--field-bg); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.field:hover, select.field:hover, .set-search:hover) {
+    background-color: var(--field-bg); box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.field:focus, select.field:focus, .set-search:focus-within, .dd-btn[aria-expanded="true"]) {
+    background-color: var(--field-bg); box-shadow: var(--field-focus);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.seg, .plg-tabs) {
+    background: var(--field-bg); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.seg > .seg-pill, .plg-tab.is-on) {
+    background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"])[data-theme="light"] :is(.seg > .seg-pill, .plg-tab.is-on) {
+    background: #ffffff; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(15, 23, 42, .07);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) :is(.mod-card, .disc-side, .acc-card, .acc-none, .el-card, .isx-block, .rc, .set-tile, .set-ink, .isx-ink, .ct-list, .ct-list.is-grid .ct-row) {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html[data-cards="on"]:is([data-surface="edges"], [data-surface="relief"]) :is(.set-card, #set-game .rows, .set-about, .gs-adv) {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) .acc-card.is-on {
+    box-shadow: inset 2px 0 0 var(--accent), inset 0 0 0 1px var(--line-strong);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) .home-bar {
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 12px 40px rgba(0, 0, 0, .34);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) .hero .meta-line :is(#ip-loader, #ip-version) {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  html:is([data-surface="edges"], [data-surface="relief"]) .hero .play-row [data-id="instance.more"] {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  /* ---------- Surface mode: "relief" ---------- */
+  html[data-surface="relief"] .btn:where(:not(.btn-primary):not(.btn-ghost):not(.btn-danger):not(.is-on):not(.is-danger)) {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .028), transparent);
+    box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 var(--edge-top), var(--shadow-btn);
+  }
+  html[data-surface="relief"] :is(.seg > .seg-pill, .plg-tab.is-on) {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .03), transparent);
+    box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 var(--edge-top), var(--shadow-btn);
+  }
+  html[data-surface="relief"][data-theme="light"] :is(.seg > .seg-pill, .plg-tab.is-on) {
+    background-image: none;
+  }
+  html[data-surface="relief"] :is(.mod-card, .disc-side, .acc-card, .el-card, .isx-block, .rc) {
+    box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge-top);
+  }
+  html[data-surface="relief"][data-cards="on"] :is(.set-card, #set-game .rows, .set-about, .gs-adv) {
+    box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge-top);
+  }
+
+  /* ---------- Quiet scrollbars in dark mode ---------- */
+  html:not([data-theme="light"]) .view { scrollbar-width: none; }
+  html:not([data-theme="light"]) .view::-webkit-scrollbar { display: none; }
+  html:not([data-theme="light"]) :is(.disc-side, .isx-scroll, .pal-body, .ct-fpop, .log-view, .ap-list, .ctv-list, .ctv-log, .sh-list) {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .18) transparent;
+  }
+  html:not([data-theme="light"]) :is(.disc-side, .isx-scroll, .pal-body, .ct-fpop, .log-view, .ap-list, .ctv-list, .ctv-log, .sh-list)::-webkit-scrollbar { width: 6px; height: 6px; }
+  html:not([data-theme="light"]) :is(.disc-side, .isx-scroll, .pal-body, .ct-fpop, .log-view, .ap-list, .ctv-list, .ctv-log, .sh-list)::-webkit-scrollbar-track { background: transparent; }
+  html:not([data-theme="light"]) :is(.disc-side, .isx-scroll, .pal-body, .ct-fpop, .log-view, .ap-list, .ctv-list, .ctv-log, .sh-list)::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .16); border-radius: 999px; }
+  html:not([data-theme="light"]) :is(.disc-side, .isx-scroll, .pal-body, .ct-fpop, .log-view, .ap-list, .ctv-list, .ctv-log, .sh-list)::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .28); }
+}

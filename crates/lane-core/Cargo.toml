@@ -1,0 +1,38 @@
+[package]
+name = "lane-core"
+description = "Lane core: action bus, permissions, accounts, versions, instances"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["net", "io-util", "rt"] }
+reqwest.workspace = true
+uuid.workspace = true
+getrandom.workspace = true
+md5.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+zip.workspace = true
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Pipes", "Win32_System_SystemInformation"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", features = ["apple-native"] }
+
+# Linux: Secret Service (GNOME Keyring, KWallet, KeePassXC); `vendored` builds libdbus statically.
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust", "vendored"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

@@ -1,0 +1,29 @@
+/* Lane — performance guards & page-switch motion.
+   html[data-fx="lite"] («Облегчённые эффекты»): no frosted glass anywhere; surfaces become dense.
+   html[data-game]: while a game runs, endless decorative loops stop and leave the GPU to the game.
+   html[data-navfast]: rapid tab clicks skip entrance motion. */
+@layer invariants {
+  html[data-fx="lite"] *, html[data-fx="lite"] *::before, html[data-fx="lite"] *::after {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  /* Raise panel and menu density over inline --glass-a / --pop-a when blur is stripped. */
+  html[data-fx="lite"] { --glass-a: .62 !important; --pop-a: .97 !important; }
+  html[data-fx="lite"][data-theme="light"] { --glass-a: .5 !important; --pop-a: .98 !important; }
+
+  html[data-game] .running .dot, html[data-game] .live, html[data-game] .upd-dot { animation: none !important; }
+
+  html[data-navfast] .view.is-active, html[data-navfast] .view.is-active .rc, html[data-navfast] .view.is-active .hcard,
+  html[data-navfast] .set-pane.is-enter > *, html[data-navfast] .disc-scope, html[data-navfast] .crumbs-t .cr.is-new {
+    animation: none !important;
+  }
+  /* Home cards stagger only when they were actually rebuilt, not on every return to home. */
+  html:not([data-homefresh]) #view-home .rc, html:not([data-homefresh]) #view-home .hcard { animation: none !important; }
+  html[data-motion="off"] .view.is-active { animation: none !important; }
+  @media (prefers-reduced-motion: reduce) { .view.is-active { animation: none !important; } }
+}
+
+@layer app {
+  /* Single unified view entrance animation: short 140ms rise, transform only (WebView2 glass-safe). */
+  @keyframes lane-nav-in { from { transform: translateY(3px); } }
+  html:not([data-motion="off"]) .main .view.is-active { animation: lane-nav-in 140ms var(--ease-out, ease-out) backwards; }
+}

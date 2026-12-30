@@ -1,0 +1,37 @@
+/* Lane — logo customization (logo.js).
+   Inside the app the mark only changes colour; plate and shape render into the system icon. */
+@layer app {
+  :root { --logo-fg: var(--text); }
+  html[data-logo-fg="accent"] { --logo-fg: var(--accent); }
+  html[data-logo-fg="white"] { --logo-fg: #fff; }
+  html[data-logo-fg="custom"] { --logo-fg: var(--logo-fg-c, var(--text)); }
+
+  .rail-logo, .logo-prev, .set-mark, .wc-mark { color: var(--logo-fg); transition: color var(--d-2, 160ms) ease; }
+
+  .logo-prev { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 8px; transition: background-color var(--d-2, 160ms) ease; }
+  .logo-prev.is-contrast { background: #18181b; padding: 3px; }
+  html:not([data-theme="light"]) .logo-prev.is-contrast { background: #e4e4e7; }
+  .logo-prev .brand-svg { width: 30px; }
+  .logo-prev canvas { display: block; width: 100%; height: 100%; }
+
+  /* Expandable accordion panel under the «Логотип» row */
+  #logo-open > svg { width: 14px; height: 14px; margin-right: -2px; transition: transform var(--d-5) var(--ease-out-2); }
+  #logo-open[aria-expanded="true"] > svg { transform: rotate(180deg); }
+  .logo-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 300ms var(--ease-out-2), opacity var(--d-3) var(--ease-out); }
+  .logo-panel[data-open] { grid-template-rows: 1fr; opacity: 1; }
+  .logo-panel-in { overflow: hidden; min-height: 0; }
+  .logo-panel .rows { padding-top: 2px; border-top: 1px solid var(--line); }
+  html[data-motion="off"] .logo-panel { transition: none; }
+
+  /* Color swatch button (used by custom logo fg/bg color pickers) */
+  .ue-sw {
+    --c: transparent; width: 34px; height: 20px; border: 0; padding: 0; border-radius: 6px; cursor: pointer;
+    background: linear-gradient(var(--c), var(--c)), repeating-conic-gradient(#8a8a8a 0 25%, #c8c8c8 0 50%) 0 0 / 8px 8px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 0 0 1px var(--line-strong);
+    transition: transform var(--d-2) var(--ease-spring), box-shadow var(--d-2);
+  }
+  .ue-sw:hover { transform: scale(1.06); }
+  .ue-sw:active { transform: scale(.94); }
+  .ue-sw[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .cp.cp-top { z-index: 90; }
+}

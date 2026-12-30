@@ -1,0 +1,62 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy -p lane-core --all-targets -- -D warnings
+      - run: cargo test -p lane-core
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-save jsdom@26.1.0
+      - run: node scripts/ui-mount-test.js
+      - run: node scripts/yggdrasil-plugin-test.js
+      - run: node scripts/ui-plugins-catalog-test.js
+      - run: node scripts/ui-plugins-updates-test.js
+      - run: node scripts/ui-plugins-dev-test.js
+      - run: node scripts/ui-doctor-test.js
+      - run: |
+          set -eu
+          for f in ui/*.js ui/i18n/*.js; do
+            node --check "$f"
+          done
+
+  app:
+    needs: [core, ui]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - run: cargo clippy -p lane --all-targets -- -D warnings
+      - run: cargo test -p lane
+      - run: cargo build -p lane --release
