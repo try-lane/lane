@@ -38,8 +38,13 @@ async fn install_modpack(
         }
     }
     .ok_or_else(|| CoreError::msg("У сборки нет подходящей версии"))?;
+    let icon_url = catalog::project(c, project)
+        .await
+        .ok()
+        .and_then(|p| p.icon_url)
+        .filter(|u| u.starts_with("https://") && u.len() <= 512);
     let path = fetch_pack(c, v).await?;
-    let res = import_mrpack(c, token, &path, Some(pack_ref(v))).await;
+    let res = import_mrpack(c, token, &path, Some(pack_ref(v)), icon_url).await;
     let _ = std::fs::remove_file(&path);
     res
 }
@@ -261,6 +266,7 @@ async fn import_mrpack(
     token: &str,
     path: &std::path::Path,
     pack: Option<instances::PackRef>,
+    icon_url: Option<String>,
 ) -> Result<Value, CoreError> {
     let p = service::progress_for(c, token);
     p.set_stage("prepare");
@@ -302,6 +308,7 @@ async fn import_mrpack(
         settings: Default::default(),
         pack,
         group: String::new(),
+        icon_url: icon_url.unwrap_or_default(),
     };
     s.instances.push(inst.clone());
     store::save(&c.path(INSTANCES), &s, false)?;
@@ -549,7 +556,7 @@ pub(super) fn register_packs(r: &mut ActionRegistry) {
             }
             let A { token } = args(a)?;
             let path = mrpack::staged(&c.data_dir, &token)?;
-            let res = import_mrpack(&c, &token, &path, None).await;
+            let res = import_mrpack(&c, &token, &path, None, None).await;
             mrpack::release(&c.data_dir, &token);
             res
         },
@@ -774,6 +781,7 @@ pub(super) fn register_foreign(r: &mut ActionRegistry) {
                 settings: Default::default(),
                 pack: None,
                 group: String::new(),
+                icon_url: String::new(),
             };
             s.instances.push(inst.clone());
             store::save(&c.path(INSTANCES), &s, false)?;
@@ -820,6 +828,7 @@ pub(super) fn register_foreign(r: &mut ActionRegistry) {
             settings: Default::default(),
             pack: None,
             group: String::new(),
+            icon_url: String::new(),
         };
         s.instances.push(inst.clone());
         store::save(&c.path(INSTANCES), &s, false)?;

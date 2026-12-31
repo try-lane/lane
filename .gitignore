@@ -1,4 +1,5 @@
 /target
 /app/gen
+/lain
 *.tmp
 .DS_Store

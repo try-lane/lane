@@ -1,6 +1,5 @@
 /* Only the variables the launcher hands to plugin pages (--bg --surface-1 --surface-2 --text --text-2 --text-3
    --line --accent --on-accent --font-ui --r-control --r-card) follow the theme; anything else is a fixed fallback. */
-[hidden] { display: none !important; } /* label{display:grid} would otherwise show the 2FA row all the time */
 body { margin: 0; padding: 4px 2px 8px; font: 13px/1.4 var(--font-ui, system-ui, sans-serif); color: var(--text, #e8e8ea); background: transparent; }
 h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; line-height: 1.3; }
 ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
@@ -14,3 +13,4 @@ button.ghost { padding: 4px 10px; background: transparent; color: var(--text-2, 
 button:disabled { opacity: .55; cursor: default; }
 #msg { min-height: 1.4em; margin: 10px 0 0; color: var(--text-2, #a8a8ae); }
 #msg.err { color: #e5484d; }
+[hidden] { display: none !important; } /* keep after label{display:grid} so the 2FA row stays hidden */

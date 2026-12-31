@@ -210,6 +210,7 @@ mod tests {
             settings: Default::default(),
             pack: None,
             group: String::new(),
+            icon_url: String::new(),
         }
     }
 

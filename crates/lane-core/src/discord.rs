@@ -11,8 +11,9 @@
 //! liveness periodically to detect Discord restarts.
 //!
 //! The application ID comes from `LANE_DISCORD_CLIENT_ID` (runtime env or build
-//! time); art asset `lane` is the primary icon (with optional loader small icons).
-//! Plugins with `rich_presence` permission may override the displayed text.
+//! time); art asset `lane` is the brand icon (used as the small corner badge when
+//! an instance provides a public `https://` icon URL, or as the primary icon otherwise).
+//! Plugins with `rich_presence` permission may override text and `large_image`.
 
 use std::{
     io::{self, Read, Write},
@@ -82,15 +83,12 @@ fn site_url() -> Option<String> {
     u.starts_with("https://").then_some(u)
 }
 
-fn loader_badge(loader: &str) -> Option<(&'static str, &'static str)> {
-    match loader.to_ascii_lowercase().as_str() {
-        "" | "vanilla" => Some(("vanilla", "Vanilla")),
-        "fabric" => Some(("fabric", "Fabric")),
-        "neoforge" => Some(("neoforge", "NeoForge")),
-        "forge" => Some(("forge", "Forge")),
-        "quilt" => Some(("quilt", "Quilt")),
-        _ => None,
-    }
+fn is_https_url(s: &str) -> bool {
+    let s = s.trim();
+    s.starts_with("https://")
+        && s.len() > "https://".len()
+        && s.len() <= 512
+        && !s.chars().any(|c| c.is_control() || c.is_whitespace())
 }
 
 /// Where Discord clients listen, the stable client first: `discord-ipc-{0..9}`,
@@ -464,8 +462,14 @@ fn titled(text: &str) -> String {
 
 /// A line a plugin reworded; `None` keeps the launcher's own text.
 pub type Text = Option<String>;
-/// Per running instance: (`details`, `state`).
-pub(crate) type Overrides = std::collections::BTreeMap<String, (Text, Text)>;
+/// Per running instance overrides set by plugins.
+#[derive(Clone, Default)]
+pub struct Override {
+    pub details: Text,
+    pub state: Text,
+    pub large_image: Text,
+}
+pub(crate) type Overrides = std::collections::BTreeMap<String, Override>;
 
 /// The game (or launcher menu when `discord_idle` is on) to show right now.
 /// The newest running game wins; `None` when the setting is off or nothing runs.
@@ -525,21 +529,34 @@ fn wanted(core: &Core) -> Option<(String, Value)> {
             own.push_str(w);
         }
     }
-    let (details, state) = core
+    let ov = core
         .discord_text
         .lock()
         .unwrap_or_else(|e| e.into_inner())
         .get(&id)
         .cloned()
         .unwrap_or_default();
-    let mut assets = json!({ "large_image": ART, "large_text": "Lane" });
-    if let Some((img, text)) = loader_badge(&inst.loader) {
-        assets["small_image"] = json!(img);
-        assets["small_text"] = json!(text);
-    }
+    let custom_art = ov
+        .large_image
+        .as_deref()
+        .filter(|u| is_https_url(u))
+        .or_else(|| is_https_url(&inst.icon_url).then_some(inst.icon_url.as_str()));
+    let assets = if let Some(img) = custom_art {
+        json!({
+            "large_image": img,
+            "large_text": clip(&inst.name),
+            "small_image": ART,
+            "small_text": "Lane",
+        })
+    } else {
+        json!({
+            "large_image": ART,
+            "large_text": "Lane",
+        })
+    };
     let mut activity = json!({
-        "details": clip(details.as_deref().unwrap_or(&inst.name)),
-        "state": clip(state.as_deref().unwrap_or(&own)),
+        "details": clip(ov.details.as_deref().unwrap_or(&inst.name)),
+        "state": clip(ov.state.as_deref().unwrap_or(&own)),
         "timestamps": { "start": began },
         "assets": assets,
     });
@@ -735,23 +752,41 @@ pub(crate) fn register(r: &mut ActionRegistry) {
             instance: Option<String>,
             details: Option<Value>,
             state: Option<Value>,
+            large_image: Option<Value>,
         }
         let A {
             instance,
             details,
             state,
+            large_image,
         } = args(a)?;
         let id = target(&c, instance)?;
         let (details, state) = (line(details)?, line(state)?);
-        if details.is_none() && state.is_none() {
+        let large_image = match large_image {
+            None | Some(Value::Null) => None,
+            Some(Value::String(s)) if is_https_url(&s) => Some(s.trim().to_owned()),
+            Some(_) => {
+                return Err(CoreError::BadArgs(
+                    "large_image должен быть https:// URL".into(),
+                ));
+            }
+        };
+        if details.is_none() && state.is_none() && large_image.is_none() {
             return Err(CoreError::BadArgs(
-                "Нужно хотя бы что-то одно: details или state".into(),
+                "Нужно хотя бы что-то одно: details, state или large_image".into(),
             ));
         }
         c.discord_text
             .lock()
             .unwrap_or_else(|e| e.into_inner())
-            .insert(id, (details, state));
+            .insert(
+                id,
+                Override {
+                    details,
+                    state,
+                    large_image,
+                },
+            );
         c.discord_kick();
         Ok(json!({ "ok": true }))
     });
@@ -956,10 +991,25 @@ mod tests {
         let start_ts = activity["timestamps"]["start"].as_u64().unwrap();
         assert!(start_ts > 1_700_000_000);
         assert_eq!(activity["assets"]["large_image"], ART);
-        assert_eq!(activity["assets"]["small_image"], "fabric");
-        assert_eq!(activity["assets"]["small_text"], "Fabric");
+        assert_eq!(activity["assets"]["large_text"], "Lane");
+        assert!(activity["assets"].get("small_image").is_none());
         // Timestamp stays stable across calls (no ±1s jitter breaking dedup).
         assert_eq!(wanted(&core).unwrap().1["timestamps"]["start"], start_ts);
+
+        // An instance with a public https:// icon URL shows it large with Lane as small corner badge.
+        std::fs::write(
+            dir.join("instances.json"),
+            r#"{"instances":[{"id":"i1","name":"My Pack","version":"1.21.4","loader":"fabric","created_at":0,"icon_url":"https://cdn.modrinth.com/data/abc/icon.png"}]}"#,
+        )
+        .unwrap();
+        let (_, with_icon) = wanted(&core).unwrap();
+        assert_eq!(
+            with_icon["assets"]["large_image"],
+            "https://cdn.modrinth.com/data/abc/icon.png"
+        );
+        assert_eq!(with_icon["assets"]["large_text"], "My Pack");
+        assert_eq!(with_icon["assets"]["small_image"], ART);
+        assert_eq!(with_icon["assets"]["small_text"], "Lane");
 
         // Quick Play server context respects privacy setting.
         core.game_running.set_meta(
@@ -986,13 +1036,22 @@ mod tests {
         assert!(target(&core, Some("nope".into())).is_err());
 
         // A plugin's text wins for that game, the rest of the line stays...
-        core.discord_text
-            .lock()
-            .unwrap()
-            .insert("i1".into(), (Some("Grinding\nthe farm".into()), None));
+        core.discord_text.lock().unwrap().insert(
+            "i1".into(),
+            Override {
+                details: Some("Grinding\nthe farm".into()),
+                state: None,
+                large_image: Some("https://example.org/pack.png".into()),
+            },
+        );
         let (_, activity) = wanted(&core).unwrap();
         assert_eq!(activity["details"], "Grindingthe farm");
         assert_eq!(activity["state"], "Minecraft 1.21.4 · Fabric");
+        assert_eq!(
+            activity["assets"]["large_image"],
+            "https://example.org/pack.png"
+        );
+        assert_eq!(activity["assets"]["small_image"], ART);
         // ...and is forgotten once the game is gone.
         assert!(core.game_running.stop("i1"));
         prune(&core);

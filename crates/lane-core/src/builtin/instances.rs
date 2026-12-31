@@ -218,6 +218,7 @@ pub(super) fn register(r: &mut ActionRegistry) {
                 settings: Default::default(),
                 pack: None,
                 group: String::new(),
+                icon_url: String::new(),
             };
             let gd = inst.game_dir(&c.instances_root());
             std::fs::create_dir_all(&gd)?;

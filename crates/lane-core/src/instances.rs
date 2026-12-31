@@ -35,6 +35,10 @@ pub struct Instance {
     /// Library group; empty = ungrouped.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub group: String,
+    /// Public `https://` icon URL (e.g. from Modrinth/CurseForge modpack metadata),
+    /// used for Discord Rich Presence instance avatars.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub icon_url: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
