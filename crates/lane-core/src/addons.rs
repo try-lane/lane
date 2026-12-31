@@ -67,8 +67,9 @@ pub const RESERVED: [&str; 31] = [
 ];
 
 /// Files an addon may ship.
-pub const ASSETS: [&str; 11] = [
-    "html", "js", "css", "json", "png", "jpg", "jpeg", "webp", "svg", "woff2", "woff",
+pub const ASSETS: [&str; 18] = [
+    "html", "js", "mjs", "css", "json", "png", "jpg", "jpeg", "webp", "gif", "svg", "woff2",
+    "woff", "ttf", "otf", "mp3", "ogg", "wav",
 ];
 
 pub const STATE: &str = "addons.json";
@@ -108,6 +109,10 @@ pub struct Manifest {
     /// HTML shown full-window while the game starts (needs `ui_overlay`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub launch_overlay: Option<String>,
+    /// Full-window custom launcher interface HTML file (needs `ui_shell`).
+    /// Runs in an isolated fullscreen iframe with zero built-in Lane CSS.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shell: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -357,6 +362,9 @@ pub fn trust_downgraded(data_dir: &Path, id: &str, e: &Entry) -> bool {
 #[serde(default)]
 pub struct State {
     pub addons: BTreeMap<String, Entry>,
+    /// Active full-window custom shell addon id; empty = built-in Lane interface.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub active_shell: String,
 }
 
 type R<T> = Result<T, String>;
@@ -694,6 +702,16 @@ pub fn load(data_dir: &Path, id: &str) -> R<Manifest> {
             .ok_or_else(|| format!("launch_overlay: {o} — нужен .html внутри папки"))?;
         stamps.push((ov_path.clone(), file_stamp(&ov_path)));
     }
+    if let Some(sh) = &m.shell {
+        if !m.permissions.contains(&Permission::UiShell) {
+            return Err("shell требует права ui_shell".into());
+        }
+        let sh_path = safe_rel(sh, &["html"])
+            .then(|| file(data_dir, id, sh))
+            .flatten()
+            .ok_or_else(|| format!("shell: {sh} — нужен .html внутри папки"))?;
+        stamps.push((sh_path.clone(), file_stamp(&sh_path)));
+    }
     let mut g = cache.lock().unwrap_or_else(|e| e.into_inner());
     if g.len() >= MAX_CACHE && !g.contains_key(&key) {
         g.clear();
@@ -749,6 +767,7 @@ pub fn list(data_dir: &Path, st: &State) -> Vec<Value> {
                 places.sort_unstable();
                 places.dedup();
                 let overlay = m.launch_overlay.as_ref().filter(|_| ok(Permission::UiOverlay));
+                let shell = m.shell.as_ref().filter(|_| ok(Permission::UiShell));
                 let sig = crate::signing::check(&dir(data_dir).join(&id), &id);
                 let trust = sig.as_ref().ok().and_then(|t| *t).unwrap_or(Trust::Community);
                 let downgraded = sig.is_err()
@@ -757,6 +776,8 @@ pub fn list(data_dir: &Path, st: &State) -> Vec<Value> {
                 let signature_error = sig.err();
                 let enabled = e.enabled && !downgraded;
                 let pending = pending || downgraded;
+                let is_active_shell =
+                    enabled && !pending && shell.is_some() && st.active_shell == id;
                 let setting_values = if m.settings.is_empty() {
                     BTreeMap::new()
                 } else {
@@ -775,6 +796,8 @@ pub fn list(data_dir: &Path, st: &State) -> Vec<Value> {
                     "source": e.source,
                     "account_provider": m.account_provider,
                     "pages": pages, "launch_overlay": overlay,
+                    "shell": shell, "wants_shell": m.shell.is_some(),
+                    "active_shell": is_active_shell,
                     "actions": actions, "panels": panels, "places": places,
                     "settings": m.settings, "setting_values": setting_values,
                     "wants_pages": !m.pages.is_empty(),
@@ -787,8 +810,9 @@ pub fn list(data_dir: &Path, st: &State) -> Vec<Value> {
 }
 
 /// Files a plugin archive may contain.
-const PACKAGE: [&str; 13] = [
-    "html", "js", "css", "json", "png", "jpg", "jpeg", "webp", "svg", "woff2", "woff", "md", "txt",
+const PACKAGE: [&str; 20] = [
+    "html", "js", "mjs", "css", "json", "png", "jpg", "jpeg", "webp", "gif", "svg", "woff2",
+    "woff", "ttf", "otf", "mp3", "ogg", "wav", "md", "txt",
 ];
 const MAX_FILES: usize = 1024;
 const MAX_BYTES: u64 = 64 << 20;

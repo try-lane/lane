@@ -407,3 +407,108 @@ fn the_yggdrasil_template_is_a_valid_provider() {
         "Ely.by"
     );
 }
+
+#[tokio::test]
+async fn custom_shell_lifecycle_and_safe_reset() {
+    let manifest = json!({
+        "id": "my-shell",
+        "name": "My Shell",
+        "version": "1.0.0",
+        "entry": "index.html",
+        "shell": "shell.html",
+        "permissions": ["ui_shell", "instances_read"]
+    });
+    let d = tmp(&[
+        ("my-shell/addon.json", &manifest.to_string()),
+        ("my-shell/index.html", "<!doctype html>"),
+        ("my-shell/shell.html", "<!doctype html><h1>Shell</h1>"),
+    ]);
+    let c = Core::new(d.clone(), Instant::now(), false).unwrap();
+    let ui = Caller::BuiltinUi;
+
+    // Missing `ui_shell` permission in manifest is refused on load.
+    let bad = tmp(&[
+        (
+            "bad/addon.json",
+            r#"{"id":"bad","name":"Bad","shell":"shell.html","permissions":[]}"#,
+        ),
+        ("bad/index.html", "<!doctype html>"),
+        ("bad/shell.html", "<!doctype html>"),
+    ]);
+    assert!(addons::load(&bad, "bad").is_err());
+
+    // Cannot activate before approval.
+    assert!(c
+        .dispatch(&ui, "addons.shell.set", json!({ "id": "my-shell" }))
+        .await
+        .is_err());
+
+    // Approve without ui_shell: still refused.
+    c.dispatch(
+        &ui,
+        "addons.approve",
+        json!({ "id": "my-shell", "permissions": ["instances_read"] }),
+    )
+    .await
+    .unwrap();
+    assert!(c
+        .dispatch(&ui, "addons.shell.set", json!({ "id": "my-shell" }))
+        .await
+        .is_err());
+
+    // Approve with ui_shell and activate.
+    c.dispatch(
+        &ui,
+        "addons.approve",
+        json!({ "id": "my-shell", "permissions": ["ui_shell", "instances_read"] }),
+    )
+    .await
+    .unwrap();
+    let list = c
+        .dispatch(&ui, "addons.shell.set", json!({ "id": "my-shell" }))
+        .await
+        .unwrap();
+    let row = list
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|x| x["id"] == "my-shell")
+        .unwrap();
+    assert_eq!(row["shell"], "shell.html");
+    assert_eq!(row["active_shell"], true);
+    assert_eq!(
+        c.dispatch(&ui, "addons.shell.get", json!(null))
+            .await
+            .unwrap()["active"],
+        "my-shell"
+    );
+
+    // Safe restore clears active_shell too.
+    c.dispatch(&ui, "safe.restore_theme", json!(null))
+        .await
+        .unwrap();
+    assert_eq!(
+        c.dispatch(&ui, "addons.shell.get", json!(null))
+            .await
+            .unwrap()["active"],
+        ""
+    );
+
+    // Re-activate, then disabling the addon auto-clears active_shell.
+    c.dispatch(&ui, "addons.shell.set", json!({ "id": "my-shell" }))
+        .await
+        .unwrap();
+    c.dispatch(
+        &ui,
+        "addons.set_enabled",
+        json!({ "id": "my-shell", "enabled": false }),
+    )
+    .await
+    .unwrap();
+    assert_eq!(
+        c.dispatch(&ui, "addons.shell.get", json!(null))
+            .await
+            .unwrap()["active"],
+        ""
+    );
+}

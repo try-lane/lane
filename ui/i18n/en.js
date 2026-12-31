@@ -1523,6 +1523,21 @@ window.LANE_DICT = {
 "Показывать в Discord, что открыт лаунчер, даже когда игра не запущена.": "Show on Discord that the launcher is open even when no game is running.",
 "Скрывать адрес сервера": "Hide server address",
 "При быстром входе показывать «Мультиплеер» вместо адреса сервера.": "Show \"Multiplayer\" instead of the server address when joining via Quick Play.",
-"Переименовать": "Rename"
+"Переименовать": "Rename",
+"Полная оболочка": "Custom shell",
+"Заменяет весь интерфейс и взаимодействие лаунчера на свой экран. Всегда можно выйти через Ctrl+K, Ctrl+, или меню в трее.": "Replaces the entire launcher UI and interaction flow with its own screen. You can always exit via Ctrl+K, Ctrl+, or the system tray.",
+"Оболочка не отвечает": "Custom shell is not responding",
+"Сбросить на стандартный Lane": "Reset to default Lane",
+"Вернуться в оболочку": "Return to custom shell",
+"Сбросить интерфейс": "Reset interface",
+"Системное меню": "System menu",
+"Оболочка": "Shell",
+"Темы и оболочки": "Themes & shells",
+"Плагины и каталог": "Plugins & catalog",
+"Оболочка «{0}» · Ctrl+K, Ctrl+, или трей — настройки и смена интерфейса": "Shell \"{0}\" · Ctrl+K, Ctrl+, or tray — settings & interface switcher",
+"Отключить оболочку": "Disable shell",
+"Включить оболочку": "Use as shell",
+"Вернуть стандартный интерфейс?": "Restore default interface?",
+"Лаунчер отключит активную оболочку и вернёт стандартную тему. Установленные темы и плагины не удаляются.": "The launcher will disable the active custom shell and restore the default theme. Installed themes and plugins are kept."
 };
 window.LANE_PLURALS = {"файл|файла|файлов":{"one":"file","other":"files"},"мод|мода|модов":{"one":"mod","other":"mods"},"ресурспак|ресурспака|ресурспаков":{"one":"resource pack","other":"resource packs"},"шейдер|шейдера|шейдеров":{"one":"shader","other":"shaders"},"датапак|датапака|датапаков":{"one":"datapack","other":"datapacks"},"мир|мира|миров":{"one":"world","other":"worlds"},"сборка|сборки|сборок":{"one":"instance","other":"instances"},"скриншот|скриншота|скриншотов":{"one":"screenshot","other":"screenshots"},"копия|копии|копий":{"one":"backup","other":"backups"},"сервер|сервера|серверов":{"one":"server","other":"servers"}};

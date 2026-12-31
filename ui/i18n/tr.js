@@ -1523,6 +1523,21 @@ window.LANE_DICT = {
 "Показывать в Discord, что открыт лаунчер, даже когда игра не запущена.": "Oyun çalışmıyorken bile başlatıcının açık olduğunu Discord'da gösterir.",
 "Скрывать адрес сервера": "Sunucu adresini gizle",
 "При быстром входе показывать «Мультиплеер» вместо адреса сервера.": "Hızlı katılımda sunucu adresi yerine \"Çok Oyunculu\" gösterir.",
-"Переименовать": "Yeniden adlandır"
+"Переименовать": "Yeniden adlandır",
+"Полная оболочка": "Özel arayüz",
+"Заменяет весь интерфейс и взаимодействие лаунчера на свой экран. Всегда можно выйти через Ctrl+K, Ctrl+, или меню в трее.": "Başlatıcının tüm arayüzünü ve etkileşimini kendi ekranıyla değiştirir. Her zaman Ctrl+K, Ctrl+, veya sistem tepsisinden çıkabilirsiniz.",
+"Оболочка не отвечает": "Özel arayüz yanıt vermiyor",
+"Сбросить на стандартный Lane": "Varsayılan Lane'e sıfırla",
+"Вернуться в оболочку": "Özel arayüze dön",
+"Сбросить интерфейс": "Arayüzü sıfırla",
+"Системное меню": "Sistem menüsü",
+"Оболочка": "Arayüz",
+"Темы и оболочки": "Temalar ve arayüzler",
+"Плагины и каталог": "Eklentiler ve katalog",
+"Оболочка «{0}» · Ctrl+K, Ctrl+, или трей — настройки и смена интерфейса": "\"{0}\" arayüzü · Ctrl+K, Ctrl+, veya tepsi — ayarlar ve arayüz değiştirme",
+"Отключить оболочку": "Arayüzü kapat",
+"Включить оболочку": "Arayüzü etkinleştir",
+"Вернуть стандартный интерфейс?": "Varsayılan arayüze dönülsün mü?",
+"Лаунчер отключит активную оболочку и вернёт стандартную тему. Установленные темы и плагины не удаляются.": "Başlatıcı etkin özel arayüzü kapatıp varsayılan temaya dönecektir. Yüklü temalar ve eklentiler silinmez."
 };
 window.LANE_PLURALS = {"файл|файла|файлов":{"one":"dosya","other":"dosya"},"мод|мода|модов":{"one":"mod","other":"mod"},"ресурспак|ресурспака|ресурспаков":{"one":"kaynak paketi","other":"kaynak paketi"},"шейдер|шейдера|шейдеров":{"one":"shader","other":"shader"},"датапак|датапака|датапаков":{"one":"veri paketi","other":"veri paketi"},"мир|мира|миров":{"one":"dünya","other":"dünya"},"сборка|сборки|сборок":{"one":"profil","other":"profil"},"скриншот|скриншота|скриншотов":{"one":"ekran görüntüsü","other":"ekran görüntüsü"},"копия|копии|копий":{"one":"yedek","other":"yedek"},"сервер|сервера|серверов":{"one":"sunucu","other":"sunucu"}};

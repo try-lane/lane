@@ -1075,9 +1075,13 @@ fn addon_protocol(
     let Some((id, rel)) = path.split_once('/') else {
         return empty_response(404);
     };
-    if core.addon_caller(id).is_none() {
+    let Some(caller) = core.addon_caller(id) else {
         return empty_response(403);
-    }
+    };
+    let is_shell = matches!(
+        &caller,
+        Caller::Addon { granted, .. } if granted.contains(&lane_core::Permission::UiShell)
+    );
     let bytes = if rel == "lane-sdk.js" {
         ADDON_SDK.as_bytes().to_vec()
     } else if rel == "lane-kit.css" {
@@ -1094,24 +1098,39 @@ fn addon_protocol(
     let ext = rel.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
     let mime = match ext.as_str() {
         "html" => "text/html; charset=utf-8",
-        "js" => "text/javascript; charset=utf-8",
+        "js" | "mjs" => "text/javascript; charset=utf-8",
         "css" => "text/css; charset=utf-8",
         "json" => "application/json",
         "png" => "image/png",
         "jpg" | "jpeg" => "image/jpeg",
         "webp" => "image/webp",
+        "gif" => "image/gif",
         "svg" => "image/svg+xml",
         "woff2" => "font/woff2",
         "woff" => "font/woff",
+        "ttf" => "font/ttf",
+        "otf" => "font/otf",
+        "mp3" => "audio/mpeg",
+        "ogg" => "audio/ogg",
+        "wav" => "audio/wav",
         _ => return empty_response(403),
     };
     let own = format!("addon://localhost/{id}/ http://addon.localhost/{id}/");
     let csp = if ext == "html" {
-        format!(
-            "default-src 'none'; script-src {own}; style-src {own} 'unsafe-inline'; \
-             img-src {own} data:; font-src {own}; connect-src 'none'; form-action 'none'; \
-             base-uri 'none'; frame-ancestors tauri://localhost http://tauri.localhost"
-        )
+        if is_shell {
+            format!(
+                "default-src 'none'; script-src {own}; style-src {own} 'unsafe-inline'; \
+                 img-src {own} data: art://localhost http://art.localhost rimg://localhost http://rimg.localhost; \
+                 font-src {own} data:; media-src {own}; connect-src 'none'; form-action 'none'; \
+                 base-uri 'none'; frame-ancestors tauri://localhost http://tauri.localhost"
+            )
+        } else {
+            format!(
+                "default-src 'none'; script-src {own}; style-src {own} 'unsafe-inline'; \
+                 img-src {own} data:; font-src {own}; media-src {own}; connect-src 'none'; form-action 'none'; \
+                 base-uri 'none'; frame-ancestors tauri://localhost http://tauri.localhost"
+            )
+        }
     } else {
         "default-src 'none'; style-src 'unsafe-inline'; img-src data:".to_owned()
     };
@@ -1444,10 +1463,25 @@ fn set_ui_strings(app: tauri::AppHandle, strings: std::collections::HashMap<Stri
 fn tray_menu<R: tauri::Runtime, M: Manager<R>>(app: &M) -> tauri::Result<tauri::menu::Menu<R>> {
     use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
     let open = MenuItem::with_id(app, "open", tr("Открыть"), true, None::<&str>)?;
+    let settings = MenuItem::with_id(app, "settings", tr("Настройки"), true, None::<&str>)?;
+    let themes = MenuItem::with_id(app, "themes", tr("Темы и оболочки"), true, None::<&str>)?;
+    let reset_ui = MenuItem::with_id(
+        app,
+        "reset_ui",
+        tr("Сбросить интерфейс"),
+        true,
+        None::<&str>,
+    )?;
+    let sep1 = PredefinedMenuItem::separator(app)?;
     let safe = MenuItem::with_id(app, "safe", tr("Безопасные настройки"), true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", tr("Выход"), true, None::<&str>)?;
-    let sep = PredefinedMenuItem::separator(app)?;
-    Menu::with_items(app, &[&open, &safe, &sep, &quit])
+    let sep2 = PredefinedMenuItem::separator(app)?;
+    Menu::with_items(
+        app,
+        &[
+            &open, &settings, &themes, &reset_ui, &sep1, &safe, &sep2, &quit,
+        ],
+    )
 }
 
 fn tray(app: &tauri::App) -> tauri::Result<()> {
@@ -1459,6 +1493,27 @@ fn tray(app: &tauri::App) -> tauri::Result<()> {
         .show_menu_on_left_click(false)
         .on_menu_event(|app, e| match e.id.as_ref() {
             "open" => show_main(app),
+            "settings" => {
+                show_main(app);
+                let _ = app.emit("lane:escape", "settings");
+            }
+            "themes" => {
+                show_main(app);
+                let _ = app.emit("lane:escape", "themes");
+            }
+            "reset_ui" => {
+                show_main(app);
+                if let Some(state) = app.try_state::<AppCore>() {
+                    let core = Arc::clone(&state.0);
+                    let handle = app.clone();
+                    tauri::async_runtime::spawn(async move {
+                        let _ = core
+                            .dispatch(&Caller::BuiltinUi, "safe.restore_theme", Value::Null)
+                            .await;
+                        let _ = handle.emit("lane:escape", "reset");
+                    });
+                }
+            }
             "safe" => restart_safe(app),
             "quit" => app.exit(0),
             _ => {}

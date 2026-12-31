@@ -1523,6 +1523,21 @@ window.LANE_DICT = {
 "Показывать в Discord, что открыт лаунчер, даже когда игра не запущена.": "Zeigt in Discord an, dass der Launcher geöffnet ist, auch wenn kein Spiel läuft.",
 "Скрывать адрес сервера": "Serveradresse verbergen",
 "При быстром входе показывать «Мультиплеер» вместо адреса сервера.": "Zeigt beim Schnellbeitritt „Mehrspieler“ statt der Serveradresse an.",
-"Переименовать": "Umbenennen"
+"Переименовать": "Umbenennen",
+"Полная оболочка": "Benutzerdefinierte Oberfläche",
+"Заменяет весь интерфейс и взаимодействие лаунчера на свой экран. Всегда можно выйти через Ctrl+K, Ctrl+, или меню в трее.": "Ersetzt die gesamte Launcher-Oberfläche und Interaktion durch einen eigenen Bildschirm. Über Strg+K, Strg+, oder das Tray-Menü jederzeit verlassbar.",
+"Оболочка не отвечает": "Oberfläche reagiert nicht",
+"Сбросить на стандартный Lane": "Auf Standard-Lane zurücksetzen",
+"Вернуться в оболочку": "Zur Oberfläche zurückkehren",
+"Сбросить интерфейс": "Oberfläche zurücksetzen",
+"Системное меню": "Systemmenü",
+"Оболочка": "Oberfläche",
+"Темы и оболочки": "Themes & Oberflächen",
+"Плагины и каталог": "Plugins & Katalog",
+"Оболочка «{0}» · Ctrl+K, Ctrl+, или трей — настройки и смена интерфейса": "Oberfläche „{0}“ · Strg+K, Strg+, oder Tray — Einstellungen & Wechsel",
+"Отключить оболочку": "Oberfläche deaktivieren",
+"Включить оболочку": "Als Oberfläche nutzen",
+"Вернуть стандартный интерфейс?": "Standardoberfläche wiederherstellen?",
+"Лаунчер отключит активную оболочку и вернёт стандартную тему. Установленные темы и плагины не удаляются.": "Der Launcher deaktiviert die aktive Oberfläche und stellt das Standard-Theme wieder her. Installierte Themes und Plugins bleiben erhalten."
 };
 window.LANE_PLURALS = {"файл|файла|файлов":{"one":"Datei","other":"Dateien"},"мод|мода|модов":{"one":"Mod","other":"Mods"},"ресурспак|ресурспака|ресурспаков":{"one":"Ressourcenpaket","other":"Ressourcenpakete"},"шейдер|шейдера|шейдеров":{"one":"Shader","other":"Shader"},"датапак|датапака|датапаков":{"one":"Datenpaket","other":"Datenpakete"},"мир|мира|миров":{"one":"Welt","other":"Welten"},"сборка|сборки|сборок":{"one":"Instanz","other":"Instanzen"},"скриншот|скриншота|скриншотов":{"one":"Screenshot","other":"Screenshots"},"копия|копии|копий":{"one":"Sicherung","other":"Sicherungen"},"сервер|сервера|серверов":{"one":"Server","other":"Server"}};

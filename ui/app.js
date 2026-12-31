@@ -1208,18 +1208,17 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Ctrl+Alt+Shift+T: back to the default theme, from anywhere. A theme can hide every button, so this
-// is the way out that does not depend on the themed UI (the tray and safe mode are the others).
+// Ctrl+Alt+Shift+T: back to default Lane (clears custom shell + resets theme), from anywhere.
 document.addEventListener('keydown', async (e) => {
   if (!(e.ctrlKey && e.altKey && e.shiftKey && e.code === 'KeyT')) return;
   e.preventDefault();
   const ok = await invoke('confirm_action', {
-    title: _t("Вернуть стандартную тему?"),
-    text: _t("Лаунчер перезапустит окно со стандартной темой. Установленные темы не удаляются."),
+    title: _t("Вернуть стандартный интерфейс?"),
+    text: _t("Лаунчер отключит активную оболочку и вернёт стандартную тему. Установленные темы и плагины не удаляются."),
     ok: _t("Вернуть"),
   }).catch(() => false);
   if (!ok) return;
-  await call('themes.set', { theme: 'default' }).catch((err) => toast(String(err), { error: true }));
+  await call('safe.restore_theme').catch((err) => toast(String(err), { error: true }));
   location.hash = ''; location.reload();
 });
 

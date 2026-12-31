@@ -1,5 +1,5 @@
-//! Plugin catalogs. The official one lives in `plugins/catalog.json` of the
-//! `try-lane/lane` repository; every entry names a signed `.zip` and its SHA-256.
+//! Plugin, theme, and custom-shell catalogs. The official one lives in `catalog.json` of
+//! the `try-lane/catalog` repository; every entry names a signed `.zip` / `.lanetheme` and its SHA-256.
 //! Anyone can publish another: a `lane-catalog.json` (or `lane-plugins.json`) in any repository (or any https URL)
 //! with the same entries, and a player adds that source once, after which its plugins show up
 //! in the same catalog (see «Plugin sources» in docs/ADDONS.md). Nothing from a source is trusted
@@ -22,9 +22,9 @@ use sha2::{Digest, Sha256};
 use crate::{addons, Core, CoreError};
 
 pub const CATALOG_URL: &str =
-    "https://raw.githubusercontent.com/try-lane/lane/main/plugins/catalog.json";
-const API: &str = "https://api.github.com/repos/try-lane/lane";
-const ISSUES: &str = "https://github.com/try-lane/lane/issues/";
+    "https://raw.githubusercontent.com/try-lane/catalog/main/catalog.json";
+const API: &str = "https://api.github.com/repos/try-lane/catalog";
+const ISSUES: &str = "https://github.com/try-lane/catalog/issues/";
 const CACHE: &str = "addons-catalog.json";
 const TTL: u64 = 600;
 const MAX_ZIP: usize = 64 << 20;
@@ -42,6 +42,9 @@ pub struct Entry {
     pub hue: Option<u16>,
     #[serde(default)]
     pub permissions: Vec<String>,
+    /// Optional entry kind: `"plugin"` (default) or `"shell"` (full custom interface).
+    #[serde(default)]
+    pub kind: String,
     pub url: String,
     pub sha256: String,
     #[serde(default)]
@@ -1058,12 +1061,15 @@ mod tests {
         let list = vec![e("mclogs"), e("mclogs"), bad, e("addons")];
         let issues = json!([{ "number": 3, "reactions": { "+1": 4, "heart": 2, "laugh": 9 } }]);
         let rel = json!({ "assets": [{ "name": "mclogs.zip", "download_count": 17,
-            "browser_download_url": "https://github.com/try-lane/lane/releases/download/plugins/mclogs.zip" }] });
+            "browser_download_url": "https://github.com/try-lane/catalog/releases/download/plugins/mclogs.zip" }] });
         let out = merge(list, Some(&issues), Some(&rel), &[]);
         assert_eq!(out.len(), 1);
         assert_eq!((out[0].likes, out[0].downloads), (6, 17));
         assert!(out[0].url.contains("/releases/download/"));
-        assert_eq!(out[0].like_url, "https://github.com/try-lane/lane/issues/3");
+        assert_eq!(
+            out[0].like_url,
+            "https://github.com/try-lane/catalog/issues/3"
+        );
         // GitHub unreachable: last known numbers stay.
         let again = merge(vec![e("mclogs")], None, None, &out);
         assert_eq!((again[0].likes, again[0].downloads), (6, 17));
@@ -1071,18 +1077,23 @@ mod tests {
 }
 #[cfg(test)]
 mod official {
-    /// Every plugin in `plugins/` of the code repository loads as an addon.
+    /// Every starter template in `docs/addons/` loads cleanly as an addon.
     #[test]
-    fn official_plugins_load() {
-        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins");
-        let d = std::env::temp_dir().join(format!("fl-off-{}", uuid::Uuid::new_v4()));
+    fn docs_addons_load() {
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/addons");
+        let d = std::env::temp_dir().join(format!("lane-docs-addons-{}", uuid::Uuid::new_v4()));
         let mut n = 0;
         for e in std::fs::read_dir(&src).unwrap().flatten() {
+            if !e.path().is_dir() {
+                continue;
+            }
             let id = e.file_name().to_string_lossy().into_owned();
             let to = crate::addons::dir(&d).join(&id);
             std::fs::create_dir_all(&to).unwrap();
             for f in std::fs::read_dir(e.path()).unwrap().flatten() {
-                std::fs::copy(f.path(), to.join(f.file_name())).unwrap();
+                if f.path().is_file() {
+                    std::fs::copy(f.path(), to.join(f.file_name())).unwrap();
+                }
             }
             crate::addons::load(&d, &id).unwrap_or_else(|err| panic!("{id}: {err}"));
             n += 1;

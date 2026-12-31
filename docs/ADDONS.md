@@ -32,8 +32,8 @@ two ways: add the repository once as a **source** and install from the catalog
 (action `addons.install { path }`). Nothing in the launcher has to change for a new plugin, and nobody has to approve it first.
 
 - `addon.json` sits at the top of the archive or inside one top folder.
-- Only plugin files are accepted: `html js css json png jpg jpeg webp svg woff2
-  woff md txt`, names `A-Z a-z 0-9 - _ .`, no symlinks, at most 1024 files and
+- Only plugin files are accepted: `html js mjs css json png jpg jpeg webp gif svg woff2
+  woff ttf otf mp3 ogg wav md txt`, names `A-Z a-z 0-9 - _ .`, no symlinks, at most 1024 files and
   64 MB.
 - A plugin with the same id is replaced only if the new one loads; otherwise
   the installed copy stays. Approved permissions are kept, new ones are asked
@@ -85,12 +85,14 @@ follow the theme; the template test fails on any other. Checked by
 | `panels` | up to 4 inline panels in `instance.overview`, `instance.tab` (native tab on the instance screen), or `home.panel` (Home screen widget); needs `ui_pages` |
 | `settings` | up to 24 declarative settings (`toggle`, `text`, `number`, `select`) rendered natively inside Plugin Details; readable by the plugin via `lane.settings.get()` / `lane.settings.onChange(cb)` without extra permissions |
 | `launch_overlay` | HTML file shown full-window while the game starts; needs `ui_overlay` |
+| `shell` | Full-window Custom Shell HTML file replacing 100% of the launcher UI with zero built-in CSS; needs `ui_shell` (see [CREATORS.md](CREATORS.md)) |
 
 ## Native UI Kit, Settings & Runtime
 
 - **Native UI kit (`lane-kit.css`)**: include `<link rel="stylesheet" href="lane-kit.css">` next to `<script src="lane-sdk.js"></script>` to get launcher-matched buttons (`.lane-btn`, `.lane-btn-primary`, `.lane-btn-ghost`), inputs (`.lane-field`, `.lane-select`), cards (`.lane-card`), lists (`.lane-list`, `.lane-item`), and badges (`.lane-badge`) backed solely by the 12 forwarded theme tokens.
 - **Declarative settings**: declare `settings` in `addon.json` and read them with `await lane.settings.get()` or subscribe with `lane.settings.onChange((vals) => …)`. Values are validated and persisted by the core (`addons.settings.set` is `Internal` so only the user edits them).
-- **Native UI helpers**: `await lane.ui.confirm(title, text, ok)`, `await lane.ui.prompt(title, { text, placeholder, value, ok })`, and `lane.ui.navigate(view, instance?)` (allowlisted views only).
+- **Native UI helpers**: `await lane.ui.confirm(title, text, ok)`, `await lane.ui.prompt(title, { text, placeholder, value, ok })`, `lane.ui.navigate(view, instance?)`, `lane.ui.openNative(view, { pane?, instance? })` (delegates unbuilt screens in Custom Shells back to Lane with a 1-click return bar), and `lane.ui.openMenu()` (opens the isolated System Escape Overlay).
+- **Custom Shell window & media helpers**: `lane.window.minimize()`, `lane.window.toggleMaximize()`, `lane.window.close()`, `lane.window.startDragging()` (active `ui_shell` frames only), plus `lane.artUrl(instanceId, 'icon' | 'cover')` and `lane.rimgUrl(httpsUrl)`.
 - **Events**: `instance.changed` (requires `instances_read`), `account.changed` (requires `accounts_read`), and `settings.changed`.
 - **Unified catalog & release packer**: sources may publish either `lane-plugins.json` or a unified `lane-catalog.json` containing both `"plugins": [...]` and `"themes": [...]`. Pack & compute SHA-256 with `node scripts/pack-release.js <folder> --catalog lane-catalog.json` (see `docs/templates/publish-catalog.yml`).
 - **In-place uninstall**: users can remove a plugin and its storage directly from the plugin details dialog (`addons.uninstall { id, delete_data }`, `Internal` only).
@@ -102,7 +104,7 @@ follow the theme; the template test fails on any other. Checked by
 
 | Tier | Permissions |
 |------|-------------|
-| Интерфейс | `instances_read`, `accounts_read`, `ui_pages`, `ui_overlay`, `storage` |
+| Интерфейс | `instances_read`, `accounts_read`, `ui_pages`, `ui_overlay`, `ui_shell`, `storage` |
 | Функция | `instances_manage`, `instance_files`, `accounts_manage`, `network`, `game_launch` |
 | Расширенный | `accounts_provide` (sign-in through another service) |
 

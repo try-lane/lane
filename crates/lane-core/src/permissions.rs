@@ -18,6 +18,8 @@ pub enum Permission {
     UiPages,
     /// Click-through launch animation overlay, removed automatically.
     UiOverlay,
+    /// Full-window custom launcher interface (isolated sandboxed shell, zero built-in CSS).
+    UiShell,
     /// Scoped per-plugin key/value storage inside the launcher data directory.
     Storage,
     /// Read and write non-executable files inside instance directories.
@@ -59,7 +61,9 @@ impl Permission {
         use Permission::*;
         match self {
             Public => Tier::Theme,
-            AccountsRead | InstancesRead | UiPages | UiOverlay | Storage => Tier::Interface,
+            AccountsRead | InstancesRead | UiPages | UiOverlay | UiShell | Storage => {
+                Tier::Interface
+            }
             AccountsManage | InstancesManage | InstanceFiles | Network | GameLaunch
             | RichPresence => Tier::Function,
             AccountsProvide | Process | Internal => Tier::Extended,

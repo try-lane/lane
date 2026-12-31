@@ -15,6 +15,7 @@
     accounts_read: [_t("Видеть аккаунты"), _t("Имена аккаунтов. Токены входа плагинам недоступны.")],
     ui_pages: [_t("Свой интерфейс"), _t("Добавляет свои кнопки, пункты меню и блоки в лаунчер.")],
     ui_overlay: [_t("Анимация запуска"), _t("Показывает анимацию поверх окна, пока запускается игра. Клики проходят сквозь неё, Esc убирает.")],
+    ui_shell: [_t("Полная оболочка"), _t("Заменяет весь интерфейс и взаимодействие лаунчера на свой экран. Всегда можно выйти через Ctrl+K, Ctrl+, или меню в трее.")],
     storage: [_t("Своё хранилище"), _t("Хранит свои настройки внутри лаунчера (до 1 МБ). Другие плагины их не видят.")],
     instances_manage: [_t("Изменять сборки"), _t("Менять настройки сборок, включать, выключать и удалять моды."), true],
     instance_files: [_t("Изменять файлы сборок"), _t("Читать и менять конфиги, настройки и данные миров внутри папок сборок. Моды, программы и файлы вне сборок ему недоступны."), true],
@@ -86,7 +87,7 @@
 
   // ---------- Frames in data-slot places: diff per addon so unchanged plugins stay alive ----------
   const devRev = (id) => dev.find((s) => s.id === id)?.rev || 0;
-  const addonSig = (a) => `${a.version || ''}|${a.entry || ''}|${devRev(a.id)}|${(a.permissions || []).filter((p) => p.granted).map((p) => p.id).join(',')}`;
+  const addonSig = (a) => `${a.version || ''}|${a.entry || ''}|${a.shell || ''}|${devRev(a.id)}|${(a.permissions || []).filter((p) => p.granted).map((p) => p.id).join(',')}`;
   function makeFrame(a, file, ctx, cls = '') {
     const f = frame(a, file, ctx, cls);
     f.dataset.sig = addonSig(a);
@@ -127,6 +128,7 @@
     }
     rail();
     contrib();
+    mountShell();
     if (cur && view === 'addon') {
       const [id, pid] = cur.split('/');
       if (!openPage(id, pid)) { cur = null; window.show?.('home'); }
@@ -189,6 +191,247 @@
     if (tab === 'catalog') loadCat(false);
     setTimeout(() => boxes.forEach((b) => b.classList.remove('is-enter')), 900);
   }
+
+  // ---------- Full-window Custom Shell (`ui_shell`) & Un-breakable Shadow DOM Escape Layer ----------
+  let shellFrame = null;
+  let shellAddon = null;
+  let shellDelegated = false;
+  let shellWatchdog = 0;
+  let shellHintTimer = 0;
+  let escRoot = null;
+  let escOpen = false;
+
+  function ensureEscapeLayer() {
+    if (escRoot || !document.documentElement) return escRoot;
+    const host = document.createElement('div');
+    host.id = 'lane-sys-escape';
+    host.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483647;';
+    document.documentElement.append(host);
+    escRoot = host.attachShadow({ mode: 'closed' });
+    const style = document.createElement('style');
+    style.textContent = `
+      :host { all: initial; font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: #f4f4f5; }
+      * { box-sizing: border-box; }
+      .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .72); display: grid; place-items: center; pointer-events: auto; }
+      .scrim[hidden] { display: none !important; }
+      .panel { width: min(400px, calc(100vw - 32px)); background: #0c0c0e; border: 1px solid #27272a; border-radius: 12px; padding: 16px; display: grid; gap: 10px; box-shadow: 0 24px 64px rgba(0,0,0,.75); }
+      .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid #222226; }
+      .title { font-size: 14px; font-weight: 600; color: #fff; }
+      .sub { font-size: 11px; color: #a1a1aa; }
+      .kbd { font: 11px/1 ui-monospace, Consolas, monospace; padding: 4px 7px; border-radius: 5px; background: #18181b; border: 1px solid #27272a; color: #a1a1aa; }
+      .list { display: grid; gap: 6px; }
+      .btn { appearance: none; border: 1px solid #27272a; background: #141417; color: #f4f4f5; font: 500 13px/1.2 "Inter", "Segoe UI", system-ui, sans-serif; padding: 10px 12px; border-radius: 8px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+      .btn:hover { background: #1e1e23; border-color: #3f3f46; }
+      .btn.primary { background: #f4f4f5; color: #09090b; border-color: #f4f4f5; font-weight: 600; }
+      .btn.primary:hover { background: #ffffff; }
+      .btn.danger { color: #fca5a5; border-color: #451a1a; background: #1c1012; }
+      .btn.danger:hover { background: #2c1417; border-color: #7f1d1d; }
+      .pill { position: fixed; right: 14px; bottom: 14px; pointer-events: auto; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #0c0c0e; border: 1px solid #3f3f46; color: #f4f4f5; font: 500 12px/1.2 "Inter", "Segoe UI", system-ui, sans-serif; box-shadow: 0 12px 32px rgba(0,0,0,.6); }
+      .pill[hidden] { display: none !important; }
+      .pill button { appearance: none; border: 0; background: #f4f4f5; color: #09090b; font: 600 12px/1 "Inter", "Segoe UI", system-ui, sans-serif; padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+      .pill button:hover { background: #ffffff; }
+      .pill button.ghost { background: transparent; color: #a1a1aa; border: 1px solid #27272a; }
+      .pill button.ghost:hover { color: #fff; border-color: #52525b; }
+      .hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); pointer-events: none; padding: 8px 14px; border-radius: 999px; background: rgba(12, 12, 14, .92); border: 1px solid #27272a; color: #d4d4d8; font: 500 12px/1.2 "Inter", "Segoe UI", system-ui, sans-serif; }
+      .hint[hidden] { display: none !important; }
+    `;
+    const scrim = document.createElement('div');
+    scrim.className = 'scrim';
+    scrim.hidden = true;
+    scrim.addEventListener('click', (e) => { if (e.target === scrim) closeEscapeMenu(); });
+    const panel = document.createElement('div');
+    panel.className = 'panel';
+    panel.innerHTML = `
+      <div class="head">
+        <div><div class="title"></div><div class="sub"></div></div>
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="list"></div>
+    `;
+    scrim.append(panel);
+
+    const pill = document.createElement('div');
+    pill.className = 'pill';
+    pill.hidden = true;
+
+    const hint = document.createElement('div');
+    hint.className = 'hint';
+    hint.hidden = true;
+
+    escRoot.append(style, scrim, pill, hint);
+    return escRoot;
+  }
+
+  function showShellHint(text) {
+    const r = ensureEscapeLayer();
+    if (!r) return;
+    const el = r.querySelector('.hint');
+    if (!el) return;
+    clearTimeout(shellHintTimer);
+    el.textContent = text;
+    el.hidden = false;
+    shellHintTimer = setTimeout(() => { el.hidden = true; }, 3800);
+  }
+
+  function syncReturnPill(stuck = false) {
+    const r = ensureEscapeLayer();
+    if (!r) return;
+    const pill = r.querySelector('.pill');
+    if (!pill) return;
+    pill.replaceChildren();
+    if (stuck && shellAddon) {
+      const lbl = document.createElement('span');
+      lbl.textContent = _t("Оболочка не отвечает");
+      const rst = document.createElement('button');
+      rst.type = 'button';
+      rst.textContent = _t("Сбросить на стандартный Lane");
+      rst.onclick = () => resetInterface();
+      pill.append(lbl, rst);
+      pill.hidden = false;
+      return;
+    }
+    if (shellAddon && shellDelegated) {
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.textContent = `← ${_t("Вернуться в оболочку")}`;
+      back.onclick = () => returnToShell();
+      const menu = document.createElement('button');
+      menu.type = 'button';
+      menu.className = 'ghost';
+      menu.textContent = _t("Сбросить интерфейс");
+      menu.onclick = () => resetInterface();
+      pill.append(back, menu);
+      pill.hidden = false;
+      return;
+    }
+    pill.hidden = true;
+  }
+
+  function returnToShell() {
+    shellDelegated = false;
+    closeEscapeMenu();
+    if (shellFrame) {
+      shellFrame.hidden = false;
+      try { shellFrame.contentWindow?.focus(); } catch { /* ignore */ }
+    }
+    syncReturnPill(false);
+  }
+
+  function openNativeFromShell(targetView = 'settings', opts = {}) {
+    closeEscapeMenu();
+    if (shellFrame) {
+      shellDelegated = true;
+      shellFrame.hidden = true;
+      syncReturnPill(false);
+    }
+    const v = String(targetView || 'settings');
+    if (v === 'themes') {
+      if (window.FSettings?.open) window.FSettings.open('look');
+      else window.show?.('settings');
+    } else if (v === 'settings' && opts?.pane && window.FSettings?.open) {
+      window.FSettings.open(String(opts.pane));
+    } else if (v === 'instance' && opts?.instance && typeof window.openInstance === 'function') {
+      window.openInstance(String(opts.instance));
+    } else if (SAFE_VIEWS.has(v)) {
+      window.show?.(v);
+    } else {
+      window.show?.('settings');
+    }
+  }
+
+  async function resetInterface() {
+    closeEscapeMenu();
+    shellDelegated = false;
+    clearTimeout(shellWatchdog);
+    shellFrame?.remove();
+    shellFrame = null;
+    shellAddon = null;
+    syncReturnPill(false);
+    try { await call('safe.restore_theme'); } catch { /* best effort */ }
+    try { list = (await call('addons.list')) || list; } catch { /* ignore */ }
+    render();
+    mount();
+    if (document.documentElement.dataset.themeId && document.documentElement.dataset.themeId !== 'default') {
+      location.hash = '';
+      location.reload();
+    }
+  }
+
+  function openEscapeMenu() {
+    const r = ensureEscapeLayer();
+    if (!r) return;
+    escOpen = true;
+    const scrim = r.querySelector('.scrim');
+    r.querySelector('.title').textContent = `Lane · ${_t("Системное меню")}`;
+    r.querySelector('.sub').textContent = shellAddon ? `${_t("Оболочка")}: ${shellAddon.name}` : '';
+    const box = r.querySelector('.list');
+    const mk = (label, cls, fn) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `btn ${cls}`.trim();
+      b.textContent = label;
+      b.onclick = fn;
+      return b;
+    };
+    const items = [];
+    if (shellAddon) items.push(mk(_t("Вернуться в оболочку"), 'primary', () => returnToShell()));
+    items.push(
+      mk(_t("Настройки"), '', () => openNativeFromShell('settings')),
+      mk(_t("Темы и оболочки"), '', () => openNativeFromShell('themes')),
+      mk(_t("Плагины и каталог"), '', () => openNativeFromShell('plugins')),
+      mk(_t("Аккаунты"), '', () => openNativeFromShell('accounts')),
+      mk(_t("Сбросить на стандартный Lane"), 'danger', () => resetInterface()),
+    );
+    box.replaceChildren(...items);
+    scrim.hidden = false;
+  }
+
+  function closeEscapeMenu() {
+    escOpen = false;
+    const scrim = escRoot?.querySelector('.scrim');
+    if (scrim) scrim.hidden = true;
+  }
+
+  function mountShell() {
+    const wanted = list.find((a) => active(a) && a.active_shell && a.shell);
+    if (!wanted) {
+      clearTimeout(shellWatchdog);
+      if (shellFrame) { shellFrame.remove(); shellFrame = null; }
+      shellAddon = null;
+      shellDelegated = false;
+      syncReturnPill(false);
+      return;
+    }
+    const sig = addonSig(wanted);
+    if (shellFrame && shellAddon?.id === wanted.id && shellFrame.dataset.sig === sig) {
+      return;
+    }
+    clearTimeout(shellWatchdog);
+    shellFrame?.remove();
+    shellAddon = wanted;
+    shellDelegated = false;
+    const f = makeFrame(wanted, wanted.shell, { kind: 'shell' }, 'addon-shell-frame');
+    f.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:9000;background:#000;';
+    document.body.append(f);
+    shellFrame = f;
+    showShellHint(_t("Оболочка «{0}» · Ctrl+K, Ctrl+, или трей — настройки и смена интерфейса", [wanted.name || wanted.id]));
+    shellWatchdog = setTimeout(() => {
+      if (shellFrame === f && !f._shellReady) syncReturnPill(true);
+    }, 4500);
+  }
+
+  // Host-level escape hotkeys (when focus is outside the shell iframe, or in any CSS theme).
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && escOpen) { e.preventDefault(); closeEscapeMenu(); return; }
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && !e.altKey && !e.shiftKey && e.code === 'Comma') {
+      e.preventDefault();
+      openNativeFromShell('settings');
+    } else if (shellAddon && !shellDelegated && mod && !e.altKey && !e.shiftKey && e.code === 'KeyK') {
+      e.preventDefault();
+      escOpen ? closeEscapeMenu() : openEscapeMenu();
+    }
+  }, true);
 
   // ---------- Launch overlay (`ui_overlay`): full window, click-through ----------
   let overlay = null;
@@ -428,8 +671,8 @@
     if (name === 'game.launched' && overlay) { clearTimeout(overlayTimer); overlayTimer = setTimeout(overlayOff, 6000); }
     const needAccount = name === 'account.changed';
     const ok = new Set(list.filter((a) => active(a) && (needAccount
-      ? has(a, 'accounts_read')
-      : (has(a, 'instances_read') || has(a, 'ui_overlay')))).map((a) => a.id));
+      ? (has(a, 'accounts_read') || (a.active_shell && has(a, 'ui_shell')))
+      : (has(a, 'instances_read') || has(a, 'ui_overlay') || (a.active_shell && has(a, 'ui_shell'))))).map((a) => a.id));
     document.querySelectorAll('iframe.addon-frame').forEach((f) => {
       if (ok.has(f.dataset.addon)) f.contentWindow?.postMessage({ lane: 1, type: 'event', name, data }, '*');
     });
@@ -471,6 +714,31 @@
       toast(`${f.title}: ${String(m.text).slice(0, 200)}`);
     } else if (m.type === 'overlay-done') {
       if (f === overlay) overlayOff();
+    } else if (m.type === 'shell-ready') {
+      if (f === shellFrame) {
+        f._shellReady = true;
+        clearTimeout(shellWatchdog);
+        syncReturnPill(false);
+      }
+    } else if (m.type === 'escape-hotkey') {
+      if (m.action === 'settings') openNativeFromShell('settings');
+      else if (m.action === 'reset') resetInterface();
+      else if (shellAddon && !shellDelegated) (escOpen ? closeEscapeMenu() : openEscapeMenu());
+      else window.FPalette?.open?.();
+    } else if (m.type === 'ui-open-native') {
+      openNativeFromShell(m.view, { pane: m.pane, instance: m.instance });
+    } else if (m.type === 'ui-open-menu') {
+      openEscapeMenu();
+    } else if (m.type === 'win-ctl') {
+      if (f === shellFrame && f.dataset.kind === 'shell') {
+        const w = window.__TAURI__?.window?.getCurrentWindow?.();
+        if (w) {
+          if (m.cmd === 'minimize') w.minimize().catch(() => {});
+          else if (m.cmd === 'toggleMaximize') w.toggleMaximize().catch(() => {});
+          else if (m.cmd === 'close') w.close().catch(() => {});
+          else if (m.cmd === 'startDragging') w.startDragging().catch(() => {});
+        }
+      }
     } else if (m.type === 'ui-confirm') {
       let ok = false;
       try {
@@ -613,7 +881,7 @@
       : [a.trust === 'community' ? '' : 'is-accent', TRUST[a.trust] || a.trust || ''];
     const t = h('span', `plg-flag ${cls}`.trim(), h('i'), txt);
     if (a.signature_error) t.title = _t("{0}. Файлы пакета изменены после подписи — он работает как «Сообщество».", [a.signature_error]);
-    return h('div', 'plg-flags', t, h('span', `plg-flag is-st-${st}`, h('i'), stText));
+    return h('div', 'plg-flags', t, a.wants_shell ? h('span', 'plg-flag is-accent', h('i'), _t("Оболочка")) : null, h('span', `plg-flag is-st-${st}`, h('i'), stText));
   }
   function permStat(a) {
     const ps = a.permissions || [];
@@ -666,7 +934,16 @@
       b.type = 'button';
       b.onclick = () => invoke('open_addons_folder').catch((e) => toast(String(e), { error: true }));
       foot.append(del, b);
-    } else foot.append(a.pending ? allowBtn(a) : toggle(a));
+    } else {
+      if (active(a) && a.shell) {
+        const sb = h('button', a.active_shell ? 'btn btn-ghost' : 'btn btn-primary',
+          h('span', 'lbl', a.active_shell ? _t("Отключить оболочку") : _t("Включить оболочку")));
+        sb.type = 'button';
+        sb.onclick = (ev) => { ev.stopPropagation(); act('addons.shell.set', { id: a.active_shell ? '' : a.id }); };
+        foot.append(sb);
+      }
+      foot.append(a.pending ? allowBtn(a) : toggle(a));
+    }
     c.append(foot);
     if (!a.error) {
       c.tabIndex = 0;
@@ -890,6 +1167,9 @@
     const c = h('article', `plg-card is-cat${have ? ' is-have' : ''}`);
     c.style.setProperty('--i', String(i));
     const fl = [h('span', 'plg-flag is-accent', h('i'), official ? TRUST.official : TRUST.community)];
+    if (e.kind === 'shell' || (Array.isArray(e.permissions) && e.permissions.includes('ui_shell'))) {
+      fl.push(h('span', 'plg-flag is-accent', h('i'), _t("Оболочка")));
+    }
     if (have) fl.push(upd ? h('span', 'plg-flag is-st-attn', h('i'), _t("Есть обновление")) : h('span', 'plg-flag is-st-on', h('i'), _t("Установлен")));
     const meta = [e.author, e.version && `v${e.version}`, !official && e.source].filter(Boolean).join(' · ');
     c.append(banner(e), h('div', 'plg-flags', ...fl),
@@ -1152,6 +1432,15 @@
       parts.push(h('div', 'plg-sec', h('h3', null, _t("Где работает")),
         h('div', 'plg-where', ...a.places.map((p) => h('span', 'plg-wchip', PLACE[p] || p)))));
     }
+    if (active(a) && a.shell) {
+      const sb = h('button', a.active_shell ? 'btn btn-ghost' : 'btn btn-primary',
+        h('span', 'lbl', a.active_shell ? _t("Отключить оболочку") : _t("Включить оболочку")));
+      sb.type = 'button';
+      sb.onclick = () => { window.FUI.closeDlg(); act('addons.shell.set', { id: a.active_shell ? '' : a.id }); };
+      parts.push(h('div', 'plg-sec', h('h3', null, _t("Полная оболочка")),
+        h('p', 'plg-src-hint', _t("Заменяет весь интерфейс и взаимодействие лаунчера на свой экран. Всегда можно выйти через Ctrl+K, Ctrl+, или меню в трее.")),
+        sb));
+    }
     if (active(a) && a.pages?.length) {
       parts.push(h('div', 'plg-sec', h('h3', null, _t("Вкладки")), h('div', 'plg-pages', ...a.pages.map((p) => {
         const b = h('button', 'btn', h('span', 'lbl', p.title));
@@ -1225,6 +1514,12 @@
       act('addons.uninstall', { id, delete_data: true });
     });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'hidden' && devMode) devPoll(true); });
+    window.__TAURI__?.event?.listen?.('lane:escape', (ev) => {
+      const what = String(ev?.payload || '');
+      if (what === 'settings') openNativeFromShell('settings');
+      else if (what === 'themes') openNativeFromShell('themes');
+      else if (what === 'reset') resetInterface();
+    })?.catch?.(() => {});
     document.querySelector('#addon-reload')?.addEventListener('click', () => { act('addons.list'); loadCat(true); checkUpdates(true); });
     document.querySelectorAll('#plg-tabs .plg-tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
     document.getElementById('dlg-addon-perms')?.addEventListener('submit', (e) => {
@@ -1250,5 +1545,5 @@
 
   // Theme switched live: tell running addons.
   const retheme = () => document.querySelectorAll('iframe.addon-frame').forEach((f) => f.contentWindow?.postMessage(themeMsg(), '*'));
-  window.FAddons = Object.freeze({ providerHints, reveal, setDev, start, mount, retheme, emit, shown, openPage, buttons, commands, instance });
+  window.FAddons = Object.freeze({ providerHints, reveal, setDev, start, mount, retheme, emit, shown, openPage, buttons, commands, instance, openEscapeMenu, resetInterface });
 })();

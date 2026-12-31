@@ -44,11 +44,14 @@ pub(super) fn register(r: &mut ActionRegistry) {
         let chosen = permissions.unwrap_or_else(|| asked.clone());
         let live_trust = addons::trust(&c.data_dir, &id);
         update_addons(&c, |st| {
-            let e = st.addons.entry(id).or_default();
+            let e = st.addons.entry(id.clone()).or_default();
             e.granted = asked.intersection(&chosen).copied().collect();
             e.declined = asked.difference(&chosen).copied().collect();
             e.approved_trust = Some(live_trust);
             e.enabled = true;
+            if st.active_shell == id && !e.granted.contains(&P::UiShell) {
+                st.active_shell.clear();
+            }
         })
         .await
     });
@@ -67,6 +70,9 @@ pub(super) fn register(r: &mut ActionRegistry) {
                 if let Some(e) = st.addons.get_mut(&id) {
                     e.enabled = enabled;
                 }
+                if !enabled && st.active_shell == id {
+                    st.active_shell.clear();
+                }
             })
             .await
         },
@@ -75,6 +81,9 @@ pub(super) fn register(r: &mut ActionRegistry) {
         let IdArg { id } = args(a)?;
         update_addons(&c, |st| {
             st.addons.remove(&id);
+            if st.active_shell == id {
+                st.active_shell.clear();
+            }
         })
         .await
     });
@@ -94,6 +103,9 @@ pub(super) fn register(r: &mut ActionRegistry) {
             .map_err(|e| CoreError::msg(e.to_string()))??;
         let mut st = c.addons_state()?.as_ref().clone();
         st.addons.remove(&id);
+        if st.active_shell == id {
+            st.active_shell.clear();
+        }
         c.save_addons_state(&st)?;
         let dir2 = c.data_dir.clone();
         let list = tokio::task::spawn_blocking(move || addons::list(&dir2, &st))
@@ -133,7 +145,76 @@ pub(super) fn register(r: &mut ActionRegistry) {
             .map_err(|e| CoreError::msg(e.to_string()))?;
         Ok(json!(list))
     });
-    // The official catalog (plugins/catalog.json in try-lane/lane) with live
+    // Full-window custom shell selection (empty = built-in Lane UI).
+    r.register("addons.shell.get", P::Internal, false, |c, _| async move {
+        if c.safe_mode {
+            return Ok(json!({ "active": "" }));
+        }
+        let st = c.addons_state()?;
+        let active = if st.active_shell.is_empty() {
+            String::new()
+        } else {
+            let ok = addons::load(&c.data_dir, &st.active_shell)
+                .ok()
+                .filter(|m| m.shell.is_some())
+                .and_then(|_| st.addons.get(&st.active_shell))
+                .is_some_and(|e| {
+                    e.enabled
+                        && e.granted.contains(&P::UiShell)
+                        && !addons::trust_downgraded(&c.data_dir, &st.active_shell, e)
+                });
+            if ok {
+                st.active_shell.clone()
+            } else {
+                String::new()
+            }
+        };
+        Ok(json!({ "active": active }))
+    });
+    r.register("addons.shell.set", P::Internal, false, |c, a| async move {
+        #[derive(Deserialize)]
+        struct A {
+            #[serde(default)]
+            id: String,
+        }
+        let A { id } = if a.is_null() {
+            A { id: String::new() }
+        } else {
+            args(a)?
+        };
+        let id = id.trim().to_owned();
+        if !id.is_empty() {
+            if c.safe_mode {
+                return Err(CoreError::msg("В безопасном режиме оболочки отключены"));
+            }
+            let m = addons::load(&c.data_dir, &id).map_err(CoreError::BadArgs)?;
+            if m.shell.is_none() {
+                return Err(CoreError::BadArgs(
+                    "Этот плагин не содержит оболочку интерфейса (поле shell)".into(),
+                ));
+            }
+            let st = c.addons_state()?;
+            let e = st
+                .addons
+                .get(&id)
+                .ok_or_else(|| CoreError::BadArgs("Сначала разрешите права оболочки".into()))?;
+            if !e.enabled || !e.granted.contains(&P::UiShell) {
+                return Err(CoreError::BadArgs(
+                    "Оболочка должна быть включена с правом ui_shell".into(),
+                ));
+            }
+            if addons::trust_downgraded(&c.data_dir, &id, e) {
+                return Err(CoreError::BadArgs(
+                    "Подпись пакета изменилась — подтвердите права заново".into(),
+                ));
+            }
+        }
+        update_addons(&c, |st| {
+            st.active_shell = id;
+        })
+        .await
+    });
+    // The official catalog (catalog.json in try-lane/catalog) with live
     // downloads and likes; `install_from` fetches a listed .zip and checks its SHA-256.
     r.register("addons.catalog", P::Internal, false, |c, a| async move {
         #[derive(Deserialize, Default)]

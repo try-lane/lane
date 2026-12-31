@@ -76,6 +76,15 @@ html[data-win-ctl="macos"] .win-ctl { flex-direction: row-reverse; align-items: 
 .theme-ico { width: 16px; height: 16px; object-fit: contain; flex: none; pointer-events: none; }
 [data-has-theme-ico] > svg.mi { display: none; }
 
+/* Blank-style CSS themes: strip structural chrome rounding, margins, borders, and backgrounds cleanly. */
+html[data-theme-style="blank"] .main { margin: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-theme-style="blank"] .nav-btn,
+html[data-theme-style="blank"] .running,
+html[data-theme-style="blank"] .head,
+html[data-theme-style="blank"] .head-lg,
+html[data-theme-style="blank"] .play-btn,
+html[data-theme-style="blank"] .main .view.is-modal { border-radius: 0; box-shadow: none; }
+
 .sec-head { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-3); }
 .sec-head h2 { margin: 0; font: var(--w-semibold) var(--text-md)/1.2 var(--font-display); letter-spacing: var(--tracking-title); }
 .sec-head .spacer, .toolbar .spacer { flex: 1; }

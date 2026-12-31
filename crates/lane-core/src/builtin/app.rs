@@ -74,6 +74,16 @@ pub(super) fn register_safe(r: &mut ActionRegistry) {
         Ok(v)
     });
     r.register("safe.restore_theme", P::Internal, true, |c, _| async move {
+        {
+            let _g = c.state_lock.lock().await;
+            if let Ok(st) = c.addons_state() {
+                if !st.active_shell.is_empty() {
+                    let mut next = st.as_ref().clone();
+                    next.active_shell.clear();
+                    let _ = c.save_addons_state(&next);
+                }
+            }
+        }
         super::update_settings_safe(&c, |s| {
             s.theme = "default".into();
             s.colors.clear();
@@ -84,7 +94,19 @@ pub(super) fn register_safe(r: &mut ActionRegistry) {
         "safe.disable_addons",
         P::Internal,
         true,
-        |c, _| async move { super::update_settings_safe(&c, |s| s.addons_enabled = false).await },
+        |c, _| async move {
+            {
+                let _g = c.state_lock.lock().await;
+                if let Ok(st) = c.addons_state() {
+                    if !st.active_shell.is_empty() {
+                        let mut next = st.as_ref().clone();
+                        next.active_shell.clear();
+                        let _ = c.save_addons_state(&next);
+                    }
+                }
+            }
+            super::update_settings_safe(&c, |s| s.addons_enabled = false).await
+        },
     );
     r.register(
         "safe.reset_settings",

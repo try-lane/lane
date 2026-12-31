@@ -1523,6 +1523,21 @@ window.LANE_DICT = {
 "Показывать в Discord, что открыт лаунчер, даже когда игра не запущена.": "Pokazuje w Discordzie, że launcher jest otwarty, nawet gdy gra nie działa.",
 "Скрывать адрес сервера": "Ukryj adres serwera",
 "При быстром входе показывать «Мультиплеер» вместо адреса сервера.": "Przy szybkim dołączaniu pokazuje „Tryb wieloosobowy” zamiast adresu serwera.",
-"Переименовать": "Zmień nazwę"
+"Переименовать": "Zmień nazwę",
+"Полная оболочка": "Własny interfejs",
+"Заменяет весь интерфейс и взаимодействие лаунчера на свой экран. Всегда можно выйти через Ctrl+K, Ctrl+, или меню в трее.": "Zastępuje cały interfejs i sposób działania launchera własnym ekranem. Zawsze możesz wyjść przez Ctrl+K, Ctrl+, lub menu w zasobniku.",
+"Оболочка не отвечает": "Interfejs nie odpowiada",
+"Сбросить на стандартный Lane": "Przywróć domyślny Lane",
+"Вернуться в оболочку": "Wróć do interfejsu",
+"Сбросить интерфейс": "Resetuj interfejs",
+"Системное меню": "Menu systemowe",
+"Оболочка": "Interfejs",
+"Темы и оболочки": "Motywy i interfejsy",
+"Плагины и каталог": "Wtyczki i katalog",
+"Оболочка «{0}» · Ctrl+K, Ctrl+, или трей — настройки и смена интерфейса": "Interfejs „{0}” · Ctrl+K, Ctrl+, lub zasobnik — ustawienia i przełączanie",
+"Отключить оболочку": "Wyłącz interfejs",
+"Включить оболочку": "Włącz interfejs",
+"Вернуть стандартный интерфейс?": "Przywrócić domyślny interfejs?",
+"Лаунчер отключит активную оболочку и вернёт стандартную тему. Установленные темы и плагины не удаляются.": "Launcher wyłączy aktywny interfejs i przywróci domyślny motyw. Zainstalowane motywy i wtyczki zostaną zachowane."
 };
 window.LANE_PLURALS = {"файл|файла|файлов":{"one":"plik","few":"pliki","many":"plików","other":"pliku"},"мод|мода|модов":{"one":"mod","few":"mody","many":"modów","other":"modu"},"ресурспак|ресурспака|ресурспаков":{"one":"paczka zasobów","few":"paczki zasobów","many":"paczek zasobów","other":"paczki zasobów"},"шейдер|шейдера|шейдеров":{"one":"shader","few":"shadery","many":"shaderów","other":"shadera"},"датапак|датапака|датапаков":{"one":"paczka danych","few":"paczki danych","many":"paczek danych","other":"paczki danych"},"мир|мира|миров":{"one":"świat","few":"światy","many":"światów","other":"świata"},"сборка|сборки|сборок":{"one":"instancja","few":"instancje","many":"instancji","other":"instancji"},"скриншот|скриншота|скриншотов":{"one":"zrzut ekranu","few":"zrzuty ekranu","many":"zrzutów ekranu","other":"zrzutu ekranu"},"копия|копии|копий":{"one":"kopia","few":"kopie","many":"kopii","other":"kopii"},"сервер|сервера|серверов":{"one":"serwer","few":"serwery","many":"serwerów","other":"serwera"}};

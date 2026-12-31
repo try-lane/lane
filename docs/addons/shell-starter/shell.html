@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shell Starter</title>
+  <link rel="stylesheet" href="shell.css">
+  <script src="lane-sdk.js"></script>
+  <script src="shell.js" defer></script>
+</head>
+<body>
+  <header class="bar" id="drag">
+    <span class="brand">MY CUSTOM SHELL</span>
+    <nav class="nav">
+      <button type="button" id="btn-create">+ New</button>
+      <button type="button" id="btn-catalog">Catalog</button>
+      <button type="button" id="btn-plugins">Plugins</button>
+      <button type="button" id="btn-settings">Settings</button>
+      <button type="button" id="btn-menu">Lane Menu</button>
+    </nav>
+    <div class="win">
+      <button type="button" id="w-min" aria-label="Minimize">_</button>
+      <button type="button" id="w-max" aria-label="Maximize">[]</button>
+      <button type="button" id="w-close" aria-label="Close">X</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="head">
+      <h1>INSTANCES</h1>
+      <span id="status" class="status">Ready · Press Ctrl+K anytime for Lane System Menu</span>
+    </div>
+    <div id="grid" class="grid"></div>
+  </main>
+</body>
+</html>

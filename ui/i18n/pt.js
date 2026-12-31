@@ -1523,6 +1523,21 @@ window.LANE_DICT = {
 "Показывать в Discord, что открыт лаунчер, даже когда игра не запущена.": "Mostra no Discord que o launcher está aberto mesmo quando nenhum jogo está rodando.",
 "Скрывать адрес сервера": "Ocultar endereço do servidor",
 "При быстром входе показывать «Мультиплеер» вместо адреса сервера.": "Mostra \"Multijogador\" em vez do endereço do servidor ao entrar rapidamente.",
-"Переименовать": "Renomear"
+"Переименовать": "Renomear",
+"Полная оболочка": "Interface personalizada",
+"Заменяет весь интерфейс и взаимодействие лаунчера на свой экран. Всегда можно выйти через Ctrl+K, Ctrl+, или меню в трее.": "Substitui toda a interface e interação do launcher pela própria tela. Você sempre pode sair via Ctrl+K, Ctrl+, ou pelo ícone na bandeja.",
+"Оболочка не отвечает": "A interface não responde",
+"Сбросить на стандартный Lane": "Redefinir para o Lane padrão",
+"Вернуться в оболочку": "Voltar para a interface",
+"Сбросить интерфейс": "Redefinir interface",
+"Системное меню": "Menu do sistema",
+"Оболочка": "Interface",
+"Темы и оболочки": "Temas e interfaces",
+"Плагины и каталог": "Plugins e catálogo",
+"Оболочка «{0}» · Ctrl+K, Ctrl+, или трей — настройки и смена интерфейса": "Interface \"{0}\" · Ctrl+K, Ctrl+, ou bandeja — configurações e troca",
+"Отключить оболочку": "Desativar interface",
+"Включить оболочку": "Usar como interface",
+"Вернуть стандартный интерфейс?": "Restaurar a interface padrão?",
+"Лаунчер отключит активную оболочку и вернёт стандартную тему. Установленные темы и плагины не удаляются.": "O launcher desativará a interface ativa e restaurará o tema padrão. Temas e plugins instalados não serão removidos."
 };
 window.LANE_PLURALS = {"файл|файла|файлов":{"one":"arquivo","many":"arquivos","other":"arquivos"},"мод|мода|модов":{"one":"mod","many":"mods","other":"mods"},"ресурспак|ресурспака|ресурспаков":{"one":"pacote de recursos","many":"pacotes de recursos","other":"pacotes de recursos"},"шейдер|шейдера|шейдеров":{"one":"shader","many":"shaders","other":"shaders"},"датапак|датапака|датапаков":{"one":"pacote de dados","many":"pacotes de dados","other":"pacotes de dados"},"мир|мира|миров":{"one":"mundo","many":"mundos","other":"mundos"},"сборка|сборки|сборок":{"one":"instância","many":"instâncias","other":"instâncias"},"скриншот|скриншота|скриншотов":{"one":"captura de tela","many":"capturas de tela","other":"capturas de tela"},"копия|копии|копий":{"one":"backup","many":"backups","other":"backups"},"сервер|сервера|серверов":{"one":"servidor","other":"servidores"}};

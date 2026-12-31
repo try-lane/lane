@@ -1523,6 +1523,21 @@ window.LANE_DICT = {
 "Показывать в Discord, что открыт лаунчер, даже когда игра не запущена.": "Muestra en Discord que el launcher está abierto aunque no haya un juego en marcha.",
 "Скрывать адрес сервера": "Ocultar dirección del servidor",
 "При быстром входе показывать «Мультиплеер» вместо адреса сервера.": "Muestra «Multijugador» en lugar de la dirección del servidor al entrar rápido.",
-"Переименовать": "Renombrar"
+"Переименовать": "Renombrar",
+"Полная оболочка": "Interfaz personalizada",
+"Заменяет весь интерфейс и взаимодействие лаунчера на свой экран. Всегда можно выйти через Ctrl+K, Ctrl+, или меню в трее.": "Reemplaza toda la interfaz e interacción del lanzador por su propia pantalla. Siempre puedes salir con Ctrl+K, Ctrl+, o el menú de la bandeja.",
+"Оболочка не отвечает": "La interfaz no responde",
+"Сбросить на стандартный Lane": "Restablecer a Lane predeterminado",
+"Вернуться в оболочку": "Volver a la interfaz",
+"Сбросить интерфейс": "Restablecer interfaz",
+"Системное меню": "Menú del sistema",
+"Оболочка": "Interfaz",
+"Темы и оболочки": "Temas e interfaces",
+"Плагины и каталог": "Complementos y catálogo",
+"Оболочка «{0}» · Ctrl+K, Ctrl+, или трей — настройки и смена интерфейса": "Interfaz «{0}» · Ctrl+K, Ctrl+, o bandeja — ajustes y cambio de interfaz",
+"Отключить оболочку": "Desactivar interfaz",
+"Включить оболочку": "Usar como interfaz",
+"Вернуть стандартный интерфейс?": "¿Restaurar la interfaz predeterminada?",
+"Лаунчер отключит активную оболочку и вернёт стандартную тему. Установленные темы и плагины не удаляются.": "El lanzador desactivará la interfaz activa y restaurará el tema predeterminado. Los temas y complementos instalados no se eliminan."
 };
 window.LANE_PLURALS = {"файл|файла|файлов":{"one":"archivo","many":"archivos","other":"archivos"},"мод|мода|модов":{"one":"mod","many":"mods","other":"mods"},"ресурспак|ресурспака|ресурспаков":{"one":"paquete de recursos","many":"paquetes de recursos","other":"paquetes de recursos"},"шейдер|шейдера|шейдеров":{"one":"shader","many":"shaders","other":"shaders"},"датапак|датапака|датапаков":{"one":"paquete de datos","many":"paquetes de datos","other":"paquetes de datos"},"мир|мира|миров":{"one":"mundo","many":"mundos","other":"mundos"},"сборка|сборки|сборок":{"one":"instancia","many":"instancias","other":"instancias"},"скриншот|скриншота|скриншотов":{"one":"captura","many":"capturas","other":"capturas"},"копия|копии|копий":{"one":"copia","many":"copias","other":"copias"},"сервер|сервера|серверов":{"one":"servidor","other":"servidores"}};

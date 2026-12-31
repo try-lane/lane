@@ -1,0 +1,10 @@
+{
+  "id": "shell-starter",
+  "name": "Shell Starter",
+  "version": "1.0.0",
+  "author": "Lane",
+  "description": "Minimal full-window Custom Shell starter with zero built-in Lane CSS, custom window controls, and native screen delegation.",
+  "entry": "index.html",
+  "shell": "shell.html",
+  "permissions": ["ui_shell", "instances_read", "game_launch"]
+}

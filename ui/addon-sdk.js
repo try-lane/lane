@@ -9,7 +9,23 @@
   const waiting = new Map();
   const handlers = new Map();
   const actions = new Map();
+  const isWin = navigator.userAgent.includes('Windows');
   const post = (m) => window.parent.postMessage(Object.assign({ lane: 1 }, m), '*');
+  // Immutable host escape hotkeys (capture phase before any addon script runs):
+  // guarantees a fullscreen custom shell can never trap the user out of Settings/Themes.
+  window.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && !e.altKey && !e.shiftKey && e.code === 'KeyK') {
+      e.preventDefault();
+      post({ type: 'escape-hotkey', action: 'menu' });
+    } else if (mod && !e.altKey && !e.shiftKey && e.code === 'Comma') {
+      e.preventDefault();
+      post({ type: 'escape-hotkey', action: 'settings' });
+    } else if (e.ctrlKey && e.altKey && e.shiftKey && e.code === 'KeyT') {
+      e.preventDefault();
+      post({ type: 'escape-hotkey', action: 'reset' });
+    }
+  }, true);
   // Errors and console output also go to the launcher, which shows them in the developer log
   // (and ignores them otherwise). Rate-limited so a noisy loop cannot flood the window.
   {
@@ -71,9 +87,13 @@
   };
   const resize = () => { const h = contentHeight(); if (h === lastH) return; lastH = h; post({ type: 'resize', height: h }); };
   window.addEventListener('load', () => {
+    post({ type: 'shell-ready' });
     resize();
     if (window.ResizeObserver) new ResizeObserver(resize).observe(document.body || document.documentElement);
   });
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    post({ type: 'shell-ready' });
+  }
   // A call the host never answers (frame reloaded, host busy) rejects instead of hanging forever.
   const CALL_TIMEOUT = 30000;
   const call = (name, args) => new Promise((resolve, reject) => {
@@ -145,7 +165,7 @@
       get: () => call('addons.settings.get'),
       onChange: (cb) => on('settings.changed', cb),
     }),
-    /** Native launcher UI helpers: confirmation, prompt dialog, and safe view navigation. */
+    /** Native launcher UI helpers: confirmation, prompt dialog, view navigation, and native screen delegation. */
     ui: Object.freeze({
       confirm: (title, text = '', ok = '') => askHost('ui-confirm', {
         title: String(title || '').slice(0, 120),
@@ -164,7 +184,38 @@
         view: String(view || ''),
         instance: instance ? String(instance) : null,
       }),
+      /**
+       * In a Custom Shell (`shell` + `ui_shell`): temporarily delegates any screen the
+       * shell didn't implement (`settings`, `themes`, `plugins`, `discover`, `skins`,
+       * `accounts`, `create`, `instance`) to Lane's built-in UI with a 1-click return bar.
+       */
+      openNative: (view, opts = {}) => post({
+        type: 'ui-open-native',
+        view: String(view || 'settings'),
+        pane: opts?.pane ? String(opts.pane) : null,
+        instance: opts?.instance ? String(opts.instance) : null,
+      }),
+      /** Opens Lane's isolated System Escape Overlay (Themes, Plugins, Settings, Reset). */
+      openMenu: () => post({ type: 'ui-open-menu' }),
     }),
+    /** Window controls for fullscreen Custom Shells (ignored for regular small plugins). */
+    window: Object.freeze({
+      minimize: () => post({ type: 'win-ctl', cmd: 'minimize' }),
+      toggleMaximize: () => post({ type: 'win-ctl', cmd: 'toggleMaximize' }),
+      close: () => post({ type: 'win-ctl', cmd: 'close' }),
+      startDragging: () => post({ type: 'win-ctl', cmd: 'startDragging' }),
+    }),
+    /** Cross-platform URL for an instance's local icon or cover (`art://` / `http://art.localhost`). */
+    artUrl(instanceId, kind = 'icon') {
+      const k = kind === 'cover' ? 'cover' : 'icon';
+      const id = encodeURIComponent(String(instanceId || ''));
+      return isWin ? `http://art.localhost/${id}/${k}` : `art://localhost/${id}/${k}`;
+    },
+    /** Cross-platform URL for a remote HTTPS image proxied & cached safely by Lane (`rimg://`). */
+    rimgUrl(httpsUrl) {
+      const u = encodeURIComponent(String(httpsUrl || ''));
+      return isWin ? `http://rimg.localhost/${u}` : `rimg://localhost/${u}`;
+    },
     /** In a launch overlay: the animation is over, remove it now. */
     overlay: Object.freeze({ done: () => post({ type: 'overlay-done' }) }),
     /** Shows a short notification in the launcher. */
